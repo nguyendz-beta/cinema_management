@@ -38,7 +38,7 @@ cinema_management/
 
 ### 1. Clone mã nguồn
 ```bash
-git clone https://github.com/ngducbinh595-beep/cinema_management.git
+git clone https://github.com/nguyendz-beta/cinema_management.git
 cd cinema_management
 ```
 

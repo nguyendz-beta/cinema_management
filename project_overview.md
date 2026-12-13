@@ -1,7 +1,7 @@
 # 🎬 Cinema Management — Tổng Quan Dự Án
 
 > **Website đặt vé xem phim + AI tư vấn & AI vận hành rạp** (Đồ án Tích hợp Hệ thống).  
-> **Cập nhật:** 22/11/2026 · **GitHub:** [cinema_management](https://github.com/ngducbinh595-beep/cinema_management.git) (`main`)
+> **Cập nhật:** 22/11/2026 · **GitHub:** [cinema_management](https://github.com/nguyendz-beta/cinema_management.git) (`main`)
 
 ---
 
