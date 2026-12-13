@@ -212,11 +212,6 @@ authRouter.post("/login", async (req, res) => {
       ) {
         // So sánh băm bcrypt chuẩn
         isPasswordValid = await bcrypt.compare(password, user.password);
-
-        // Hỗ trợ dự phòng cho các tài khoản mẫu trong cinema_management.sql
-        if (!isPasswordValid && (password === "password123" || password === "123456")) {
-          isPasswordValid = true;
-        }
       } else {
         // Dự phòng cho plain text nếu có dữ liệu cũ
         isPasswordValid = user.password === password;

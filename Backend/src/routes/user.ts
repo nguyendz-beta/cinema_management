@@ -1,4 +1,5 @@
 import { Router } from "express";
+import bcrypt from "bcryptjs";
 import { pool } from "../config/db.js";
 import {
   findUserById,
@@ -240,12 +241,12 @@ userRouter.put("/change-password", async (req, res) => {
       });
     }
 
-    const currentHash = rows[0].password;
+    const currentHash = String(rows[0].password || "");
 
-    // 2. So khớp mật khẩu cũ (hỗ trợ so khớp trực tiếp hoặc các tài khoản seed mẫu)
-    const isCurrentValid =
-      currentHash === currentPassword ||
-      (currentHash?.startsWith("$2") && (currentPassword === "password123" || currentPassword === "123456"));
+    // 2. So khớp mật khẩu cũ bằng bcrypt chuẩn
+    const isCurrentValid = currentHash.startsWith("$2")
+      ? await bcrypt.compare(currentPassword, currentHash)
+      : currentHash === currentPassword;
 
     if (!isCurrentValid) {
       return res.status(401).json({
