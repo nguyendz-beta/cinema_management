@@ -5,6 +5,7 @@ import {
   toggleFavorite,
   removeFavorite,
 } from "../models/favorite.model.js";
+import { authenticateToken } from "./auth.js";
 
 const favoriteRouter = Router();
 
@@ -26,9 +27,9 @@ function parseMovieId(value: unknown): string | null {
 }
 
 // GET /api/favorites?userId=1 - Lấy danh sách phim yêu thích của người dùng
-favoriteRouter.get("/", async (req, res) => {
+favoriteRouter.get("/", authenticateToken, async (req: any, res) => {
   try {
-    const userId = parseUserId(req.query.userId);
+    const userId = parseUserId(req.user.id);
     if (!userId) {
       return res.status(400).json({
         success: false,
@@ -52,9 +53,9 @@ favoriteRouter.get("/", async (req, res) => {
 });
 
 //POST /api/favorites/toggle - Body: { userId: number, movieId: string } - Bật/tắt yêu thích, trả về danh sách mới để frontend cập nhật ngay
-favoriteRouter.post("/toggle", async (req, res) => {
+favoriteRouter.post("/toggle", authenticateToken, async (req: any, res) => {
   try {
-    const userId = parseUserId(req.body?.userId);
+    const userId = parseUserId(req.user.id);
     const movieId = parseMovieId(req.body?.movieId);
 
     if (!userId || !movieId) {
@@ -83,9 +84,9 @@ favoriteRouter.post("/toggle", async (req, res) => {
 });
 
 //DELETE /api/favorites/:movieId?userId=1 - Xóa 1 phim khỏi danh sách yêu thích
-favoriteRouter.delete("/:movieId", async (req, res) => {
+favoriteRouter.delete("/:movieId", authenticateToken, async (req: any, res) => {
   try {
-    const userId = parseUserId(req.query.userId);
+    const userId = parseUserId(req.user.id);
     const movieId = parseMovieId(req.params.movieId);
 
     if (!userId || !movieId) {

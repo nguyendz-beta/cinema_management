@@ -221,7 +221,7 @@ export const CinemasPage = () => {
       {/* 1. Header & Navigation */}
       <div className="mb-8">
         <nav className="flex items-center gap-2 text-xs text-[#9ba9ba] mb-3">
-          <Link to="/homepage" className="hover:text-[#caef6b] transition-colors">
+          <Link to="/homepage" className="hover:text-[#A8C686] transition-colors">
             Trang chủ
           </Link>
           <span>/</span>
@@ -243,16 +243,16 @@ export const CinemasPage = () => {
       <div className="mb-10 overflow-hidden rounded-3xl border border-[#2a3c25] bg-gradient-to-r from-[#121f15] via-[#0f1913] to-[#121923] p-5 shadow-xl sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-4">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#caef6b]/15 text-[#caef6b]">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#A8C686]/15 text-[#A8C686]">
               <Navigation className="size-6 animate-pulse" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#caef6b]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#A8C686]">
                   TÍNH NĂNG THÔNG MINH
                 </span>
                 {userLocation ? (
-                  <span className="rounded-full bg-[#caef6b] px-2 py-0.5 text-[10px] font-bold text-[#090d14]">
+                  <span className="rounded-full bg-[#A8C686] px-2 py-0.5 text-[10px] font-bold text-[#090d14]">
                     {locationSource === "gps" ? "Đã định vị GPS" : "Đã chọn khu vực"}
                   </span>
                 ) : !isLoggedIn ? (
@@ -278,14 +278,14 @@ export const CinemasPage = () => {
               disabled={isLocating}
               className={`rounded-xl px-4 py-2.5 text-xs font-bold shadow-lg shrink-0 transition-all cursor-pointer ${
                 isLoggedIn
-                  ? "bg-[#caef6b] text-[#090d14] hover:bg-[#b8df5b] shadow-[#caef6b]/10"
-                  : "border border-[#38533d] bg-[#142618] text-[#caef6b] hover:bg-[#1a3420]"
+                  ? "bg-[#A8C686] text-[#090d14] hover:bg-[#96B574] shadow-[#A8C686]/10"
+                  : "border border-[#38533d] bg-[#142618] text-[#A8C686] hover:bg-[#1a3420]"
               }`}
             >
               {isLocating ? (
                 <RotateCw className="mr-2 size-4 animate-spin" />
               ) : !isLoggedIn ? (
-                <Lock className="mr-2 size-4 text-[#caef6b]" />
+                <Lock className="mr-2 size-4 text-[#A8C686]" />
               ) : (
                 <LocateFixed className="mr-2 size-4" />
               )}
@@ -316,7 +316,7 @@ export const CinemasPage = () => {
           <div className={`mt-4 rounded-xl border px-4 py-2.5 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
             !isLoggedIn
               ? "border-amber-500/40 bg-amber-950/30 text-amber-300"
-              : "border-[#1f2c3d] bg-[#0c1219]/80 text-[#caef6b]"
+              : "border-[#1f2c3d] bg-[#0c1219]/80 text-[#A8C686]"
           }`}>
             <div className="flex items-center gap-2">
               {!isLoggedIn ? (
@@ -360,13 +360,13 @@ export const CinemasPage = () => {
             key={cinema.id}
             className={`group relative overflow-hidden rounded-2xl border transition-all duration-300 hover:shadow-2xl ${
               cinema.isClosest
-                ? "border-[#caef6b] bg-[#121f15] shadow-[0_0_25px_rgba(202,239,107,0.15)] ring-1 ring-[#caef6b]/50"
+                ? "border-[#A8C686] bg-[#121f15] shadow-[0_0_25px_rgba(168,198,134,0.15)] ring-1 ring-[#A8C686]/50"
                 : "border-[#1f2c3d] bg-[#121923] hover:border-[#384c66]"
             }`}
           >
             {/* Top Badge: Rạp gần bạn nhất */}
             {cinema.isClosest && (
-              <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full bg-[#caef6b] px-3 py-1 text-xs font-black text-[#090d14] shadow-lg">
+              <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full bg-[#A8C686] px-3 py-1 text-xs font-black text-[#090d14] shadow-lg">
                 <Sparkles className="size-3.5 fill-[#090d14]" />
                 <span>RẠP GẦN BẠN NHẤT (~{cinema.distanceKm} km)</span>
               </div>
@@ -374,7 +374,7 @@ export const CinemasPage = () => {
 
             {/* Distance Badge for other cinemas */}
             {!cinema.isClosest && cinema.distanceKm !== null && (
-              <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full bg-[#1a2838]/90 backdrop-blur-md px-3 py-1 text-xs font-bold text-[#caef6b] border border-[#2f4057]">
+              <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full bg-[#1a2838]/90 backdrop-blur-md px-3 py-1 text-xs font-bold text-[#A8C686] border border-[#2f4057]">
                 <MapPin className="size-3" />
                 <span>Cách bạn ~{cinema.distanceKm} km</span>
               </div>
@@ -389,7 +389,7 @@ export const CinemasPage = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#121923] via-transparent to-transparent" />
               <div className="absolute bottom-3 left-4 flex items-center gap-1.5">
-                <Star className="size-3.5 fill-[#caef6b] text-[#caef6b]" />
+                <Star className="size-3.5 fill-[#A8C686] text-[#A8C686]" />
                 <span className="text-xs font-bold text-white">{cinema.rating}</span>
                 <span className="text-xs text-[#9ba9ba]">({cinema.reviewCount} đánh giá)</span>
               </div>
@@ -398,18 +398,18 @@ export const CinemasPage = () => {
             {/* Details */}
             <div className="p-5">
               <div className="flex items-start justify-between gap-2">
-                <h2 className="text-lg font-bold text-white group-hover:text-[#caef6b] transition-colors">
+                <h2 className="text-lg font-bold text-white group-hover:text-[#A8C686] transition-colors">
                   {cinema.name}
                 </h2>
                 {cinema.distanceKm !== null && (
-                  <span className="shrink-0 text-xs font-bold text-[#caef6b]">
+                  <span className="shrink-0 text-xs font-bold text-[#A8C686]">
                     {cinema.distanceKm} km
                   </span>
                 )}
               </div>
 
               <p className="mt-1 flex items-start gap-1.5 text-xs text-[#9ba9ba]">
-                <MapPin className="size-3.5 mt-0.5 shrink-0 text-[#caef6b]" />
+                <MapPin className="size-3.5 mt-0.5 shrink-0 text-[#A8C686]" />
                 {cinema.address}
               </p>
 
@@ -423,9 +423,9 @@ export const CinemasPage = () => {
                     key={f}
                     className="flex items-center gap-1 rounded-md border border-[#243041] bg-[#192331] px-2.5 py-1 text-[11px] text-[#d3dce7]"
                   >
-                    {f === "Dolby Atmos" && <Volume2 className="size-3 text-[#caef6b]" />}
+                    {f === "Dolby Atmos" && <Volume2 className="size-3 text-[#A8C686]" />}
                     {(f === "Ghế VIP" || f === "VIP Lounge") && (
-                      <Armchair className="size-3 text-[#caef6b]" />
+                      <Armchair className="size-3 text-[#A8C686]" />
                     )}
                     {f}
                   </span>
@@ -439,7 +439,7 @@ export const CinemasPage = () => {
                   href={`https://www.google.com/maps/dir/?api=1&destination=${cinema.lat},${cinema.lng}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs font-medium text-[#9ba9ba] hover:text-[#caef6b] transition-colors"
+                  className="flex items-center gap-1.5 text-xs font-medium text-[#9ba9ba] hover:text-[#A8C686] transition-colors"
                 >
                   <ExternalLink className="size-3.5" />
                   <span>Chỉ đường Maps</span>
@@ -450,8 +450,8 @@ export const CinemasPage = () => {
                   to={`/showtimes?cinema=${encodeURIComponent(cinema.name)}`}
                   className={`group/link flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all ${
                     cinema.isClosest
-                      ? "bg-[#caef6b] text-[#090d14] hover:bg-[#b8df5b]"
-                      : "border border-[#2a3c25] bg-[#162518] text-[#caef6b] hover:bg-[#1d3021]"
+                      ? "bg-[#A8C686] text-[#090d14] hover:bg-[#96B574]"
+                      : "border border-[#2a3c25] bg-[#162518] text-[#A8C686] hover:bg-[#1d3021]"
                   }`}
                 >
                   <span>Xem lịch chiếu & Đặt vé</span>

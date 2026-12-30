@@ -558,7 +558,7 @@ export const SeatSelectionPage = () => {
                 </Link>
 
                 <div className="flex items-center gap-6 sm:gap-10 text-xs font-semibold">
-                    <div className="flex items-center gap-2 text-[#caef6b]">
+                    <div className="flex items-center gap-2 text-[#A8C686]">
                         <span className="flex size-6 items-center justify-center rounded-full bg-[#162518] border border-[#2a3c25] text-xs">
                             <Check className="size-3.5" />
                         </span>
@@ -566,7 +566,7 @@ export const SeatSelectionPage = () => {
                     </div>
 
                     <div className="flex items-center gap-2 text-white">
-                        <span className="flex size-6 items-center justify-center rounded-full bg-[#caef6b] text-[#090d14] text-xs font-bold">
+                        <span className="flex size-6 items-center justify-center rounded-full bg-[#A8C686] text-[#090d14] text-xs font-bold">
                             2
                         </span>
                         <span>2. Chọn ghế</span>
@@ -583,7 +583,7 @@ export const SeatSelectionPage = () => {
 
             {/* 2. Header */}
             <div className="mb-6">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#caef6b]">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A8C686]">
                     ĐẶT VÉ TRỰC TUYẾN · BƯỚC 2/3
                 </span>
                 <h1 className="mt-1 text-3xl font-black tracking-tight text-white sm:text-4xl">
@@ -594,14 +594,14 @@ export const SeatSelectionPage = () => {
                     <span>·</span>
                     <span>{showDate}</span>
                     <span>·</span>
-                    <span className="text-[#caef6b] font-semibold">{activeTime}</span>
+                    <span className="text-[#A8C686] font-semibold">{activeTime}</span>
                     <span>·</span>
                     <span>
                         {cinemaName} ({activeRoom})
                     </span>
                 </p>
                 <p className="mt-1 flex items-center gap-1.5 text-xs text-[#9ba9ba]">
-                    <MapPin className="size-3.5 text-[#caef6b] shrink-0" />
+                    <MapPin className="size-3.5 text-[#A8C686] shrink-0" />
                     <span>{cinemaAddress}</span>
                 </p>
             </div>
@@ -619,7 +619,7 @@ export const SeatSelectionPage = () => {
 
                 {isLoadingSlots ? (
                     <div className="flex items-center gap-2 py-2 text-xs text-[#9ba9ba]">
-                        <Loader2 className="size-4 animate-spin text-[#caef6b]" />
+                        <Loader2 className="size-4 animate-spin text-[#A8C686]" />
                         <span>Đang tải danh sách suất chiếu và số ghế trống...</span>
                     </div>
                 ) : (
@@ -639,7 +639,7 @@ export const SeatSelectionPage = () => {
                                     onClick={() => handleSelectShowtimeSlot(slot)}
                                     className={`flex flex-col items-start rounded-xl px-4 py-2.5 text-left transition-all cursor-pointer border ${
                                         isActive
-                                            ? "border-[#caef6b] bg-[#caef6b] text-[#090d14] shadow-md shadow-[#caef6b]/15"
+                                            ? "border-[#A8C686] bg-[#A8C686] text-[#090d14] shadow-md shadow-[#A8C686]/15"
                                             : "border-[#243041] bg-[#0e141d] text-white hover:border-[#3d516b]"
                                     }`}
                                 >
@@ -661,7 +661,7 @@ export const SeatSelectionPage = () => {
                                                 ? "text-[#090d14]/85"
                                                 : isSoldOut
                                                   ? "text-red-400"
-                                                  : "text-[#caef6b]"
+                                                  : "text-[#A8C686]"
                                         }`}
                                     >
                                         {isSoldOut
@@ -682,7 +682,7 @@ export const SeatSelectionPage = () => {
                     {/* Thanh thống kê ghế thực tế của suất chiếu đang chọn */}
                     <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#1f2c3d] bg-[#0c121a] px-4 py-3 text-xs">
                         <div className="flex items-center gap-2 font-semibold text-white">
-                            <Armchair className="size-4 text-[#caef6b]" />
+                            <Armchair className="size-4 text-[#A8C686]" />
                             <span>
                                 Suất {activeTime} · {activeRoom}
                             </span>
@@ -690,7 +690,7 @@ export const SeatSelectionPage = () => {
                         <div className="flex flex-wrap items-center gap-4 text-[11px]">
                             <span className="text-[#9ba9ba]">
                                 Ghế trống:{" "}
-                                <strong className="text-[#caef6b]">
+                                <strong className="text-[#A8C686]">
                                     {remainingAvailableSeats}/{totalRoomSeats}
                                 </strong>
                             </span>
@@ -701,7 +701,7 @@ export const SeatSelectionPage = () => {
                             {selectedSeatIds.length > 0 && (
                                 <span className="text-[#9ba9ba]">
                                     Đang chọn:{" "}
-                                    <strong className="text-[#caef6b]">
+                                    <strong className="text-[#A8C686]">
                                         {selectedSeatIds.length}
                                     </strong>
                                 </span>
@@ -712,7 +712,7 @@ export const SeatSelectionPage = () => {
                     {/* Curved Screen */}
                     <div className="mx-auto mb-10 max-w-lg text-center">
                         <div className="relative h-4 w-full overflow-hidden">
-                            <div className="h-10 w-full rounded-[100%] border-t-4 border-[#caef6b]/80 shadow-[0_-15px_30px_rgba(202,239,107,0.3)]" />
+                            <div className="h-10 w-full rounded-[100%] border-t-4 border-[#A8C686]/80 shadow-[0_-15px_30px_rgba(168,198,134,0.3)]" />
                         </div>
                         <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-[#9ba9ba]">
                             MÀN HÌNH · {activeRoom.toUpperCase()}
@@ -722,7 +722,7 @@ export const SeatSelectionPage = () => {
                     {/* Seat Matrix */}
                     {isLoadingSeats ? (
                         <div className="flex min-h-[280px] flex-col items-center justify-center gap-3 text-xs text-[#9ba9ba]">
-                            <Loader2 className="size-7 animate-spin text-[#caef6b]" />
+                            <Loader2 className="size-7 animate-spin text-[#A8C686]" />
                             <span>Đang tải sơ đồ ghế của suất {activeTime}...</span>
                         </div>
                     ) : (
@@ -793,13 +793,13 @@ export const SeatSelectionPage = () => {
                                                                     isConflict
                                                                         ? "bg-red-500/40 border border-red-500 text-red-300 animate-pulse"
                                                                         : isSelected
-                                                                          ? "bg-[#caef6b] text-[#090d14] shadow-[0_0_12px_rgba(202,239,107,0.5)] scale-105 cursor-pointer"
+                                                                          ? "bg-[#A8C686] text-[#090d14] shadow-[0_0_12px_rgba(168,198,134,0.5)] scale-105 cursor-pointer"
                                                                           : isSold || isLockedByOther
                                                                             ? "bg-[#18202b] text-[#3e5066] cursor-not-allowed border border-[#243041]/40 line-through"
                                                                             : isSweetboxSeat
                                                                               ? "border border-[#7c3aed] bg-[#2e1065] text-[#c084fc] hover:border-[#c084fc] cursor-pointer"
                                                                               : isVipSeat
-                                                                                ? "border border-[#2a3c25] bg-[#17261a] text-[#caef6b] hover:border-[#caef6b] cursor-pointer"
+                                                                                ? "border border-[#2a3c25] bg-[#17261a] text-[#A8C686] hover:border-[#A8C686] cursor-pointer"
                                                                                 : "border border-[#243041] bg-[#1a2431] text-[#9ba9ba] hover:border-white hover:text-white cursor-pointer"
                                                                 }`}
                                                             >
@@ -841,7 +841,7 @@ export const SeatSelectionPage = () => {
                             </div>
                         )}
                         <div className="flex items-center gap-2">
-                            <div className="size-4 rounded-md bg-[#caef6b]" />
+                            <div className="size-4 rounded-md bg-[#A8C686]" />
                             <span className="font-semibold text-white">Đang chọn</span>
                         </div>
                         <div className="flex items-center gap-2">
@@ -867,7 +867,7 @@ export const SeatSelectionPage = () => {
                             className={`mt-5 flex items-center gap-2.5 rounded-2xl border p-4 text-xs transition-colors ${
                                 countdown <= 60
                                     ? "border-red-500/40 bg-red-900/20 text-red-400"
-                                    : "border-[#2a3c25] bg-[#121f15] text-[#caef6b]"
+                                    : "border-[#2a3c25] bg-[#121f15] text-[#A8C686]"
                             }`}
                         >
                             <Clock className="size-4 shrink-0" />
@@ -897,14 +897,14 @@ export const SeatSelectionPage = () => {
                                 className="h-28 w-20 rounded-xl object-cover shadow-md shrink-0"
                             />
                             <div className="space-y-1">
-                                <Badge className="border-[#2a3c25] bg-[#162518] text-[#caef6b] text-[10px]">
+                                <Badge className="border-[#2a3c25] bg-[#162518] text-[#A8C686] text-[10px]">
                                     {movie.rating}
                                 </Badge>
                                 <h3 className="text-sm font-bold text-white line-clamp-2">
                                     {movie.title}
                                 </h3>
                                 <p className="text-[11px] text-[#9ba9ba]">{movie.genre}</p>
-                                <p className="text-[11px] text-[#caef6b] font-medium">
+                                <p className="text-[11px] text-[#A8C686] font-medium">
                                     {activeFormat}
                                 </p>
                             </div>
@@ -935,13 +935,13 @@ export const SeatSelectionPage = () => {
                             </div>
                             <div className="flex justify-between pt-3">
                                 <span className="text-[#9ba9ba]">Số ghế trống</span>
-                                <span className="font-semibold text-[#caef6b]">
+                                <span className="font-semibold text-[#A8C686]">
                                     {remainingAvailableSeats}/{totalRoomSeats} ghế
                                 </span>
                             </div>
                             <div className="flex justify-between gap-3 pt-3">
                                 <span className="text-[#9ba9ba] shrink-0">Ghế đã chọn</span>
-                                <span className="font-bold text-[#caef6b] text-right">
+                                <span className="font-bold text-[#A8C686] text-right">
                                     {selectedSeatIds.length > 0
                                         ? formattedSelectedSeatsLabel
                                         : "Chưa chọn ghế"}
@@ -978,7 +978,7 @@ export const SeatSelectionPage = () => {
 
                             <div className="flex justify-between pt-3">
                                 <span className="text-sm font-bold text-white">Tổng thanh toán</span>
-                                <span className="text-base font-black text-[#caef6b]">
+                                <span className="text-base font-black text-[#A8C686]">
                                     {formattedPrice}
                                 </span>
                             </div>
@@ -987,7 +987,7 @@ export const SeatSelectionPage = () => {
                         <Button
                             disabled={selectedSeatIds.length === 0 || isLoadingSeats}
                             onClick={handleContinue}
-                            className="mt-6 w-full rounded-xl bg-[#caef6b] py-2.5 font-bold text-[#090d14] hover:bg-[#b8df5b] shadow-lg shadow-[#caef6b]/10 disabled:opacity-40 cursor-pointer"
+                            className="mt-6 w-full rounded-xl bg-[#A8C686] py-2.5 font-bold text-[#090d14] hover:bg-[#96B574] shadow-lg shadow-[#A8C686]/10 disabled:opacity-40 cursor-pointer"
                         >
                             Tiếp tục thanh toán
                         </Button>

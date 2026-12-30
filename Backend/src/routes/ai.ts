@@ -1,3 +1,4 @@
+import { rateLimit } from "../config/rate-limit.js";
 import { Router } from "express";
 import { Type } from "@google/genai";
 import type { RowDataPacket } from "mysql2";
@@ -184,6 +185,8 @@ function mapChatMovieCard(m: any) {
   };
 }
 
+const aiLimit = rateLimit(20, 60 * 1000, (req) => String(req.ip), "Bạn gửi quá nhanh, vui lòng thử lại sau một phút!");
+
 /**
  * POST /api/ai/chat
  * Body: { message: string }
@@ -191,7 +194,7 @@ function mapChatMovieCard(m: any) {
  * - Nếu người dùng hỏi danh sách phim -> trả về danh sách 6 bộ phim
  * - Nếu người dùng hỏi/gợi ý 1 bộ phim cụ thể -> trả về 1 bộ phim phù hợp nhất
  */
-router.post("/chat", async (req, res) => {
+router.post("/chat", aiLimit, async (req, res) => {
   let activeMovies: RowDataPacket[] = [];
   let wantsMovieList = false;
 
@@ -326,7 +329,7 @@ ${taskInstruction}
  * Body: { mood?: string, userInput?: string }
  * Trả về gợi ý phim theo cảm xúc hoặc mong muốn tự do thực tế từ MySQL
  */
-router.post("/mood-recommend", async (req, res) => {
+router.post("/mood-recommend", aiLimit, async (req, res) => {
   try {
     const { mood, userInput, excludeTitles } = req.body as {
       mood?: string;

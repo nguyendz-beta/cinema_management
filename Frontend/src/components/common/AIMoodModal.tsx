@@ -272,18 +272,18 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md animate-in fade-in duration-200">
       <div className="relative w-full max-w-3xl max-h-[92vh] flex flex-col rounded-2xl border border-[#2b442e] bg-[#0d1610] shadow-2xl overflow-hidden">
         {/* Glow hiệu ứng nền */}
-        <div className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-[#caef6b]/15 blur-2xl" />
+        <div className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-[#A8C686]/15 blur-2xl" />
 
         {/* Header CỐ ĐỊNH ở trên cùng: Khi người dùng kéo xuống dưới, header & nút thoát vẫn luôn ghim lại */}
         <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[#1c3021] bg-[#0d1610]/95 px-6 py-4 backdrop-blur-md shrink-0 shadow-md">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-lg bg-[#caef6b]/20 text-[#caef6b] shadow-[0_0_12px_rgba(202,239,107,0.2)]">
+            <div className="flex size-9 items-center justify-center rounded-lg bg-[#A8C686]/20 text-[#A8C686] shadow-[0_0_12px_rgba(168,198,134,0.2)]">
               <Sparkles className="size-5" />
             </div>
             <div>
               <h3 className="font-bold text-white text-base flex items-center gap-2">
                 Cinema AI · Trợ Lý Gợi Ý Phim
-                <span className="rounded-full bg-[#caef6b]/20 px-2 py-0.5 text-[10px] font-semibold text-[#caef6b] border border-[#caef6b]/30">
+                <span className="rounded-full bg-[#A8C686]/20 px-2 py-0.5 text-[10px] font-semibold text-[#A8C686] border border-[#A8C686]/30">
                   Gemini AI
                 </span>
               </h3>
@@ -294,10 +294,10 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="flex items-center gap-1.5 rounded-lg border border-[#1f3825] bg-[#122015] px-2.5 py-1.5 text-xs font-semibold text-[#9ba9ba] hover:border-[#caef6b]/50 hover:bg-[#1a3320] hover:text-white transition-all cursor-pointer shadow-sm"
+            className="flex items-center gap-1.5 rounded-lg border border-[#1f3825] bg-[#122015] px-2.5 py-1.5 text-xs font-semibold text-[#9ba9ba] hover:border-[#A8C686]/50 hover:bg-[#1a3320] hover:text-white transition-all cursor-pointer shadow-sm"
             title="Đóng / Thoát gợi ý (Phím Esc)"
           >
-            <X className="size-4 text-[#caef6b]" />
+            <X className="size-4 text-[#A8C686]" />
             <span className="text-xs font-bold">Thoát</span>
           </button>
         </div>
@@ -307,7 +307,7 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
           {/* Section 1: Chọn cảm xúc (Bấm 1 lần chọn, 2 lần tắt) */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-semibold text-[#caef6b] uppercase tracking-wider block">
+              <label className="text-xs font-semibold text-[#A8C686] uppercase tracking-wider block">
                 1. Chọn cảm xúc bạn muốn trải nghiệm tối nay:
               </label>
               {selectedMood && (
@@ -317,7 +317,7 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
                     setSelectedMood(null)
                     setRecommendation(null)
                   }}
-                  className="text-[11px] font-medium text-[#caef6b] hover:underline transition-all cursor-pointer"
+                  className="text-[11px] font-medium text-[#A8C686] hover:underline transition-all cursor-pointer"
                 >
                   ✕ Bỏ chọn cảm xúc
                 </button>
@@ -336,7 +336,7 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
                     type="button"
                     onClick={() => handleToggleMood(m.label)}
                     className={`flex items-center gap-2 rounded-xl border p-2.5 text-left text-xs font-semibold transition-all cursor-pointer ${isSelected
-                        ? "border-[#caef6b] bg-[#1d3521] text-white shadow-[0_0_12px_rgba(202,239,107,0.25)] ring-1 ring-[#caef6b]"
+                        ? "border-[#A8C686] bg-[#1d3521] text-white shadow-[0_0_12px_rgba(168,198,134,0.25)] ring-1 ring-[#A8C686]"
                         : "border-[#1e3423] bg-[#122015] text-[#9ba9ba] hover:border-[#2f5336] hover:text-white"
                       }`}
                   >
@@ -350,15 +350,15 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
 
           {/* Section 2: Ô nhập ý kiến của người dùng */}
           <div>
-            <label className="text-xs font-semibold text-[#caef6b] uppercase tracking-wider flex items-center justify-between mb-2">
+            <label className="text-xs font-semibold text-[#A8C686] uppercase tracking-wider flex items-center justify-between mb-2">
               <span className="flex items-center gap-1.5">
-                <MessageSquare className="size-3.5 text-[#caef6b]" />
+                <MessageSquare className="size-3.5 text-[#A8C686]" />
                 2. Nhập ý kiến / mong muốn cụ thể của bạn:
               </span>
               {customInput && (
                 <button
                   onClick={() => setCustomInput("")}
-                  className="text-[11px] font-normal text-[#9ba9ba] hover:text-[#caef6b] transition-colors cursor-pointer"
+                  className="text-[11px] font-normal text-[#9ba9ba] hover:text-[#A8C686] transition-colors cursor-pointer"
                 >
                   Xóa nội dung
                 </button>
@@ -372,7 +372,7 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
                 onChange={(e) => setCustomInput(e.target.value)}
                 rows={3}
                 placeholder="Ví dụ: Tối nay mình đi xem cùng người yêu, muốn một bộ phim lãng mạn nhưng cũng có chút hài hước vui vẻ..."
-                className="w-full rounded-xl border border-[#1e3423] bg-[#122015] p-3 text-xs text-white placeholder-[#687b6d] focus:border-[#caef6b] focus:outline-none focus:ring-1 focus:ring-[#caef6b] transition-all resize-none"
+                className="w-full rounded-xl border border-[#1e3423] bg-[#122015] p-3 text-xs text-white placeholder-[#687b6d] focus:border-[#A8C686] focus:outline-none focus:ring-1 focus:ring-[#A8C686] transition-all resize-none"
               />
             </div>
 
@@ -384,7 +384,7 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
                   key={idx}
                   type="button"
                   onClick={() => setCustomInput(sug)}
-                  className="rounded-lg border border-[#1f3825] bg-[#142318] px-2 py-1 text-[11px] text-[#a1b3a5] hover:border-[#caef6b]/50 hover:bg-[#1a3320] hover:text-white transition-all cursor-pointer"
+                  className="rounded-lg border border-[#1f3825] bg-[#142318] px-2 py-1 text-[11px] text-[#a1b3a5] hover:border-[#A8C686]/50 hover:bg-[#1a3320] hover:text-white transition-all cursor-pointer"
                 >
                   {sug}
                 </button>
@@ -396,7 +396,7 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
           <Button
             onClick={() => handleAnalyze()}
             disabled={analyzing}
-            className="w-full h-11 rounded-xl bg-[#caef6b] font-bold text-[#090d14] hover:bg-[#b8df5b] shadow-[0_0_20px_rgba(202,239,107,0.2)] transition-all cursor-pointer"
+            className="w-full h-11 rounded-xl bg-[#A8C686] font-bold text-[#090d14] hover:bg-[#96B574] shadow-[0_0_20px_rgba(168,198,134,0.2)] transition-all cursor-pointer"
           >
             {analyzing ? (
               <span className="flex items-center gap-2">
@@ -423,7 +423,7 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
               {/* AI Reply Bubble */}
               {recommendation.aiReply && (
                 <div className="rounded-xl border border-[#23452b] bg-[#0c1810] p-3.5 space-y-1.5 shadow-inner">
-                  <div className="flex items-center gap-2 text-[#caef6b] text-xs font-bold">
+                  <div className="flex items-center gap-2 text-[#A8C686] text-xs font-bold">
                     <Bot className="size-4" />
                     <span>AI Trả lời ý kiến của bạn:</span>
                   </div>
@@ -439,7 +439,7 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
               recommendation.recommendedMovies.length > 1 ? (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between border-b border-[#23452b] pb-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#caef6b]">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A8C686]">
                       <Film className="size-4" />
                       Danh sách {recommendation.recommendedMovies.length} phim đang chiếu tại rạp
                     </span>
@@ -451,7 +451,7 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
                       return (
                         <div
                           key={`${item.id}-${item.title}`}
-                          className="flex flex-col justify-between overflow-hidden rounded-xl border border-[#23452b] bg-[#0e1b11] p-2.5 hover:border-[#caef6b]/50 transition-all"
+                          className="flex flex-col justify-between overflow-hidden rounded-xl border border-[#23452b] bg-[#0e1b11] p-2.5 hover:border-[#A8C686]/50 transition-all"
                         >
                           <div>
                             <div className="relative h-36 w-full overflow-hidden rounded-lg bg-[#090d14]">
@@ -461,7 +461,7 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
                                 className="h-full w-full object-cover"
                               />
                               {item.rating && (
-                                <span className="absolute left-2 top-2 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-bold text-[#caef6b] border border-[#caef6b]/40">
+                                <span className="absolute left-2 top-2 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-bold text-[#A8C686] border border-[#A8C686]/40">
                                   {item.rating}
                                 </span>
                               )}
@@ -469,7 +469,7 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
                             <h4 className="mt-2 line-clamp-1 text-xs font-bold text-white">
                               {item.title}
                             </h4>
-                            <p className="mt-0.5 line-clamp-1 text-[10px] text-[#caef6b]">
+                            <p className="mt-0.5 line-clamp-1 text-[10px] text-[#A8C686]">
                               {item.genre}
                               {item.duration ? ` · ${item.duration}` : ""}
                             </p>
@@ -484,7 +484,7 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
                               if (onSelectMovie) onSelectMovie(item.title)
                               onClose()
                             }}
-                            className="mt-2.5 h-8 w-full rounded-lg bg-[#caef6b] text-[11px] font-bold text-[#090d14] hover:bg-[#b8df5b] cursor-pointer"
+                            className="mt-2.5 h-8 w-full rounded-lg bg-[#A8C686] text-[11px] font-bold text-[#090d14] hover:bg-[#96B574] cursor-pointer"
                           >
                             <span>Đặt vé ngay</span>
                             <ArrowRight className="size-3 ml-1" />
@@ -526,19 +526,19 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
                         className="h-full w-full object-cover"
                       />
                       {recommendation.rating && (
-                        <span className="absolute left-2 top-2 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-bold text-[#caef6b] border border-[#caef6b]/40">
+                        <span className="absolute left-2 top-2 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-bold text-[#A8C686] border border-[#A8C686]/40">
                           {recommendation.rating}
                         </span>
                       )}
                     </div>
 
                     <div className="flex-1 space-y-2">
-                      <span className="inline-flex items-center gap-1 rounded bg-[#caef6b]/15 px-2 py-0.5 text-[10px] font-bold text-[#caef6b] border border-[#caef6b]/30">
+                      <span className="inline-flex items-center gap-1 rounded bg-[#A8C686]/15 px-2 py-0.5 text-[10px] font-bold text-[#A8C686] border border-[#A8C686]/30">
                         <CheckCircle2 className="size-3" />
                         Phù hợp nhất ({recommendation.matchScore}% tương thích)
                       </span>
                       <h4 className="text-base font-bold text-white flex items-center gap-2">
-                        <Film className="size-4 text-[#caef6b] shrink-0" />
+                        <Film className="size-4 text-[#A8C686] shrink-0" />
                         <span>{recommendation.title}</span>
                       </h4>
                       <p className="text-xs text-[#9ba9ba]">{recommendation.genre}</p>
@@ -558,7 +558,7 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
                         if (onSelectMovie) onSelectMovie(recommendation.title)
                         onClose()
                       }}
-                      className="flex-1 h-9 rounded-lg bg-[#caef6b] text-xs font-bold text-[#090d14] hover:bg-[#b8df5b] shadow-sm cursor-pointer"
+                      className="flex-1 h-9 rounded-lg bg-[#A8C686] text-xs font-bold text-[#090d14] hover:bg-[#96B574] shadow-sm cursor-pointer"
                     >
                       <span>Đặt vé phim {recommendation.title} ngay</span>
                       <ArrowRight className="size-3.5 ml-1.5" />
@@ -566,7 +566,7 @@ export const AIMoodModal: React.FC<AIMoodModalProps> = ({
                     <button
                       onClick={() => handleAnalyze(true)}
                       disabled={analyzing}
-                      className="h-9 px-3 rounded-lg border border-[#caef6b]/40 bg-[#172e1c] text-xs font-semibold text-[#caef6b] hover:bg-[#203e27] hover:text-white transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="h-9 px-3 rounded-lg border border-[#A8C686]/40 bg-[#172e1c] text-xs font-semibold text-[#A8C686] hover:bg-[#203e27] hover:text-white transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                       title="Gợi ý một bộ phim khác phù hợp hơn"
                     >
                       <RotateCcw className={`size-3.5 ${analyzing ? "animate-spin" : ""}`} />

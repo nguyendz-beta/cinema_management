@@ -1,5 +1,5 @@
 // Cấu hình API cơ sở cho kết nối Frontend -> Backend
-export const API_BASE_URL = "http://localhost:3001/api";
+export const API_BASE_URL: string = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
 
 // Mặc định 30s: tránh trường hợp request treo khiến UI quay vô hạn
 export const DEFAULT_TIMEOUT_MS = 30000;
@@ -49,6 +49,13 @@ export async function apiRequest<T = any>(
     });
 
     const data = await response.json().catch(() => ({}));
+
+    // Token hết hạn hoặc tài khoản bị khóa: đăng xuất và về trang đăng nhập
+    if (response.status === 401 && token) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      window.location.assign("/login");
+    }
 
     if (!response.ok) {
       return {

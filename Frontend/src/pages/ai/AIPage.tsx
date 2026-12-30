@@ -164,7 +164,7 @@ export const AIPage = () => {
             {/* 1. Header */}
             <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#caef6b]">
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#A8C686]">
                         Trợ lý điện ảnh thông minh
                     </span>
                     <h1 className="mt-1 text-3xl font-black tracking-tight text-white sm:text-4xl">
@@ -190,7 +190,7 @@ export const AIPage = () => {
                 <div className="space-y-6 lg:col-span-4">
                     <div className="rounded-2xl border border-[#1f2c3d] bg-[#121923] p-6 shadow-xl">
                         <div className="flex items-center gap-2 border-b border-[#1f2c3d] pb-4">
-                            <Compass className="size-5 text-[#caef6b]" />
+                            <Compass className="size-5 text-[#A8C686]" />
                             <h2 className="text-base font-bold text-white">Gu & Sở thích xem phim</h2>
                         </div>
 
@@ -207,7 +207,7 @@ export const AIPage = () => {
                                             onClick={() => setSelectedGenre(g)}
                                             className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-all ${
                                                 selectedGenre === g
-                                                    ? "border border-[#caef6b] bg-[#caef6b]/15 text-[#caef6b]"
+                                                    ? "border border-[#A8C686] bg-[#A8C686]/15 text-[#A8C686]"
                                                     : "border border-[#243041] bg-[#1a2431] text-[#9ba9ba] hover:text-white"
                                             }`}
                                         >
@@ -234,7 +234,7 @@ export const AIPage = () => {
                                             onClick={() => setSelectedMood(m)}
                                             className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-all ${
                                                 selectedMood === m
-                                                    ? "border border-[#caef6b] bg-[#caef6b]/15 text-[#caef6b]"
+                                                    ? "border border-[#A8C686] bg-[#A8C686]/15 text-[#A8C686]"
                                                     : "border border-[#243041] bg-[#1a2431] text-[#9ba9ba] hover:text-white"
                                             }`}
                                         >
@@ -252,7 +252,7 @@ export const AIPage = () => {
                                 <select
                                     value={selectedCinema}
                                     onChange={(e) => setSelectedCinema(e.target.value)}
-                                    className="mt-2 flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#f4f6f7] transition-all focus:border-[#caef6b] focus:outline-none"
+                                    className="mt-2 flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#E4E8EC] transition-all focus:border-[#A8C686] focus:outline-none"
                                 >
                                     <option value="Cinema Nguyễn Du">Cinema Nguyễn Du (Quận 1)</option>
                                     <option value="Cinema Thảo Điền">Cinema Thảo Điền (TP. Thủ Đức)</option>
@@ -277,7 +277,7 @@ export const AIPage = () => {
                                             onClick={() => setSelectedTimeRange(t)}
                                             className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-all ${
                                                 selectedTimeRange === t
-                                                    ? "border border-[#caef6b] bg-[#caef6b]/15 text-[#caef6b]"
+                                                    ? "border border-[#A8C686] bg-[#A8C686]/15 text-[#A8C686]"
                                                     : "border border-[#243041] bg-[#1a2431] text-[#9ba9ba] hover:text-white"
                                             }`}
                                         >
@@ -290,7 +290,7 @@ export const AIPage = () => {
                             <Button
                                 onClick={handleGenerateRecommendation}
                                 disabled={isThinking}
-                                className="w-full rounded-xl bg-[#caef6b] font-bold text-[#090d14] hover:bg-[#b8df5b] shadow-lg shadow-[#caef6b]/10"
+                                className="w-full rounded-xl bg-[#A8C686] font-bold text-[#090d14] hover:bg-[#96B574] shadow-lg shadow-[#A8C686]/10"
                             >
                                 <Sparkles className="mr-2 size-4" />
                                 {isThinking ? "AI đang tư vấn..." : "Tạo gợi ý theo gu"}
@@ -300,7 +300,7 @@ export const AIPage = () => {
 
                     {/* AI Helper Tip Card */}
                     <div className="rounded-2xl border border-[#2a3c25] bg-[#121f15] p-5 text-xs text-[#9ba9ba]">
-                        <div className="flex items-center gap-2 font-bold text-[#caef6b]">
+                        <div className="flex items-center gap-2 font-bold text-[#A8C686]">
                             <Bot className="size-4" />
                             <span>Mẹo hỏi AI hiệu quả</span>
                         </div>
@@ -315,12 +315,12 @@ export const AIPage = () => {
                     {/* Chat Header Status */}
                     <div className="flex items-center justify-between border-b border-[#1f2c3d] pb-4">
                         <div className="flex items-center gap-2">
-                            <span className="flex size-2 rounded-full bg-[#caef6b] animate-pulse" />
+                            <span className="flex size-2 rounded-full bg-[#A8C686] animate-pulse" />
                             <span className="text-xs font-semibold text-[#9ba9ba]">
                                 Gemini Cinema AI · Đang trực tuyến · {selectedCinema}
                             </span>
                         </div>
-                        <Badge className="border-[#2a3c25] bg-[#162518] text-[#caef6b] text-[10px]">
+                        <Badge className="border-[#2a3c25] bg-[#162518] text-[#A8C686] text-[10px]">
                             Google GenAI Connected
                         </Badge>
                     </div>
@@ -333,7 +333,7 @@ export const AIPage = () => {
                                 className={`flex gap-3 ${msg.sender === "user" ? "justify-end" : "justify-start"}`}
                             >
                                 {msg.sender === "ai" && (
-                                    <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#caef6b] text-[#090d14]">
+                                    <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#A8C686] text-[#090d14]">
                                         <Sparkles className="size-4" />
                                     </div>
                                 )}
@@ -342,7 +342,7 @@ export const AIPage = () => {
                                     className={`max-w-[85%] rounded-2xl p-4 text-xs sm:text-sm leading-relaxed ${
                                         msg.sender === "user"
                                             ? "bg-[#1a2838] text-white border border-[#2f4057]"
-                                            : "bg-[#0e141d] text-[#f4f6f7] border border-[#1f2c3d]"
+                                            : "bg-[#0e141d] text-[#E4E8EC] border border-[#1f2c3d]"
                                     }`}
                                 >
                                     <p className="whitespace-pre-line">{msg.text}</p>
@@ -371,11 +371,11 @@ export const AIPage = () => {
                                                             <h4 className="line-clamp-1 text-xs font-bold text-white">
                                                                 {rec.title}
                                                             </h4>
-                                                            <Badge className="border-[#2a3c25] bg-[#162518] text-[#caef6b] text-[9px] px-1 py-0">
+                                                            <Badge className="border-[#2a3c25] bg-[#162518] text-[#A8C686] text-[9px] px-1 py-0">
                                                                 {rec.rating}
                                                             </Badge>
                                                         </div>
-                                                        <div className="mt-1 text-[10px] text-[#caef6b] font-medium">
+                                                        <div className="mt-1 text-[10px] text-[#A8C686] font-medium">
                                                             {rec.genre} · {rec.duration}
                                                         </div>
                                                         <p className="mt-1.5 line-clamp-2 text-[11px] text-[#9ba9ba] leading-tight">
@@ -393,7 +393,7 @@ export const AIPage = () => {
                                                                 )}&cinema=${encodeURIComponent(selectedCinema)}`
                                                             )
                                                         }
-                                                        className="mt-3 w-full rounded-lg bg-[#caef6b] py-1.5 text-xs font-bold text-[#090d14] hover:bg-[#b8df5b]"
+                                                        className="mt-3 w-full rounded-lg bg-[#A8C686] py-1.5 text-xs font-bold text-[#090d14] hover:bg-[#96B574]"
                                                     >
                                                         <Film className="mr-1.5 size-3" />
                                                         Đặt vé ngay
@@ -415,11 +415,11 @@ export const AIPage = () => {
                         {/* Thinking animation indicator */}
                         {isThinking && (
                             <div className="flex gap-3 justify-start">
-                                <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#caef6b] text-[#090d14]">
+                                <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#A8C686] text-[#090d14]">
                                     <Sparkles className="size-4 animate-spin" />
                                 </div>
-                                <div className="rounded-2xl border border-[#2a3c25] bg-[#121f15] p-4 text-xs text-[#caef6b] flex items-center gap-2">
-                                    <span className="flex size-2 rounded-full bg-[#caef6b] animate-ping" />
+                                <div className="rounded-2xl border border-[#2a3c25] bg-[#121f15] p-4 text-xs text-[#A8C686] flex items-center gap-2">
+                                    <span className="flex size-2 rounded-full bg-[#A8C686] animate-ping" />
                                     <span>AI đang phân tích sở thích và tìm phim phù hợp nhất...</span>
                                 </div>
                             </div>
@@ -444,7 +444,7 @@ export const AIPage = () => {
                                     key={prompt}
                                     disabled={isThinking}
                                     onClick={() => handleSendMessage(prompt)}
-                                    className="rounded-full border border-[#243041] bg-[#0e141d] px-3 py-1 text-xs text-[#9ba9ba] hover:border-[#caef6b] hover:text-white transition-all disabled:opacity-50"
+                                    className="rounded-full border border-[#243041] bg-[#0e141d] px-3 py-1 text-xs text-[#9ba9ba] hover:border-[#A8C686] hover:text-white transition-all disabled:opacity-50"
                                 >
                                     {prompt}
                                 </button>
@@ -469,7 +469,7 @@ export const AIPage = () => {
                             <Button
                                 type="submit"
                                 disabled={isThinking || !inputMessage.trim()}
-                                className="size-11 shrink-0 rounded-xl bg-[#caef6b] p-0 text-[#090d14] hover:bg-[#b8df5b] disabled:opacity-50"
+                                className="size-11 shrink-0 rounded-xl bg-[#A8C686] p-0 text-[#090d14] hover:bg-[#96B574] disabled:opacity-50"
                             >
                                 <Send className="size-4" />
                             </Button>

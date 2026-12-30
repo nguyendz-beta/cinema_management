@@ -132,7 +132,7 @@ export const AutoScheduleModal = ({ onClose, onApply, onApplied }: AutoScheduleM
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-[#1f2c3d] pb-4">
           <div className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-[#caef6b]/15 text-[#caef6b]">
+            <div className="flex size-10 items-center justify-center rounded-xl bg-[#A8C686]/15 text-[#A8C686]">
               <Sparkles className="size-5" />
             </div>
             <div>
@@ -158,7 +158,7 @@ export const AutoScheduleModal = ({ onClose, onApply, onApplied }: AutoScheduleM
             {/* Ngày + buffer */}
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <label htmlFor="ai-date" className="text-[11px] font-bold uppercase tracking-wider text-[#caef6b]">
+                <label htmlFor="ai-date" className="text-[11px] font-bold uppercase tracking-wider text-[#A8C686]">
                   Ngày chiếu
                 </label>
                 <input
@@ -166,14 +166,14 @@ export const AutoScheduleModal = ({ onClose, onApply, onApplied }: AutoScheduleM
                   type="date"
                   value={date}
                   onChange={(event) => setDate(event.target.value)}
-                  className="h-10 w-full rounded-xl border border-[#243041] bg-[#121923] px-3 text-sm text-[#f4f6f7] [color-scheme:dark] focus:border-[#caef6b] focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#243041] bg-[#121923] px-3 text-sm text-[#E4E8EC] [color-scheme:dark] focus:border-[#A8C686] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="ai-buffer" className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#caef6b]">
+                <label htmlFor="ai-buffer" className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#A8C686]">
                   <span>Buffer dọn phòng</span>
-                  <span className="text-[#f4f6f7]">{buffer} phút</span>
+                  <span className="text-[#E4E8EC]">{buffer} phút</span>
                 </label>
                 <input
                   id="ai-buffer"
@@ -183,7 +183,7 @@ export const AutoScheduleModal = ({ onClose, onApply, onApplied }: AutoScheduleM
                   step={1}
                   value={buffer}
                   onChange={(event) => setBuffer(Number(event.target.value))}
-                  className="h-10 w-full accent-[#caef6b]"
+                  className="h-10 w-full accent-[#A8C686]"
                 />
                 <p className="text-[10px] text-[#9ba9ba]">Cho phép 15–20 phút giữa 2 suất cùng phòng.</p>
               </div>
@@ -192,7 +192,7 @@ export const AutoScheduleModal = ({ onClose, onApply, onApplied }: AutoScheduleM
             {/* Phim */}
             <div>
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#caef6b]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#A8C686]">
                   Phim cần xếp lịch ({movieIds.length}/{ADMIN_MOVIES.length})
                 </span>
                 <div className="flex gap-2 text-[10px] font-semibold">
@@ -221,7 +221,7 @@ export const AutoScheduleModal = ({ onClose, onApply, onApplied }: AutoScheduleM
                       key={movie.id}
                       className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-[11px] transition-colors ${
                         active
-                          ? "border-[#caef6b]/60 bg-[#162518] text-white"
+                          ? "border-[#A8C686]/60 bg-[#162518] text-white"
                           : "border-[#243041] bg-[#121923] text-[#9ba9ba] hover:border-[#35465d]"
                       }`}
                     >
@@ -229,7 +229,7 @@ export const AutoScheduleModal = ({ onClose, onApply, onApplied }: AutoScheduleM
                         type="checkbox"
                         checked={active}
                         onChange={() => toggleNumber(movie.id, movieIds, setMovieIds)}
-                        className="size-3.5 accent-[#caef6b]"
+                        className="size-3.5 accent-[#A8C686]"
                       />
                       <span className="truncate font-semibold">{movie.title}</span>
                       <span className="ml-auto shrink-0 text-[10px] text-[#9ba9ba]">{movie.duration}</span>
@@ -242,7 +242,7 @@ export const AutoScheduleModal = ({ onClose, onApply, onApplied }: AutoScheduleM
             {/* Phòng */}
             <div>
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#caef6b]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#A8C686]">
                   Phòng chiếu ({roomIds.length}/{ADMIN_ROOMS.length})
                 </span>
                 <div className="flex gap-2 text-[10px] font-semibold">
@@ -271,7 +271,7 @@ export const AutoScheduleModal = ({ onClose, onApply, onApplied }: AutoScheduleM
                       key={room.id}
                       className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-[11px] transition-colors ${
                         active
-                          ? "border-[#caef6b]/60 bg-[#162518] text-white"
+                          ? "border-[#A8C686]/60 bg-[#162518] text-white"
                           : "border-[#243041] bg-[#121923] text-[#9ba9ba] hover:border-[#35465d]"
                       }`}
                     >
@@ -279,7 +279,7 @@ export const AutoScheduleModal = ({ onClose, onApply, onApplied }: AutoScheduleM
                         type="checkbox"
                         checked={active}
                         onChange={() => toggleNumber(room.id, roomIds, setRoomIds)}
-                        className="size-3.5 accent-[#caef6b]"
+                        className="size-3.5 accent-[#A8C686]"
                       />
                       <span className="font-semibold">{room.name}</span>
                       <span className="ml-auto text-[10px] text-[#9ba9ba]">{room.format}</span>
@@ -308,7 +308,7 @@ export const AutoScheduleModal = ({ onClose, onApply, onApplied }: AutoScheduleM
               <Button
                 onClick={() => void handleGenerate()}
                 disabled={isLoading}
-                className="h-10 rounded-xl bg-[#caef6b] px-5 text-xs font-bold text-[#090d14] hover:bg-[#b8df5b] disabled:opacity-60"
+                className="h-10 rounded-xl bg-[#A8C686] px-5 text-xs font-bold text-[#090d14] hover:bg-[#96B574] disabled:opacity-60"
               >
                 {isLoading ? (
                   <span className="flex items-center gap-2">
@@ -327,7 +327,7 @@ export const AutoScheduleModal = ({ onClose, onApply, onApplied }: AutoScheduleM
         ) : (
           <div className="mt-5 space-y-4">
             {applied && (
-              <div className="flex items-center gap-2 rounded-xl border border-[#2a3c25] bg-[#162518] px-3 py-2 text-[11px] font-semibold text-[#caef6b]">
+              <div className="flex items-center gap-2 rounded-xl border border-[#2a3c25] bg-[#162518] px-3 py-2 text-[11px] font-semibold text-[#A8C686]">
                 <Check className="size-4" />
                 Đã ghi lịch chiếu vào database. Mở trang Suất chiếu để xem.
               </div>

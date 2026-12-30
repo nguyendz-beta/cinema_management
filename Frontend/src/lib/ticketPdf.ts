@@ -283,7 +283,7 @@ export async function exportTicketToPdf(ticket: TicketPdfData): Promise<void> {
     throw new Error("Trình duyệt không hỗ trợ xuất đồ họa PDF Canvas.")
   }
 
-  const fontStack = "'Figtree Variable', 'Segoe UI', Roboto, Arial, sans-serif"
+  const fontStack = "'Inter Variable', 'Segoe UI', Roboto, Arial, sans-serif"
   const monoStack = "'Consolas', 'Courier New', monospace"
 
   // 1. NỀN TRANG A4 SÁNG THANH LỊCH (TIẾT KIỆM MỰC KHI IN & NỔI BẬT THẺ VÉ)
@@ -328,14 +328,14 @@ export async function exportTicketToPdf(ticket: TicketPdfData): Promise<void> {
   ctx.fillRect(cardX, cardY, cardW, headerH)
 
   // Thanh viền điểm nhấn xanh cốm đặc trưng trên đỉnh
-  ctx.fillStyle = "#caef6b"
+  ctx.fillStyle = "#A8C686"
   ctx.fillRect(cardX, cardY, cardW, 10)
 
   // Logo icon cuống vé bên trái
   const logoX = cardX + 56
   const logoY = cardY + 62
   drawRoundedRect(ctx, logoX, logoY, 82, 82, 20)
-  ctx.fillStyle = "#caef6b"
+  ctx.fillStyle = "#A8C686"
   ctx.fill()
 
   ctx.fillStyle = "#090d14"
@@ -347,7 +347,7 @@ export async function exportTicketToPdf(ticket: TicketPdfData): Promise<void> {
   // Tên thương hiệu & tiêu đề vé
   ctx.textAlign = "left"
   ctx.textBaseline = "alphabetic"
-  ctx.fillStyle = "#caef6b"
+  ctx.fillStyle = "#A8C686"
   ctx.font = `700 18px ${fontStack}`
   ctx.fillText("VÉ XEM PHIM ĐIỆN TỬ · OFFICIAL E-TICKET", logoX + 106, logoY + 26)
 
@@ -373,10 +373,10 @@ export async function exportTicketToPdf(ticket: TicketPdfData): Promise<void> {
   ctx.fillStyle = isCancelled ? "#3b1219" : "#182c1b"
   ctx.fill()
   ctx.lineWidth = 2
-  ctx.strokeStyle = isCancelled ? "#f87171" : "#caef6b"
+  ctx.strokeStyle = isCancelled ? "#f87171" : "#A8C686"
   ctx.stroke()
 
-  ctx.fillStyle = isCancelled ? "#fca5a5" : "#caef6b"
+  ctx.fillStyle = isCancelled ? "#fca5a5" : "#A8C686"
   ctx.font = `800 17px ${fontStack}`
   ctx.textAlign = "center"
   ctx.textBaseline = "middle"
@@ -419,7 +419,7 @@ export async function exportTicketToPdf(ticket: TicketPdfData): Promise<void> {
     ctx.fillStyle = fallbackGrad
     ctx.fillRect(padX, heroTop, posterW, posterH)
 
-    ctx.fillStyle = "#caef6b"
+    ctx.fillStyle = "#A8C686"
     ctx.font = `900 26px ${fontStack}`
     ctx.textAlign = "center"
     ctx.fillText("CINEMA", padX + posterW / 2, heroTop + posterH / 2 - 12)
@@ -440,9 +440,9 @@ export async function exportTicketToPdf(ticket: TicketPdfData): Promise<void> {
   ctx.fillStyle = "#090d14"
   ctx.fill()
   ctx.lineWidth = 1.5
-  ctx.strokeStyle = "#caef6b"
+  ctx.strokeStyle = "#A8C686"
   ctx.stroke()
-  ctx.fillStyle = "#caef6b"
+  ctx.fillStyle = "#A8C686"
   ctx.font = `800 18px ${fontStack}`
   ctx.textAlign = "center"
   ctx.textBaseline = "middle"
@@ -728,7 +728,7 @@ export async function exportTicketToPdf(ticket: TicketPdfData): Promise<void> {
   ctx.fill()
 
   ctx.textAlign = "left"
-  ctx.fillStyle = "#caef6b"
+  ctx.fillStyle = "#A8C686"
   ctx.font = `800 19px ${fontStack}`
   ctx.fillText("TỔNG THANH TOÁN", padX + 34, totalBoxY + 52)
   ctx.fillStyle = "#9ba9ba"
@@ -736,7 +736,7 @@ export async function exportTicketToPdf(ticket: TicketPdfData): Promise<void> {
   ctx.fillText("Đã bao gồm thuế GTGT (VAT)", padX + 34, totalBoxY + 84)
 
   ctx.textAlign = "right"
-  ctx.fillStyle = "#caef6b"
+  ctx.fillStyle = "#A8C686"
   ctx.font = `900 42px ${fontStack}`
   ctx.fillText(ticket.totalPriceText, padX + leftW - 34, totalBoxY + 76)
 
@@ -843,7 +843,7 @@ export async function exportTicketToPdf(ticket: TicketPdfData): Promise<void> {
   ctx.fillStyle = "#090d14"
   ctx.fill()
 
-  ctx.fillStyle = "#caef6b"
+  ctx.fillStyle = "#A8C686"
   ctx.font = `800 24px ${monoStack}`
   ctx.textAlign = "center"
   ctx.textBaseline = "middle"

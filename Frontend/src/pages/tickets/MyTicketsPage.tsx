@@ -65,7 +65,7 @@ export const MyTicketsPage = () => {
 
     const storedUser = localStorage.getItem("user")
     const user = storedUser ? JSON.parse(storedUser) : null
-    const userId = user?.id || 1
+    const userId = user?.id || 0
 
     const [tickets, setTickets] = useState<DisplayTicket[]>([])
     const [isLoading, setIsLoading] = useState<boolean>(true)
@@ -224,7 +224,7 @@ export const MyTicketsPage = () => {
         <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:px-12 lg:py-12">
             {/* 1. Header & Title */}
             <div className="mb-8">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#caef6b]">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A8C686]">
                     Những buổi hẹn của bạn
                 </span>
                 <h1 className="mt-1 text-3xl font-black tracking-tight text-white sm:text-4xl">
@@ -239,12 +239,12 @@ export const MyTicketsPage = () => {
             <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div className="flex items-center justify-between rounded-2xl border border-[#2a3c25] bg-[#121f15] p-5 shadow-lg">
                     <div>
-                        <div className="text-3xl font-extrabold text-[#caef6b]">
+                        <div className="text-3xl font-extrabold text-[#A8C686]">
                             {String(upcomingCount).padStart(2, "0")}
                         </div>
                         <div className="mt-1 text-xs font-medium text-[#9ba9ba]">Vé sắp xem</div>
                     </div>
-                    <div className="flex size-10 items-center justify-center rounded-xl bg-[#caef6b]/10 text-[#caef6b]">
+                    <div className="flex size-10 items-center justify-center rounded-xl bg-[#A8C686]/10 text-[#A8C686]">
                         <Ticket className="size-5" />
                     </div>
                 </div>
@@ -263,12 +263,12 @@ export const MyTicketsPage = () => {
 
                 <div className="flex items-center justify-between rounded-2xl border border-[#1f2c3d] bg-[#121923] p-5 shadow-lg">
                     <div>
-                        <div className="text-3xl font-extrabold text-[#caef6b]">
+                        <div className="text-3xl font-extrabold text-[#A8C686]">
                             {memberPoints}
                         </div>
                         <div className="mt-1 text-xs font-medium text-[#9ba9ba]">Điểm VIP tích lũy</div>
                     </div>
-                    <div className="flex size-10 items-center justify-center rounded-xl bg-[#1a2431] text-[#caef6b]">
+                    <div className="flex size-10 items-center justify-center rounded-xl bg-[#1a2431] text-[#A8C686]">
                         <CheckCircle2 className="size-5" />
                     </div>
                 </div>
@@ -280,7 +280,7 @@ export const MyTicketsPage = () => {
                     onClick={() => setFilterTab("all")}
                     className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
                         filterTab === "all"
-                            ? "bg-[#caef6b] text-[#090d14]"
+                            ? "bg-[#A8C686] text-[#090d14]"
                             : "bg-[#121923] text-[#9ba9ba] hover:text-white"
                     }`}
                 >
@@ -290,7 +290,7 @@ export const MyTicketsPage = () => {
                     onClick={() => setFilterTab("upcoming")}
                     className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
                         filterTab === "upcoming"
-                            ? "bg-[#caef6b] text-[#090d14]"
+                            ? "bg-[#A8C686] text-[#090d14]"
                             : "bg-[#121923] text-[#9ba9ba] hover:text-white"
                     }`}
                 >
@@ -300,7 +300,7 @@ export const MyTicketsPage = () => {
                     onClick={() => setFilterTab("completed")}
                     className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
                         filterTab === "completed"
-                            ? "bg-[#caef6b] text-[#090d14]"
+                            ? "bg-[#A8C686] text-[#090d14]"
                             : "bg-[#121923] text-[#9ba9ba] hover:text-white"
                     }`}
                 >
@@ -310,7 +310,7 @@ export const MyTicketsPage = () => {
                     onClick={() => setFilterTab("cancelled")}
                     className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
                         filterTab === "cancelled"
-                            ? "bg-[#caef6b] text-[#090d14]"
+                            ? "bg-[#A8C686] text-[#090d14]"
                             : "bg-[#121923] text-[#9ba9ba] hover:text-white"
                     }`}
                 >
@@ -321,7 +321,7 @@ export const MyTicketsPage = () => {
             {/* Loading Indicator */}
             {isLoading && (
                 <div className="py-16 flex flex-col items-center justify-center text-center">
-                    <Loader2 className="size-8 text-[#caef6b] animate-spin mb-3" />
+                    <Loader2 className="size-8 text-[#A8C686] animate-spin mb-3" />
                     <p className="text-sm text-[#9ba9ba]">
                         Đang tải danh sách vé từ cơ sở dữ liệu...
                     </p>
@@ -352,7 +352,7 @@ export const MyTicketsPage = () => {
                                     onClick={() => setSelectedTicketId(ticket.id)}
                                     className={`group relative cursor-pointer overflow-hidden rounded-2xl border p-5 transition-all duration-300 ${
                                         isSelected
-                                            ? "border-[#caef6b] bg-[#121923] shadow-[0_0_25px_rgba(202,239,107,0.1)]"
+                                            ? "border-[#A8C686] bg-[#121923] shadow-[0_0_25px_rgba(168,198,134,0.1)]"
                                             : "border-[#1f2c3d] bg-[#0e141d] hover:border-[#2f4057]"
                                     }`}
                                 >
@@ -366,7 +366,7 @@ export const MyTicketsPage = () => {
                                         <div className="flex-1 space-y-1.5">
                                             <div className="flex items-center gap-2">
                                                 {ticket.status === "upcoming" ? (
-                                                    <span className="rounded border border-[#2a3c25] bg-[#162518] px-2 py-0.5 text-[10px] font-bold text-[#caef6b]">
+                                                    <span className="rounded border border-[#2a3c25] bg-[#162518] px-2 py-0.5 text-[10px] font-bold text-[#A8C686]">
                                                         Sắp xem
                                                     </span>
                                                 ) : ticket.status === "completed" ? (
@@ -383,17 +383,17 @@ export const MyTicketsPage = () => {
                                                 </span>
                                             </div>
 
-                                            <h3 className="text-base font-bold text-white group-hover:text-[#caef6b] transition-colors">
+                                            <h3 className="text-base font-bold text-white group-hover:text-[#A8C686] transition-colors">
                                                 {ticket.movieTitle}
                                             </h3>
 
                                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#9ba9ba]">
                                                 <span className="flex items-center gap-1 text-white font-medium">
-                                                    <MapPin className="size-3 text-[#caef6b]" />
+                                                    <MapPin className="size-3 text-[#A8C686]" />
                                                     {ticket.cinema} ({ticket.room})
                                                 </span>
                                                 <span className="flex items-center gap-1">
-                                                    <Clock className="size-3 text-[#caef6b]" />
+                                                    <Clock className="size-3 text-[#A8C686]" />
                                                     {ticket.showtime} · {ticket.date}
                                                 </span>
                                             </div>
@@ -411,7 +411,7 @@ export const MyTicketsPage = () => {
                                             </div>
 
                                             <div className="pt-2 flex items-center justify-between">
-                                                <div className="text-sm font-black text-[#caef6b]">
+                                                <div className="text-sm font-black text-[#A8C686]">
                                                     {ticket.totalPrice}
                                                 </div>
 
@@ -423,7 +423,7 @@ export const MyTicketsPage = () => {
                                                                 e.stopPropagation()
                                                                 void handleDownloadTicketPdf(ticket)
                                                             }}
-                                                            className="inline-flex items-center gap-1 rounded-xl border border-[#2a3c25] bg-[#1a2c1d] px-3 py-1 text-xs font-semibold text-[#caef6b] hover:bg-[#223925] transition-colors cursor-pointer"
+                                                            className="inline-flex items-center gap-1 rounded-xl border border-[#2a3c25] bg-[#1a2c1d] px-3 py-1 text-xs font-semibold text-[#A8C686] hover:bg-[#223925] transition-colors cursor-pointer"
                                                         >
                                                             <FileDown className="size-3.5" />
                                                             <span>Xuất PDF</span>
@@ -446,13 +446,13 @@ export const MyTicketsPage = () => {
                         <div className="sticky top-28 rounded-2xl border border-[#1f2c3d] bg-[#121923] p-6 shadow-xl">
                             <div className="flex items-center justify-between border-b border-[#1f2c3d] pb-4">
                                 <div className="flex items-center gap-2">
-                                    <Ticket className="size-5 text-[#caef6b]" />
+                                    <Ticket className="size-5 text-[#A8C686]" />
                                     <h2 className="text-base font-bold text-white">
                                         Chi tiết vé điện tử
                                     </h2>
                                 </div>
                                 {selectedTicket.status === "upcoming" && (
-                                    <span className="rounded-full border border-[#2a3c25] bg-[#162518] px-2.5 py-0.5 text-[10px] font-bold text-[#caef6b]">
+                                    <span className="rounded-full border border-[#2a3c25] bg-[#162518] px-2.5 py-0.5 text-[10px] font-bold text-[#A8C686]">
                                         Hợp lệ Check-in
                                     </span>
                                 )}
@@ -491,7 +491,7 @@ export const MyTicketsPage = () => {
                                         size={156}
                                     />
                                 </div>
-                                <div className="mt-3 text-xs font-mono font-bold tracking-wider text-[#caef6b]">
+                                <div className="mt-3 text-xs font-mono font-bold tracking-wider text-[#A8C686]">
                                     {selectedTicket.code}
                                 </div>
                                 <p className="mt-1 text-[11px] text-[#9ba9ba]">
@@ -529,7 +529,7 @@ export const MyTicketsPage = () => {
                                 </div>
                                 <div className="flex justify-between gap-3 pt-3">
                                     <span className="text-[#9ba9ba] shrink-0">Ghế ngồi</span>
-                                    <span className="font-semibold text-[#caef6b] text-right">
+                                    <span className="font-semibold text-[#A8C686] text-right">
                                         {selectedTicket.seats}
                                     </span>
                                 </div>
@@ -541,7 +541,7 @@ export const MyTicketsPage = () => {
                                 </div>
                                 <div className="flex justify-between pt-3">
                                     <span className="text-[#9ba9ba]">Tổng tiền đã thanh toán</span>
-                                    <span className="text-sm font-black text-[#caef6b]">
+                                    <span className="text-sm font-black text-[#A8C686]">
                                         {selectedTicket.totalPrice}
                                     </span>
                                 </div>
@@ -553,7 +553,7 @@ export const MyTicketsPage = () => {
                                     <Button
                                         disabled={exportingCode === selectedTicket.code}
                                         onClick={() => void handleDownloadTicketPdf(selectedTicket)}
-                                        className="w-full rounded-xl bg-[#caef6b] font-bold text-[#090d14] hover:bg-[#b8df5b] cursor-pointer"
+                                        className="w-full rounded-xl bg-[#A8C686] font-bold text-[#090d14] hover:bg-[#96B574] cursor-pointer"
                                     >
                                         {exportingCode === selectedTicket.code ? (
                                             <Loader2 className="mr-1.5 size-4 animate-spin" />
@@ -579,7 +579,7 @@ export const MyTicketsPage = () => {
                             {/* Support Box */}
                             <div className="mt-6 rounded-xl border border-[#1f2c3d] bg-[#0e141d] p-4 text-xs">
                                 <div className="flex items-center gap-2 font-semibold text-white">
-                                    <PhoneCall className="size-3.5 text-[#caef6b]" />
+                                    <PhoneCall className="size-3.5 text-[#A8C686]" />
                                     <span>
                                         Hotline rạp: {selectedTicket.cinemaPhone} · CSKH: 0123 456 789
                                     </span>
@@ -612,7 +612,7 @@ export const MyTicketsPage = () => {
                         <div className="rounded-2xl border border-[#1f2c3d] bg-[#090d14] p-4 text-xs space-y-2">
                             <p className="text-white">
                                 Bạn có chắc chắn muốn hủy vé cho phim{" "}
-                                <strong className="text-[#caef6b]">
+                                <strong className="text-[#A8C686]">
                                     {selectedTicket.movieTitle}
                                 </strong>{" "}
                                 không?

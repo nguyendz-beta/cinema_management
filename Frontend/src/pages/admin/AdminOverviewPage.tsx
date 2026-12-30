@@ -164,7 +164,7 @@ export const AdminOverviewPage = () => {
             <div className="flex flex-col gap-4 rounded-3xl border border-[#1f2c3d] bg-[#121923] p-5 shadow-xl sm:p-6">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
-                        <span className="text-[11px] font-bold uppercase tracking-widest text-[#caef6b]">
+                        <span className="text-[11px] font-bold uppercase tracking-widest text-[#A8C686]">
                             BẢNG ĐIỀU KHIỂN & BÁO CÁO DOANH THU
                         </span>
                         <h1 className="mt-1 text-2xl sm:text-3xl font-black tracking-tight text-white">
@@ -189,7 +189,7 @@ export const AdminOverviewPage = () => {
                         <Button
                             onClick={handleExportCSV}
                             disabled={!reportData}
-                            className="rounded-xl bg-[#caef6b] px-4 py-2 text-xs font-bold text-[#090d14] hover:bg-[#b8df5b]"
+                            className="rounded-xl bg-[#A8C686] px-4 py-2 text-xs font-bold text-[#090d14] hover:bg-[#96B574]"
                         >
                             <Download className="mr-1.5 size-3.5" />
                             Xuất CSV / Excel
@@ -210,7 +210,7 @@ export const AdminOverviewPage = () => {
                                 onClick={() => setPeriodType("day")}
                                 className={`flex-1 h-full flex items-center justify-center rounded-lg text-xs font-bold transition-all cursor-pointer ${
                                     periodType === "day"
-                                        ? "bg-[#caef6b] text-[#090d14] shadow"
+                                        ? "bg-[#A8C686] text-[#090d14] shadow"
                                         : "text-[#9ba9ba] hover:text-white"
                                 }`}
                             >
@@ -221,7 +221,7 @@ export const AdminOverviewPage = () => {
                                 onClick={() => setPeriodType("month")}
                                 className={`flex-1 h-full flex items-center justify-center rounded-lg text-xs font-bold transition-all cursor-pointer ${
                                     periodType === "month"
-                                        ? "bg-[#caef6b] text-[#090d14] shadow"
+                                        ? "bg-[#A8C686] text-[#090d14] shadow"
                                         : "text-[#9ba9ba] hover:text-white"
                                 }`}
                             >
@@ -232,7 +232,7 @@ export const AdminOverviewPage = () => {
                                 onClick={() => setPeriodType("range")}
                                 className={`flex-1 h-full flex items-center justify-center rounded-lg text-xs font-bold transition-all cursor-pointer ${
                                     periodType === "range"
-                                        ? "bg-[#caef6b] text-[#090d14] shadow"
+                                        ? "bg-[#A8C686] text-[#090d14] shadow"
                                         : "text-[#9ba9ba] hover:text-white"
                                 }`}
                             >
@@ -251,7 +251,7 @@ export const AdminOverviewPage = () => {
                                 : "Chu kỳ báo cáo"}
                         </label>
                         <div className="flex h-10 w-full items-center rounded-xl border border-[#243041] bg-[#0c1219] px-3">
-                            <Calendar className="mr-2 size-4 text-[#caef6b] shrink-0" />
+                            <Calendar className="mr-2 size-4 text-[#A8C686] shrink-0" />
                             {periodType === "day" ? (
                                 <input
                                     type="date"
@@ -278,7 +278,7 @@ export const AdminOverviewPage = () => {
                             Cụm rạp
                         </label>
                         <div className="flex h-10 w-full items-center rounded-xl border border-[#243041] bg-[#0c1219] px-3">
-                            <Building2 className="mr-2 size-4 text-[#caef6b] shrink-0" />
+                            <Building2 className="mr-2 size-4 text-[#A8C686] shrink-0" />
                             <select
                                 value={selectedCinemaId}
                                 onChange={(e) => setSelectedCinemaId(e.target.value)}
@@ -300,7 +300,7 @@ export const AdminOverviewPage = () => {
                         </label>
                         <div className="flex h-10 w-full items-center justify-between rounded-xl border border-[#2a3c25] bg-[#162518] px-3 text-xs">
                             <span className="text-[#9ba9ba] shrink-0">Đang hiển thị:</span>
-                            <span className="font-bold text-[#caef6b] truncate ml-1 text-right">
+                            <span className="font-bold text-[#A8C686] truncate ml-1 text-right">
                                 {periodType === "day"
                                     ? `Ngày ${formatISOToVN(selectedDate)}`
                                     : periodType === "month"
@@ -318,7 +318,7 @@ export const AdminOverviewPage = () => {
                 <div className="rounded-2xl border border-[#2a3c25] bg-[#121f15] p-5 shadow-lg">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-[#9ba9ba]">Doanh thu kỳ này</span>
-                        <div className="flex items-center gap-1 text-[11px] font-bold text-[#caef6b]">
+                        <div className="flex items-center gap-1 text-[11px] font-bold text-[#A8C686]">
                             <TrendingUp className="size-3" /> Thực tế
                         </div>
                     </div>
@@ -336,7 +336,7 @@ export const AdminOverviewPage = () => {
                 <div className="rounded-2xl border border-[#1f2c3d] bg-[#121923] p-5 shadow-lg">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-[#9ba9ba]">Vé đã bán</span>
-                        <div className="flex items-center gap-1 text-[11px] font-bold text-[#caef6b]">
+                        <div className="flex items-center gap-1 text-[11px] font-bold text-[#A8C686]">
                             <Ticket className="size-3" /> Tổng vé
                         </div>
                     </div>
@@ -350,7 +350,7 @@ export const AdminOverviewPage = () => {
                 <div className="rounded-2xl border border-[#1f2c3d] bg-[#121923] p-5 shadow-lg">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-[#9ba9ba]">Tỷ lệ lấp đầy ghế TB</span>
-                        <div className="flex items-center gap-1 text-[11px] font-bold text-[#caef6b]">
+                        <div className="flex items-center gap-1 text-[11px] font-bold text-[#A8C686]">
                             <TrendingUp className="size-3" /> Hiệu suất
                         </div>
                     </div>
@@ -364,7 +364,7 @@ export const AdminOverviewPage = () => {
                 <div className="rounded-2xl border border-[#1f2c3d] bg-[#121923] p-5 shadow-lg">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-[#9ba9ba]">Suất chiếu hoạt động</span>
-                        <span className="rounded border border-[#2a3c25] bg-[#162518] px-2 py-0.5 text-[9px] font-bold text-[#caef6b]">
+                        <span className="rounded border border-[#2a3c25] bg-[#162518] px-2 py-0.5 text-[9px] font-bold text-[#A8C686]">
                             Đã xếp lịch
                         </span>
                     </div>
@@ -381,7 +381,7 @@ export const AdminOverviewPage = () => {
             <div className="relative overflow-hidden rounded-3xl border border-[#2a3c25] bg-gradient-to-r from-[#121f15] via-[#0f1a12] to-[#121923] p-5 shadow-xl sm:p-6">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-start gap-4">
-                        <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#caef6b]/15 text-[#caef6b]">
+                        <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#A8C686]/15 text-[#A8C686]">
                             <Sparkles className="size-5" />
                         </div>
                         <div>
@@ -391,7 +391,7 @@ export const AdminOverviewPage = () => {
                                 tránh trùng lịch và chừa thời gian dọn phòng.
                             </p>
                             {lastApplied && (
-                                <p className="mt-2 text-[11px] font-semibold text-[#caef6b]">
+                                <p className="mt-2 text-[11px] font-semibold text-[#A8C686]">
                                     Đã thêm {lastApplied.count} suất cho{" "}
                                     {formatISOToVN(lastApplied.date)} ·{" "}
                                     <Link to="/admin/showtimes" className="underline underline-offset-2">
@@ -404,7 +404,7 @@ export const AdminOverviewPage = () => {
 
                     <Button
                         onClick={() => setIsAIModalOpen(true)}
-                        className="shrink-0 rounded-xl bg-[#caef6b] px-4 py-2.5 text-xs font-bold text-[#090d14] hover:bg-[#b8df5b]"
+                        className="shrink-0 rounded-xl bg-[#A8C686] px-4 py-2.5 text-xs font-bold text-[#090d14] hover:bg-[#96B574]"
                     >
                         <Sparkles className="mr-1.5 size-4" />
                         Mở AI xếp lịch
@@ -428,7 +428,7 @@ export const AdminOverviewPage = () => {
                                 {reportData?.startDate} đến {reportData?.endDate}
                             </p>
                         </div>
-                        <span className="rounded-lg border border-[#2a3c25] bg-[#162518] px-2.5 py-1 text-xs font-bold text-[#caef6b]">
+                        <span className="rounded-lg border border-[#2a3c25] bg-[#162518] px-2.5 py-1 text-xs font-bold text-[#A8C686]">
                             {reportData?.dailyTrend.length || 0} mốc thời gian
                         </span>
                     </div>
@@ -459,14 +459,14 @@ export const AdminOverviewPage = () => {
                                             style={{ height: `${heightPercent}%` }}
                                             className={`w-full rounded-t-lg transition-all duration-500 ${
                                                 isSelected || item.revenue > 0
-                                                    ? "bg-[#caef6b] shadow-[0_0_12px_rgba(202,239,107,0.3)]"
+                                                    ? "bg-[#A8C686] shadow-[0_0_12px_rgba(168,198,134,0.3)]"
                                                     : "bg-[#25364b] group-hover:bg-[#344d6b]"
                                             }`}
                                         />
                                     </div>
                                     <span
                                         className={`text-[10px] font-bold whitespace-nowrap ${
-                                            isSelected ? "text-[#caef6b]" : "text-[#9ba9ba]"
+                                            isSelected ? "text-[#A8C686]" : "text-[#9ba9ba]"
                                         }`}
                                     >
                                         {item.dayLabel.split(" ")[0]}
@@ -496,7 +496,7 @@ export const AdminOverviewPage = () => {
                                     className="flex items-center justify-between rounded-xl border border-[#1f2c3d] bg-[#0e141d] p-3 text-xs"
                                 >
                                     <div className="flex items-center gap-3">
-                                        <span className="flex size-6 items-center justify-center rounded-lg bg-[#1a2431] font-bold text-[#caef6b] text-xs">
+                                        <span className="flex size-6 items-center justify-center rounded-lg bg-[#1a2431] font-bold text-[#A8C686] text-xs">
                                             {idx + 1}
                                         </span>
                                         <div>
@@ -507,7 +507,7 @@ export const AdminOverviewPage = () => {
                                         </div>
                                     </div>
                                     <div className="text-right">
-                                        <div className="font-black text-[#caef6b]">
+                                        <div className="font-black text-[#A8C686]">
                                             {formatVND(movie.revenue)}
                                         </div>
                                     </div>
@@ -523,7 +523,7 @@ export const AdminOverviewPage = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#1f2c3d] pb-5">
                     <div>
                         <div className="flex items-center gap-2">
-                            <DoorOpen className="size-5 text-[#caef6b]" />
+                            <DoorOpen className="size-5 text-[#A8C686]" />
                             <h2 className="text-lg font-black text-white">
                                 Báo cáo Doanh thu chi tiết theo từng Phòng chiếu & Phim
                             </h2>
@@ -550,7 +550,7 @@ export const AdminOverviewPage = () => {
                 <div className="mt-6 space-y-4">
                     {loading ? (
                         <div className="py-12 text-center text-xs text-[#9ba9ba]">
-                            <RotateCw className="mx-auto mb-2 size-5 animate-spin text-[#caef6b]" />
+                            <RotateCw className="mx-auto mb-2 size-5 animate-spin text-[#A8C686]" />
                             Đang tổng hợp báo cáo doanh thu phòng và phim...
                         </div>
                     ) : filteredRooms.length === 0 ? (
@@ -572,7 +572,7 @@ export const AdminOverviewPage = () => {
                                         className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 cursor-pointer hover:bg-[#141d29]"
                                     >
                                         <div className="flex items-center gap-3">
-                                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#1a2431] text-[#caef6b]">
+                                            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#1a2431] text-[#A8C686]">
                                                 <DoorOpen className="size-5" />
                                             </div>
                                             <div>
@@ -580,13 +580,13 @@ export const AdminOverviewPage = () => {
                                                     <span className="font-bold text-white text-sm">
                                                         {room.roomName}
                                                     </span>
-                                                    <span className="rounded bg-[#1f2c3d] px-2 py-0.5 text-[10px] font-bold text-[#caef6b]">
+                                                    <span className="rounded bg-[#1f2c3d] px-2 py-0.5 text-[10px] font-bold text-[#A8C686]">
                                                         {room.format}
                                                     </span>
                                                     <span
                                                         className={`rounded px-1.5 py-0.5 text-[9px] font-bold ${
                                                             room.status === "active"
-                                                                ? "bg-[#162518] text-[#caef6b]"
+                                                                ? "bg-[#162518] text-[#A8C686]"
                                                                 : "bg-[#2d1b1b] text-[#ef6b6b]"
                                                         }`}
                                                     >
@@ -606,13 +606,13 @@ export const AdminOverviewPage = () => {
                                                     Vé bán ra: <span className="text-white font-bold">{room.ticketsSold}</span>
                                                 </div>
                                                 <div className="text-[10px] text-[#9ba9ba]">
-                                                    Lấp đầy: <span className="text-[#caef6b] font-bold">{room.occupancyRate}%</span>
+                                                    Lấp đầy: <span className="text-[#A8C686] font-bold">{room.occupancyRate}%</span>
                                                 </div>
                                             </div>
 
                                             <div className="text-right">
                                                 <div className="text-xs text-[#9ba9ba]">Doanh thu</div>
-                                                <div className="text-base font-black text-[#caef6b]">
+                                                <div className="text-base font-black text-[#A8C686]">
                                                     {formatVND(room.totalRevenue)}
                                                 </div>
                                             </div>
@@ -631,7 +631,7 @@ export const AdminOverviewPage = () => {
                                     {isExpanded && (
                                         <div className="border-t border-[#1f2c3d] bg-[#090d14]/70 p-4">
                                             <div className="mb-3 flex items-center justify-between">
-                                                <span className="text-xs font-bold text-[#caef6b] uppercase tracking-wider flex items-center gap-1.5">
+                                                <span className="text-xs font-bold text-[#A8C686] uppercase tracking-wider flex items-center gap-1.5">
                                                     <Film className="size-3.5" />
                                                     Phân rã doanh thu từng phim trong {room.roomName}
                                                 </span>
@@ -661,7 +661,7 @@ export const AdminOverviewPage = () => {
                                                             {room.movies.map((m) => (
                                                                 <tr key={m.movieId} className="hover:bg-[#121923]/50">
                                                                     <td className="py-2.5 font-bold text-white flex items-center gap-2">
-                                                                        <Film className="size-3 text-[#caef6b] shrink-0" />
+                                                                        <Film className="size-3 text-[#A8C686] shrink-0" />
                                                                         <span>{m.movieTitle}</span>
                                                                     </td>
                                                                     <td className="py-2.5 text-[#9ba9ba]">{m.genre}</td>
@@ -672,11 +672,11 @@ export const AdminOverviewPage = () => {
                                                                         {m.ticketsSold}
                                                                     </td>
                                                                     <td className="py-2.5 text-center">
-                                                                        <span className="rounded bg-[#162518] px-2 py-0.5 text-[10px] font-bold text-[#caef6b]">
+                                                                        <span className="rounded bg-[#162518] px-2 py-0.5 text-[10px] font-bold text-[#A8C686]">
                                                                             {m.occupancyRate}%
                                                                         </span>
                                                                     </td>
-                                                                    <td className="py-2.5 text-right font-black text-[#caef6b]">
+                                                                    <td className="py-2.5 text-right font-black text-[#A8C686]">
                                                                         {formatVND(m.revenue)}
                                                                     </td>
                                                                 </tr>
@@ -703,8 +703,8 @@ export const AdminOverviewPage = () => {
                 <div className="rounded-3xl border border-[#1f2c3d] bg-[#121923] p-6 shadow-xl lg:col-span-5">
                     <div className="flex items-center justify-between border-b border-[#1f2c3d] pb-4">
                         <h3 className="text-base font-bold text-white">Sức khỏe vận hành rạp</h3>
-                        <span className="flex items-center gap-1.5 text-xs font-bold text-[#caef6b]">
-                            <span className="size-2 rounded-full bg-[#caef6b] animate-ping" /> Tốt
+                        <span className="flex items-center gap-1.5 text-xs font-bold text-[#A8C686]">
+                            <span className="size-2 rounded-full bg-[#A8C686] animate-ping" /> Tốt
                         </span>
                     </div>
 
@@ -717,17 +717,17 @@ export const AdminOverviewPage = () => {
                         </div>
                         <div className="flex justify-between">
                             <span className="text-[#9ba9ba]">Phòng đang hoạt động</span>
-                            <span className="font-bold text-[#caef6b]">
+                            <span className="font-bold text-[#A8C686]">
                                 {(reportData?.roomsBreakdown || []).filter((r) => r.status === "active").length} phòng
                             </span>
                         </div>
                         <div className="flex justify-between">
                             <span className="text-[#9ba9ba]">Suất chiếu trễ / Sự cố</span>
-                            <span className="font-bold text-[#caef6b]">0</span>
+                            <span className="font-bold text-[#A8C686]">0</span>
                         </div>
                         <div className="flex justify-between">
                             <span className="text-[#9ba9ba]">Máy chiếu & Âm thanh</span>
-                            <span className="font-bold text-[#caef6b]">Dolby Atmos & IMAX chuẩn</span>
+                            <span className="font-bold text-[#A8C686]">Dolby Atmos & IMAX chuẩn</span>
                         </div>
                     </div>
                 </div>

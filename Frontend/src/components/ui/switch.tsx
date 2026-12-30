@@ -25,8 +25,8 @@ export const Switch: React.FC<SwitchProps> = ({
             disabled={disabled}
             onClick={() => onCheckedChange?.(!checked)}
             className={cn(
-                "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#caef6b]",
-                checked ? "bg-[#caef6b]" : "bg-[#243041]",
+                "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A8C686]",
+                checked ? "bg-[#A8C686]" : "bg-[#243041]",
                 disabled && "cursor-not-allowed opacity-50",
                 className
             )}

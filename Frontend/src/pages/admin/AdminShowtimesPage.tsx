@@ -209,7 +209,7 @@ export const AdminShowtimesPage = () => {
             {/* Header */}
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#caef6b]">
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#A8C686]">
                         ĐIỀU HÀNH LỊCH CHIẾU
                     </span>
                     <h1 className="mt-1 text-3xl font-black tracking-tight text-white">
@@ -225,12 +225,12 @@ export const AdminShowtimesPage = () => {
                         type="date"
                         value={date}
                         onChange={(e) => setDate(e.target.value)}
-                        className="h-10 rounded-xl border border-[#243041] bg-[#121923] px-3 text-xs text-white [color-scheme:dark] focus:border-[#caef6b] focus:outline-none"
+                        className="h-10 rounded-xl border border-[#243041] bg-[#121923] px-3 text-xs text-white [color-scheme:dark] focus:border-[#A8C686] focus:outline-none"
                     />
 
                     <Button
                         onClick={() => setIsAIModalOpen(true)}
-                        className="rounded-xl border border-[#caef6b]/50 bg-[#162518] px-4 py-2 text-xs font-bold text-[#caef6b] shadow-[0_0_16px_rgba(202,239,107,0.15)] hover:bg-[#1c301f] hover:border-[#caef6b]"
+                        className="rounded-xl border border-[#A8C686]/50 bg-[#162518] px-4 py-2 text-xs font-bold text-[#A8C686] shadow-[0_0_16px_rgba(168,198,134,0.15)] hover:bg-[#1c301f] hover:border-[#A8C686]"
                     >
                         <Sparkles className="mr-1.5 size-4" />
                         AI Xếp lịch tự động
@@ -240,7 +240,7 @@ export const AdminShowtimesPage = () => {
                         onClick={() => {
                             document.getElementById("create-showtime-panel")?.scrollIntoView({ behavior: "smooth" })
                         }}
-                        className="rounded-xl bg-[#caef6b] px-4 py-2 text-xs font-bold text-[#090d14] hover:bg-[#b8df5b]"
+                        className="rounded-xl bg-[#A8C686] px-4 py-2 text-xs font-bold text-[#090d14] hover:bg-[#96B574]"
                     >
                         <Plus className="mr-1.5 size-4" />
                         Tạo suất chiếu
@@ -256,7 +256,7 @@ export const AdminShowtimesPage = () => {
             )}
 
             {notice && (
-                <div className="rounded-xl border border-[#2a3c25] bg-[#121f15] px-4 py-3 text-xs text-[#caef6b]">
+                <div className="rounded-xl border border-[#2a3c25] bg-[#121f15] px-4 py-3 text-xs text-[#A8C686]">
                     {notice}
                 </div>
             )}
@@ -266,7 +266,7 @@ export const AdminShowtimesPage = () => {
                 <div className="rounded-3xl border border-[#1f2c3d] bg-[#121923] p-6 shadow-xl lg:col-span-8">
                     <div className="flex items-center justify-between border-b border-[#1f2c3d] pb-4">
                         <div className="flex items-center gap-2">
-                            <CalendarClock className="size-4 text-[#caef6b]" />
+                            <CalendarClock className="size-4 text-[#A8C686]" />
                             <h3 className="text-sm font-bold text-white">Lịch chiếu theo phòng</h3>
                         </div>
                         <span className="text-xs text-[#9ba9ba]">
@@ -289,7 +289,7 @@ export const AdminShowtimesPage = () => {
                             <div className="divide-y divide-[#1f2c3d]/40 pt-2">
                                 {isLoading && (
                                     <div className="py-10 text-center text-xs text-[#9ba9ba]">
-                                        <Loader2 className="mx-auto mb-2 size-5 animate-spin text-[#caef6b]" />
+                                        <Loader2 className="mx-auto mb-2 size-5 animate-spin text-[#A8C686]" />
                                         Đang tải lịch chiếu từ database...
                                     </div>
                                 )}
@@ -322,7 +322,7 @@ export const AdminShowtimesPage = () => {
                                                             style={{ left: `${left}%`, width: `${width}%` }}
                                                             onClick={() => setSelectedBlock(block)}
                                                             title={`${block.movieTitle} · ${block.startTime}-${block.endTime} · ${block.format}`}
-                                                            className="absolute top-1 bottom-1 cursor-pointer truncate rounded-lg border border-[#caef6b]/60 bg-[#1a2f1c] px-2 py-1 text-[10px] font-semibold text-[#caef6b] transition-all hover:border-[#caef6b] hover:shadow-md hover:shadow-[#caef6b]/20"
+                                                            className="absolute top-1 bottom-1 cursor-pointer truncate rounded-lg border border-[#A8C686]/60 bg-[#1a2f1c] px-2 py-1 text-[10px] font-semibold text-[#A8C686] transition-all hover:border-[#A8C686] hover:shadow-md hover:shadow-[#A8C686]/20"
                                                         >
                                                             <div className="truncate font-bold">{block.movieTitle}</div>
                                                             <div className="truncate text-[9px] text-[#9ba9ba]">
@@ -344,7 +344,7 @@ export const AdminShowtimesPage = () => {
                 <div id="create-showtime-panel" className="lg:col-span-4">
                     <div className="sticky top-24 rounded-3xl border border-[#1f2c3d] bg-[#121923] p-6 shadow-xl">
                         <div className="flex items-center gap-2 border-b border-[#1f2c3d] pb-4">
-                            <Plus className="size-4 text-[#caef6b]" />
+                            <Plus className="size-4 text-[#A8C686]" />
                             <h3 className="text-base font-bold text-white">Tạo suất chiếu</h3>
                         </div>
 
@@ -355,7 +355,7 @@ export const AdminShowtimesPage = () => {
                                     id="st-movie"
                                     value={formMovieId}
                                     onChange={(e) => handleMovieChange(e.target.value)}
-                                    className="flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#f4f6f7] focus:border-[#caef6b] focus:outline-none"
+                                    className="flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#E4E8EC] focus:border-[#A8C686] focus:outline-none"
                                 >
                                     {movies.map((movie) => (
                                         <option key={movie.id} value={movie.id}>
@@ -371,7 +371,7 @@ export const AdminShowtimesPage = () => {
                                     id="st-room"
                                     value={formRoomId}
                                     onChange={(e) => setFormRoomId(e.target.value)}
-                                    className="flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#f4f6f7] focus:border-[#caef6b] focus:outline-none"
+                                    className="flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#E4E8EC] focus:border-[#A8C686] focus:outline-none"
                                 >
                                     {ADMIN_ROOMS.map((room) => (
                                         <option key={room.id} value={room.id}>
@@ -419,7 +419,7 @@ export const AdminShowtimesPage = () => {
                                 </div>
                             </div>
 
-                            <div className="rounded-xl border border-[#2a3c25] bg-[#121f15] p-3 text-[11px] text-[#caef6b]">
+                            <div className="rounded-xl border border-[#2a3c25] bg-[#121f15] p-3 text-[11px] text-[#A8C686]">
                                 Ngày chiếu: {new Date(`${date}T00:00:00`).toLocaleDateString("vi-VN")} ·
                                 kiểm tra trùng giờ tự động theo phòng.
                             </div>
@@ -427,7 +427,7 @@ export const AdminShowtimesPage = () => {
                             <Button
                                 type="submit"
                                 disabled={isCreating}
-                                className="w-full rounded-xl bg-[#caef6b] font-bold text-[#090d14] hover:bg-[#b8df5b] disabled:opacity-60"
+                                className="w-full rounded-xl bg-[#A8C686] font-bold text-[#090d14] hover:bg-[#96B574] disabled:opacity-60"
                             >
                                 {isCreating ? (
                                     <span className="flex items-center gap-2">

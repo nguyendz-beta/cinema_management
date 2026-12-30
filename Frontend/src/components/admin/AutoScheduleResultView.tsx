@@ -37,7 +37,7 @@ export const AutoScheduleResultView = ({
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold ${
               isAI
-                ? "border-[#caef6b]/40 bg-[#caef6b]/15 text-[#caef6b]"
+                ? "border-[#A8C686]/40 bg-[#A8C686]/15 text-[#A8C686]"
                 : "border-[#5c3e1e] bg-[#2d1e10] text-[#ffbd7a]"
             }`}
           >
@@ -47,11 +47,11 @@ export const AutoScheduleResultView = ({
 
           <div className="flex items-center gap-4 text-[11px] text-[#9ba9ba]">
             <span className="inline-flex items-center gap-1.5">
-              <CalendarDays className="size-3.5 text-[#caef6b]" />
+              <CalendarDays className="size-3.5 text-[#A8C686]" />
               {formatISOToVN(date)}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="size-3.5 text-[#caef6b]" />
+              <Clock className="size-3.5 text-[#A8C686]" />
               {result.schedule.length} suất · {roomIds.length} phòng
             </span>
           </div>
@@ -80,7 +80,7 @@ export const AutoScheduleResultView = ({
               <div className="divide-y divide-[#1f2c3d]/60">
                 {slots.map((slot, index) => (
                   <div key={`${roomId}-${slot.startTime}-${index}`} className="flex gap-3 px-4 py-2.5">
-                    <div className="w-28 shrink-0 text-xs font-bold text-[#caef6b]">
+                    <div className="w-28 shrink-0 text-xs font-bold text-[#A8C686]">
                       {slot.startTime} - {slot.endTime}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -108,7 +108,7 @@ export const AutoScheduleResultView = ({
         </button>
 
         {applied ? (
-          <span className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#2a3c25] bg-[#162518] px-4 py-2.5 text-xs font-bold text-[#caef6b]">
+          <span className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#2a3c25] bg-[#162518] px-4 py-2.5 text-xs font-bold text-[#A8C686]">
             <CheckCircle2 className="size-4" />
             Đã thêm {result.schedule.length} suất vào database
           </span>
@@ -116,7 +116,7 @@ export const AutoScheduleResultView = ({
           <Button
             onClick={onApply}
             disabled={applying}
-            className="h-10 rounded-xl bg-[#caef6b] px-5 text-xs font-bold text-[#090d14] hover:bg-[#b8df5b] disabled:opacity-60"
+            className="h-10 rounded-xl bg-[#A8C686] px-5 text-xs font-bold text-[#090d14] hover:bg-[#96B574] disabled:opacity-60"
           >
             {applying ? (
               <>

@@ -229,7 +229,7 @@ export const AdminMoviesPage = () => {
             {/* 1. Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#caef6b]">
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#A8C686]">
                         DANH MỤC ĐIỆN ẢNH
                     </span>
                     <h1 className="mt-1 text-3xl font-black tracking-tight text-white">Quản lý phim</h1>
@@ -240,7 +240,7 @@ export const AdminMoviesPage = () => {
 
                 <Button
                     onClick={startCreate}
-                    className="rounded-xl bg-[#caef6b] px-4 py-2 text-xs font-bold text-[#090d14] hover:bg-[#b8df5b]"
+                    className="rounded-xl bg-[#A8C686] px-4 py-2 text-xs font-bold text-[#090d14] hover:bg-[#96B574]"
                 >
                     <Plus className="mr-1.5 size-4" />
                     Thêm phim mới
@@ -265,7 +265,7 @@ export const AdminMoviesPage = () => {
                                     key={status}
                                     onClick={() => setActiveTab(status)}
                                     className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${activeTab === status
-                                        ? "bg-[#caef6b] text-[#090d14]"
+                                        ? "bg-[#A8C686] text-[#090d14]"
                                         : "text-[#9ba9ba] hover:text-white"
                                         }`}
                                 >
@@ -301,7 +301,7 @@ export const AdminMoviesPage = () => {
                                 {isLoading && movies.length === 0 && (
                                     <tr>
                                         <td colSpan={5} className="p-8 text-center text-[#9ba9ba]">
-                                            <Loader2 className="mx-auto mb-2 size-5 animate-spin text-[#caef6b]" />
+                                            <Loader2 className="mx-auto mb-2 size-5 animate-spin text-[#A8C686]" />
                                             Đang tải phim từ database...
                                         </td>
                                     </tr>
@@ -332,7 +332,7 @@ export const AdminMoviesPage = () => {
                                                         className="size-10 rounded-lg object-cover shrink-0"
                                                     />
                                                     <div>
-                                                        <div className="font-bold text-white hover:text-[#caef6b]">
+                                                        <div className="font-bold text-white hover:text-[#A8C686]">
                                                             {movie.title}
                                                         </div>
                                                         <div className="text-[10px] text-[#9ba9ba]">
@@ -346,7 +346,7 @@ export const AdminMoviesPage = () => {
                                             </td>
 
                                             <td className="p-4">
-                                                <Badge className="border-[#2a3c25] bg-[#162518] text-[#caef6b] text-[10px] font-bold">
+                                                <Badge className="border-[#2a3c25] bg-[#162518] text-[#A8C686] text-[10px] font-bold">
                                                     {movie.rating}
                                                 </Badge>
                                             </td>
@@ -374,7 +374,7 @@ export const AdminMoviesPage = () => {
                                                             applyMovieToForm(movie)
                                                         }}
                                                         title="Chỉnh sửa phim"
-                                                        className="rounded-lg p-1.5 text-[#9ba9ba] hover:bg-[#1f2c3d] hover:text-[#caef6b] transition-colors"
+                                                        className="rounded-lg p-1.5 text-[#9ba9ba] hover:bg-[#1f2c3d] hover:text-[#A8C686] transition-colors"
                                                     >
                                                         <Edit2 className="size-3.5" />
                                                     </button>
@@ -465,7 +465,7 @@ export const AdminMoviesPage = () => {
                                             id="m-rating"
                                             value={formRating}
                                             onChange={(e) => setFormRating(e.target.value as MovieRating)}
-                                            className="flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#f4f6f7] focus:border-[#caef6b] focus:outline-none"
+                                            className="flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#E4E8EC] focus:border-[#A8C686] focus:outline-none"
                                         >
                                             <option value="P">P</option>
                                             <option value="T13">T13</option>
@@ -479,7 +479,7 @@ export const AdminMoviesPage = () => {
                                             id="m-status"
                                             value={formStatus}
                                             onChange={(e) => setFormStatus(e.target.value as MovieStatus)}
-                                            className="flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#f4f6f7] focus:border-[#caef6b] focus:outline-none"
+                                            className="flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#E4E8EC] focus:border-[#A8C686] focus:outline-none"
                                         >
                                             <option value="now_showing">Đang chiếu</option>
                                             <option value="coming_soon">Sắp chiếu</option>
@@ -529,7 +529,7 @@ export const AdminMoviesPage = () => {
                                 </div>
 
                                 {notice && (
-                                    <p className="rounded-xl border border-[#2a3c25] bg-[#121f15] px-3 py-2 text-[11px] font-semibold text-[#caef6b]">
+                                    <p className="rounded-xl border border-[#2a3c25] bg-[#121f15] px-3 py-2 text-[11px] font-semibold text-[#A8C686]">
                                         {notice}
                                     </p>
                                 )}
@@ -547,7 +547,7 @@ export const AdminMoviesPage = () => {
                                     <Button
                                         type="submit"
                                         disabled={isSaving}
-                                        className="flex-1 rounded-xl bg-[#caef6b] font-bold text-[#090d14] hover:bg-[#b8df5b] disabled:opacity-60"
+                                        className="flex-1 rounded-xl bg-[#A8C686] font-bold text-[#090d14] hover:bg-[#96B574] disabled:opacity-60"
                                     >
                                         {isSaving ? (
                                             <span className="flex items-center gap-2">

@@ -99,7 +99,7 @@ function getVoucherStatus(v: VoucherItem): {
   return {
     key: "active",
     label: "Đang hoạt động",
-    cls: "border-[#2a3c25] bg-[#162518] text-[#caef6b]",
+    cls: "border-[#2a3c25] bg-[#162518] text-[#A8C686]",
   }
 }
 
@@ -324,7 +324,7 @@ export const AdminVouchersPage = () => {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-widest text-[#caef6b]">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-[#A8C686]">
             KHUYẾN MÃI & ƯU ĐÃI
           </span>
           <h1 className="mt-1 text-3xl font-black tracking-tight text-white">
@@ -337,7 +337,7 @@ export const AdminVouchersPage = () => {
 
         <Button
           onClick={openCreateModal}
-          className="rounded-xl bg-[#caef6b] px-4 py-2 text-xs font-bold text-[#090d14] hover:bg-[#b8df5b]"
+          className="rounded-xl bg-[#A8C686] px-4 py-2 text-xs font-bold text-[#090d14] hover:bg-[#96B574]"
         >
           <Plus className="mr-1.5 size-4" />
           Tạo mã giảm giá
@@ -352,7 +352,7 @@ export const AdminVouchersPage = () => {
       )}
 
       {notice && (
-        <div className="rounded-xl border border-[#2a3c25] bg-[#121f15] px-4 py-3 text-xs text-[#caef6b]">
+        <div className="rounded-xl border border-[#2a3c25] bg-[#121f15] px-4 py-3 text-xs text-[#A8C686]">
           {notice}
         </div>
       )}
@@ -366,10 +366,10 @@ export const AdminVouchersPage = () => {
           <p className="mt-2 text-2xl font-black text-white">{stats.total}</p>
         </div>
         <div className="rounded-2xl border border-[#2a3c25] bg-[#121923] p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#caef6b]">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A8C686]">
             Đang hoạt động
           </p>
-          <p className="mt-2 text-2xl font-black text-[#caef6b]">{stats.active}</p>
+          <p className="mt-2 text-2xl font-black text-[#A8C686]">{stats.active}</p>
         </div>
         <div className="rounded-2xl border border-[#1f2c3d] bg-[#121923] p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-[#ffbd7a]">
@@ -404,7 +404,7 @@ export const AdminVouchersPage = () => {
               onClick={() => setFilterTab(tab.id)}
               className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                 filterTab === tab.id
-                  ? "bg-[#caef6b] text-[#090d14]"
+                  ? "bg-[#A8C686] text-[#090d14]"
                   : "border border-[#243041] bg-[#0c121a] text-[#9ba9ba] hover:text-white"
               }`}
             >
@@ -428,7 +428,7 @@ export const AdminVouchersPage = () => {
       <div className="overflow-hidden rounded-3xl border border-[#1f2c3d] bg-[#121923] shadow-xl">
         {isLoading ? (
           <div className="flex min-h-[220px] items-center justify-center gap-2 text-xs text-[#9ba9ba]">
-            <Loader2 className="size-5 animate-spin text-[#caef6b]" />
+            <Loader2 className="size-5 animate-spin text-[#A8C686]" />
             <span>Đang tải danh sách mã giảm giá...</span>
           </div>
         ) : filteredVouchers.length === 0 ? (
@@ -464,7 +464,7 @@ export const AdminVouchersPage = () => {
                     <tr key={v.id} className="transition-colors hover:bg-[#16202c]/70">
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-2">
-                          <span className="rounded-lg border border-[#2a3c25] bg-[#162518] px-2.5 py-1 font-mono text-xs font-black tracking-wider text-[#caef6b]">
+                          <span className="rounded-lg border border-[#2a3c25] bg-[#162518] px-2.5 py-1 font-mono text-xs font-black tracking-wider text-[#A8C686]">
                             {v.code}
                           </span>
                           <button
@@ -474,7 +474,7 @@ export const AdminVouchersPage = () => {
                             className="rounded-lg p-1 text-[#9ba9ba] hover:bg-[#1f2c3d] hover:text-white"
                           >
                             {copiedId === v.id ? (
-                              <Check className="size-3.5 text-[#caef6b]" />
+                              <Check className="size-3.5 text-[#A8C686]" />
                             ) : (
                               <Copy className="size-3.5" />
                             )}
@@ -509,7 +509,7 @@ export const AdminVouchersPage = () => {
                           </div>
                           <div className="h-1.5 overflow-hidden rounded-full bg-[#1a2431]">
                             <div
-                              className="h-full rounded-full bg-[#caef6b]"
+                              className="h-full rounded-full bg-[#A8C686]"
                               style={{ width: `${pct}%` }}
                             />
                           </div>
@@ -535,7 +535,7 @@ export const AdminVouchersPage = () => {
                             className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition-colors ${
                               v.is_active
                                 ? "border-[#5c3e1e] bg-[#2d1e10] text-[#ffbd7a] hover:bg-[#3b2613]"
-                                : "border-[#2a3c25] bg-[#162518] text-[#caef6b] hover:bg-[#1e3120]"
+                                : "border-[#2a3c25] bg-[#162518] text-[#A8C686] hover:bg-[#1e3120]"
                             }`}
                           >
                             {togglingId === v.id ? (
@@ -549,7 +549,7 @@ export const AdminVouchersPage = () => {
                             type="button"
                             onClick={() => openEditModal(v)}
                             title="Chỉnh sửa"
-                            className="rounded-lg border border-[#243041] bg-[#16202c] p-1.5 text-[#9ba9ba] transition-colors hover:border-[#caef6b] hover:text-white"
+                            className="rounded-lg border border-[#243041] bg-[#16202c] p-1.5 text-[#9ba9ba] transition-colors hover:border-[#A8C686] hover:text-white"
                           >
                             <Pencil className="size-3.5" />
                           </button>
@@ -589,7 +589,7 @@ export const AdminVouchersPage = () => {
           >
             <div className="flex items-start justify-between gap-3 border-b border-[#1f2c3d] pb-4">
               <div className="flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-[#caef6b]/15 text-[#caef6b]">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-[#A8C686]/15 text-[#A8C686]">
                   <TicketPercent className="size-5" />
                 </div>
                 <div>
@@ -627,7 +627,7 @@ export const AdminVouchersPage = () => {
                     type="button"
                     variant="outline"
                     onClick={() => setFormCode(generateRandomCode())}
-                    className="shrink-0 border-[#2a3c25] bg-[#162518] text-xs text-[#caef6b] hover:bg-[#1f3421]"
+                    className="shrink-0 border-[#2a3c25] bg-[#162518] text-xs text-[#A8C686] hover:bg-[#1f3421]"
                   >
                     <Sparkles className="mr-1.5 size-3.5" />
                     Tạo ngẫu nhiên
@@ -646,7 +646,7 @@ export const AdminVouchersPage = () => {
                     }}
                     className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-all ${
                       formType === "fixed"
-                        ? "border-[#caef6b] bg-[#162518] text-[#caef6b]"
+                        ? "border-[#A8C686] bg-[#162518] text-[#A8C686]"
                         : "border-[#243041] bg-[#121923] text-[#9ba9ba] hover:text-white"
                     }`}
                   >
@@ -660,7 +660,7 @@ export const AdminVouchersPage = () => {
                     }}
                     className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-all ${
                       formType === "percent"
-                        ? "border-[#caef6b] bg-[#162518] text-[#caef6b]"
+                        ? "border-[#A8C686] bg-[#162518] text-[#A8C686]"
                         : "border-[#243041] bg-[#121923] text-[#9ba9ba] hover:text-white"
                     }`}
                   >
@@ -779,7 +779,7 @@ export const AdminVouchersPage = () => {
                 <Button
                   type="submit"
                   disabled={isSaving}
-                  className="h-10 rounded-xl bg-[#caef6b] px-5 text-xs font-bold text-[#090d14] hover:bg-[#b8df5b] disabled:opacity-60"
+                  className="h-10 rounded-xl bg-[#A8C686] px-5 text-xs font-bold text-[#090d14] hover:bg-[#96B574] disabled:opacity-60"
                 >
                   {isSaving ? (
                     <span className="flex items-center gap-2">

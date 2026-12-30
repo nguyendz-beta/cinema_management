@@ -1,3 +1,4 @@
+import { refundBooking } from "./payment.model.js";
 import { pool } from "../config/db.js";
 import type { RowDataPacket, ResultSetHeader } from "mysql2";
 
@@ -116,10 +117,22 @@ export async function createShowtime(
   if (!room) return { error: "Phòng chiếu không tồn tại hoặc đã ngừng hoạt động!" };
 
   const movieRows = await pool.query<RowDataPacket[]>(
-    "SELECT id FROM movies WHERE id = ? LIMIT 1",
+    "SELECT id, duration_min FROM movies WHERE id = ? LIMIT 1",
     [input.movieId]
   );
   if (!movieRows[0].length) return { error: "Phim không tồn tại!" };
+
+  const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+  const duration = Number(movieRows[0][0]!.duration_min) || 0;
+  if (minutes(input.endTime) - minutes(input.startTime) < duration) {
+    return { error: `Suất chiếu ngắn hơn thời lượng phim (${duration} phút)!` };
+  }
+
+  // Khóa theo phòng để hai người không cùng tạo suất trùng giờ
+  const lock = await pool.getConnection();
+  try {
+  const [got] = await lock.query<RowDataPacket[]>("SELECT GET_LOCK(?, 5) AS ok", [`room:${input.roomId}`]);
+  if (!Number(got[0]?.ok)) return { error: "Phòng đang được xếp lịch, vui lòng thử lại!" };
 
   const conflict = await findOverlap(input.roomId, input.date, input.startTime, input.endTime);
   if (conflict) return { conflict };
@@ -146,6 +159,10 @@ export async function createShowtime(
   );
 
   return { id: result.insertId };
+  } finally {
+    await lock.query("SELECT RELEASE_LOCK(?)", [`room:${input.roomId}`]);
+    lock.release();
+  }
 }
 
 //Thêm nhiều suất cùng lúc (AI xếp lịch). Suất trùng giờ bị bỏ qua.
@@ -179,7 +196,11 @@ export async function bulkCreateShowtimes(
         [slot.roomId]
       );
       const room = roomRows[0];
-      const format = room ? `${room.format || "2D"} ${room.audio || ""}`.trim() : "2D";
+      if (!room) {
+        skipped += 1;
+        continue;
+      }
+      const format = `${room.format || "2D"} ${room.audio || ""}`.trim();
 
       await conn.query(
         `INSERT INTO showtimes
@@ -201,16 +222,35 @@ export async function bulkCreateShowtimes(
 }
 
 /** Hủy suất chiếu (mềm: status='cancelled') để giữ lịch sử vé */
-export async function cancelShowtime(id: number): Promise<{ ok: boolean; status?: string }> {
-  const [rows] = await pool.query<RowDataPacket[]>(
-    "SELECT id, status FROM showtimes WHERE id = ? LIMIT 1",
-    [id]
-  );
-  if (!rows[0]) return { ok: false };
+export async function cancelShowtime(id: number): Promise<{ ok: boolean; status?: string; refunded?: number }> {
+  const db = await pool.getConnection();
+  try {
+    await db.beginTransaction();
+    // Khóa suất chiếu để không ai đặt thêm vé trong lúc hủy
+    const [rows] = await db.query<RowDataPacket[]>(
+      "SELECT status, start_time <= NOW() AS started FROM showtimes WHERE id = ? FOR UPDATE",
+      [id]
+    );
+    const showtime = rows[0];
+    if (!showtime || showtime.status === "cancelled" || Number(showtime.started)) {
+      await db.rollback();
+      return { ok: false, status: showtime && showtime.status !== "cancelled" ? "started" : showtime?.status };
+    }
 
-  const [result] = await pool.query<ResultSetHeader>(
-    "UPDATE showtimes SET status = 'cancelled' WHERE id = ? AND status <> 'cancelled'",
-    [id]
-  );
-  return { ok: result.affectedRows > 0, status: rows[0].status };
+    await db.query("UPDATE showtimes SET status = 'cancelled' WHERE id = ?", [id]);
+    const [bookings] = await db.query<RowDataPacket[]>(
+      `SELECT id, user_id, total_price, promo_code FROM bookings
+       WHERE showtime_id = ? AND status <> 'cancelled' AND payment_status <> 'refunded' FOR UPDATE`,
+      [id]
+    );
+    for (const booking of bookings) await refundBooking(db, booking);
+
+    await db.commit();
+    return { ok: true, status: showtime.status, refunded: bookings.length };
+  } catch (error) {
+    await db.rollback();
+    throw error;
+  } finally {
+    db.release();
+  }
 }

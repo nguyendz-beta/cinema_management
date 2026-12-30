@@ -193,7 +193,7 @@ export async function generateAIInsights(
   const contextData = {
     date: metrics.targetDate,
     dayOfWeek: getDayOfWeekName(target),
-    tomorrowDate: tomorrow.toISOString().split("T")[0],
+    tomorrowDate: `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, "0")}-${String(tomorrow.getDate()).padStart(2, "0")}`,
     tomorrowDayOfWeek: getDayOfWeekName(tomorrow),
     revenue: {
       today: metrics.todayRevenue,

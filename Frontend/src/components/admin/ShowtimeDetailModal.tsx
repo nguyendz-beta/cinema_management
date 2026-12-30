@@ -53,15 +53,15 @@ export const ShowtimeDetailModal = ({ block, onClose, onCancel }: ShowtimeDetail
             <div className="text-sm font-bold text-white">{block.movieTitle}</div>
             <div className="mt-3 space-y-2 text-[#d3dce7]">
               <div className="flex items-center gap-2">
-                <MapPin className="size-3.5 text-[#caef6b]" />
+                <MapPin className="size-3.5 text-[#A8C686]" />
                 {block.room}
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="size-3.5 text-[#caef6b]" />
+                <Clock className="size-3.5 text-[#A8C686]" />
                 {block.startTime} - {block.endTime}
               </div>
               <div className="flex items-center gap-2">
-                <CalendarClock className="size-3.5 text-[#caef6b]" />
+                <CalendarClock className="size-3.5 text-[#A8C686]" />
                 {block.format}
               </div>
             </div>

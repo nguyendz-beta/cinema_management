@@ -53,7 +53,7 @@ userRouter.get("/", authenticateToken, requireAdmin, async (_req, res) => {
 });
 
 // [GET] /api/users/profile/:id - Lấy thông tin tài khoản mới nhất (kèm số vé đã xem & điểm tích lũy từ MySQL)
-userRouter.get("/profile/:id", async (req, res) => {
+userRouter.get("/profile/:id", authenticateToken, async (req: any, res) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id) || id <= 0) {
@@ -61,6 +61,10 @@ userRouter.get("/profile/:id", async (req, res) => {
         success: false,
         message: "ID tài khoản không hợp lệ!",
       });
+    }
+
+    if (req.user.role !== "admin" && req.user.id !== id) {
+      return res.status(403).json({ success: false, message: "Bạn không có quyền xem tài khoản này!" });
     }
 
     const user = await findUserById(id);
@@ -97,9 +101,10 @@ userRouter.get("/profile/:id", async (req, res) => {
 });
 
 // [PUT] /api/users/profile - Cập nhật thông tin cá nhân (Họ tên, SĐT, Email, Ngày sinh) vào MySQL
-userRouter.put("/profile", async (req, res) => {
+userRouter.put("/profile", authenticateToken, async (req: any, res) => {
   try {
-    const { userId, name, email, phone, date_of_birth } = req.body;
+    const { name, email, phone, date_of_birth } = req.body;
+    const userId = req.user.id;
 
     if (!userId || !name || !email) {
       return res.status(400).json({
@@ -210,9 +215,10 @@ userRouter.put("/profile", async (req, res) => {
 });
 
 // [PUT] /api/users/change-password - Kiểm tra mật khẩu cũ và cập nhật mật khẩu mới vào MySQL
-userRouter.put("/change-password", async (req, res) => {
+userRouter.put("/change-password", authenticateToken, async (req: any, res) => {
   try {
-    const { userId, currentPassword, newPassword } = req.body;
+    const { currentPassword, newPassword } = req.body;
+    const userId = req.user.id;
 
     if (!userId || !currentPassword || !newPassword) {
       return res.status(400).json({
@@ -241,22 +247,22 @@ userRouter.put("/change-password", async (req, res) => {
       });
     }
 
-    const currentHash = String(rows[0].password || "");
+    const currentHash = rows[0].password;
 
-    // 2. So khớp mật khẩu cũ bằng bcrypt chuẩn
-    const isCurrentValid = currentHash.startsWith("$2")
-      ? await bcrypt.compare(currentPassword, currentHash)
+    // 2. So khớp mật khẩu cũ
+    const isCurrentValid = currentHash?.startsWith("$2")
+      ? await bcrypt.compare(String(currentPassword), currentHash)
       : currentHash === currentPassword;
 
     if (!isCurrentValid) {
-      return res.status(401).json({
+      return res.status(400).json({
         success: false,
         message: "Mật khẩu hiện tại không chính xác!",
       });
     }
 
-    // 3. Cập nhật mật khẩu mới vào Database
-    await updateUserPassword(Number(userId), newPassword);
+    // 3. Mã hóa rồi mới lưu mật khẩu mới
+    await updateUserPassword(Number(userId), await bcrypt.hash(String(newPassword), 10));
 
     return res.json({
       success: true,
@@ -324,6 +330,15 @@ userRouter.put("/:id", authenticateToken, requireAdmin, async (req, res) => {
     const existing = await findUserById(id);
     if (!existing) {
       return res.status(404).json({ success: false, message: "Không tìm thấy tài khoản!" });
+    }
+
+    const losesAdmin =
+      (role !== undefined && role !== "admin") || (status !== undefined && status !== "active");
+    if (existing.role === "admin" && losesAdmin && (await countAdmins()) <= 1) {
+      return res.status(400).json({
+        success: false,
+        message: "Không thể hạ quyền hoặc khóa quản trị viên cuối cùng!",
+      });
     }
 
     const updated = await adminUpdateUser(id, {

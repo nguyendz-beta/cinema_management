@@ -1,34 +1,34 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/inter";
 
 @source "../index.html";
 @source "../src";
 
 
 :root {
-  --font-sans: 'Figtree Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   --background: #090d14;
-  --foreground: #f4f6f7;
+  --foreground: #E4E8EC;
 
   --card: #121923;
-  --card-foreground: #f4f6f7;
+  --card-foreground: #E4E8EC;
 
   --popover: #121923;
-  --popover-foreground: #f4f6f7;
+  --popover-foreground: #E4E8EC;
 
-  --primary: #caef6b;
+  --primary: #A8C686;
   --primary-foreground: #090d14;
 
   --secondary: #1a2431;
-  --secondary-foreground: #f4f6f7;
+  --secondary-foreground: #E4E8EC;
 
   --muted: #16202c;
   --muted-foreground: #9ba9ba;
 
-  --accent: #caef6b;
+  --accent: #A8C686;
   --accent-foreground: #090d14;
 
   --destructive: #ef4444;
@@ -36,7 +36,7 @@
 
   --border: #243041;
   --input: #1a2431;
-  --ring: #caef6b;
+  --ring: #A8C686;
 
   --radius: 0.5rem;
 }

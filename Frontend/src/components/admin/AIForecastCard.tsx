@@ -81,7 +81,7 @@ export const AIForecastCard = () => {
             {/* Header: Title, Badges & Actions */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1f3020] pb-4">
                 <div className="flex flex-wrap items-center gap-2.5">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#caef6b]">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#A8C686]">
                         <Sparkles className="size-4" />
                         <span>DỰ ĐOÁN DOANH THU TỪ AI</span>
                     </div>
@@ -90,7 +90,7 @@ export const AIForecastCard = () => {
                         <Badge
                             className={`border text-[10px] font-bold px-2 py-0.5 rounded-full ${
                                 data.source === "ai"
-                                    ? "bg-[#1f3a1a] text-[#caef6b] border-[#2f5522]"
+                                    ? "bg-[#1f3a1a] text-[#A8C686] border-[#2f5522]"
                                     : "bg-[#332211] text-[#f59e0b] border-[#553311]"
                             }`}
                         >
@@ -104,10 +104,10 @@ export const AIForecastCard = () => {
                         type="button"
                         onClick={toggleDemoDate}
                         disabled={loading || refreshing}
-                        className="flex items-center gap-1.5 rounded-lg border border-[#2a3c25] bg-[#0c160e] px-2.5 py-1 text-[11px] font-semibold text-[#caef6b] hover:bg-[#162719] disabled:opacity-50 transition-colors"
+                        className="flex items-center gap-1.5 rounded-lg border border-[#2a3c25] bg-[#0c160e] px-2.5 py-1 text-[11px] font-semibold text-[#A8C686] hover:bg-[#162719] disabled:opacity-50 transition-colors"
                         title="Chuyển đổi giữa Hôm nay và Ngày mẫu có dữ liệu"
                     >
-                        <Calendar className="size-3 text-[#caef6b]" />
+                        <Calendar className="size-3 text-[#A8C686]" />
                         <span>
                             {selectedDate === getTodayStr() ? "Hôm nay" : `Demo: ${selectedDate}`}
                         </span>
@@ -119,11 +119,11 @@ export const AIForecastCard = () => {
                         size="sm"
                         onClick={handleRefresh}
                         disabled={loading || refreshing}
-                        className="h-7 rounded-lg border border-[#2a3c25] bg-[#0c160e] px-2.5 text-[11px] font-bold text-white hover:bg-[#162719] hover:text-[#caef6b] disabled:opacity-50"
+                        className="h-7 rounded-lg border border-[#2a3c25] bg-[#0c160e] px-2.5 text-[11px] font-bold text-white hover:bg-[#162719] hover:text-[#A8C686] disabled:opacity-50"
                         title="Làm mới phân tích AI (bỏ cache)"
                     >
                         <RotateCw
-                            className={`mr-1 size-3 text-[#caef6b] ${
+                            className={`mr-1 size-3 text-[#A8C686] ${
                                 refreshing ? "animate-spin" : ""
                             }`}
                         />
@@ -183,7 +183,7 @@ export const AIForecastCard = () => {
                             onClick={() => setActiveTab("overview")}
                             className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition-colors ${
                                 activeTab === "overview"
-                                    ? "bg-[#1e3421] text-[#caef6b]"
+                                    ? "bg-[#1e3421] text-[#A8C686]"
                                     : "text-[#9ba9ba] hover:text-white"
                             }`}
                         >
@@ -196,7 +196,7 @@ export const AIForecastCard = () => {
                             onClick={() => setActiveTab("risky")}
                             className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition-colors ${
                                 activeTab === "risky"
-                                    ? "bg-[#1e3421] text-[#caef6b]"
+                                    ? "bg-[#1e3421] text-[#A8C686]"
                                     : "text-[#9ba9ba] hover:text-white"
                             }`}
                         >
@@ -214,14 +214,14 @@ export const AIForecastCard = () => {
                             onClick={() => setActiveTab("recommendations")}
                             className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold transition-colors ${
                                 activeTab === "recommendations"
-                                    ? "bg-[#1e3421] text-[#caef6b]"
+                                    ? "bg-[#1e3421] text-[#A8C686]"
                                     : "text-[#9ba9ba] hover:text-white"
                             }`}
                         >
                             <Lightbulb className="size-3.5" />
                             <span>Khuyến nghị hành động</span>
                             {data.recommendations && data.recommendations.length > 0 && (
-                                <span className="ml-1 rounded-full bg-[#caef6b]/20 px-1.5 py-0.2 text-[10px] font-black text-[#caef6b]">
+                                <span className="ml-1 rounded-full bg-[#A8C686]/20 px-1.5 py-0.2 text-[10px] font-black text-[#A8C686]">
                                     {data.recommendations.length}
                                 </span>
                             )}

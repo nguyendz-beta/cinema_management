@@ -8,8 +8,11 @@ import {
   getTicketByCode,
   getMemberPoints,
 } from "../models/payment.model.js";
+import { authenticateToken } from "./auth.js";
 
 const paymentRouter = Router();
+
+const isStaff = (req: any) => req.user.role === "admin" || req.user.role === "manager";
 
 // Tự động khởi tạo bảng vouchers khi server start
 initVouchersTable();
@@ -70,10 +73,9 @@ paymentRouter.post("/validate-voucher", async (req, res) => {
 // }
 // ══════════════════════════════════════════════════════════════
 
-paymentRouter.post("/checkout", async (req, res) => {
+paymentRouter.post("/checkout", authenticateToken, async (req: any, res) => {
   try {
     const {
-      userId,
       showtimeId,
       seats,
       sessionId,
@@ -85,6 +87,7 @@ paymentRouter.post("/checkout", async (req, res) => {
       promoCode,
       paymentMethod,
     } = req.body;
+    const userId = req.user.id;
 
     // Validate dữ liệu đầu vào
     if (!userId || !showtimeId || !seats || !Array.isArray(seats) || seats.length === 0) {
@@ -134,8 +137,8 @@ paymentRouter.post("/checkout", async (req, res) => {
     });
   } catch (error: unknown) {
     const errObj = error as { statusCode?: number; message?: string };
-    if (errObj?.statusCode === 409) {
-      return res.status(409).json({
+    if (errObj?.statusCode) {
+      return res.status(errObj.statusCode).json({
         success: false,
         message: errObj.message || "Ghế bạn chọn vừa có người đặt trước!",
       });
@@ -149,9 +152,9 @@ paymentRouter.post("/checkout", async (req, res) => {
 });
 
 // [GET] /api/payment/my-tickets?userId=xxx - Lấy danh sách vé của tôi (Vé của tôi)
-paymentRouter.get("/my-tickets", async (req, res) => {
+paymentRouter.get("/my-tickets", authenticateToken, async (req: any, res) => {
   try {
-    const userId = Number(req.query.userId) || 1;
+    const userId = req.user.id;
 
     const tickets = await getMyTickets(userId);
 
@@ -186,9 +189,11 @@ paymentRouter.get("/my-tickets", async (req, res) => {
 });
 
 // [POST] /api/payment/cancel-ticket - Hủy vé & Hoàn tiền - Body: { bookingCode?: string, bookingId?: number, userId?: number }
-paymentRouter.post("/cancel-ticket", async (req, res) => {
+paymentRouter.post("/cancel-ticket", authenticateToken, async (req: any, res) => {
   try {
-    const { bookingCode, bookingId, userId } = req.body;
+    const { bookingCode, bookingId } = req.body;
+    // Khách chỉ hủy được vé của mình, nhân viên hủy được mọi vé
+    const userId = isStaff(req) ? undefined : req.user.id;
     const identifier = bookingCode || bookingId;
 
     if (!identifier) {
@@ -218,7 +223,7 @@ paymentRouter.post("/cancel-ticket", async (req, res) => {
 });
 
 // [GET] /api/payment/ticket/:bookingCode - Lấy chi tiết 1 vé theo mã booking
-paymentRouter.get("/ticket/:bookingCode", async (req, res) => {
+paymentRouter.get("/ticket/:bookingCode", authenticateToken, async (req: any, res) => {
   try {
     const { bookingCode } = req.params;
 
@@ -230,6 +235,12 @@ paymentRouter.get("/ticket/:bookingCode", async (req, res) => {
     }
 
     const ticket = await getTicketByCode(bookingCode);
+    if (ticket && !isStaff(req)) {
+      const mine = await getMyTickets(req.user.id);
+      if (!mine.some((item) => item.bookingCode === ticket.bookingCode)) {
+        return res.status(404).json({ success: false, message: "Không tìm thấy vé!" });
+      }
+    }
 
     if (!ticket) {
       return res.status(404).json({
@@ -252,9 +263,9 @@ paymentRouter.get("/ticket/:bookingCode", async (req, res) => {
 });
 
 // [GET] /api/payment/member-points?userId=xxx - Lấy điểm tích lũy thành viên
-paymentRouter.get("/member-points", async (req, res) => {
+paymentRouter.get("/member-points", authenticateToken, async (req: any, res) => {
   try {
-    const userId = Number(req.query.userId);
+    const userId = req.user.id;
 
     if (!userId) {
       return res.status(400).json({

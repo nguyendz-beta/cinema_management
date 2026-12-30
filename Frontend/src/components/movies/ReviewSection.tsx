@@ -225,7 +225,7 @@ export const ReviewSection = ({ movieId, movieTitle, onNotify }: ReviewSectionPr
                   <span className="w-3 text-right">{star}</span>
                   <Star className="size-3 fill-[#ffd166] text-[#ffd166]" />
                   <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#1a2431]">
-                    <div className="h-full rounded-full bg-[#caef6b]" style={{ width: `${percent}%` }} />
+                    <div className="h-full rounded-full bg-[#A8C686]" style={{ width: `${percent}%` }} />
                   </div>
                   <span className="w-6 text-right">{count}</span>
                 </div>
@@ -242,7 +242,7 @@ export const ReviewSection = ({ movieId, movieTitle, onNotify }: ReviewSectionPr
               <Link
                 to="/login"
                 state={{ from: location }}
-                className="font-bold text-[#caef6b] hover:underline"
+                className="font-bold text-[#A8C686] hover:underline"
               >
                 Đăng nhập
               </Link>{" "}
@@ -254,7 +254,7 @@ export const ReviewSection = ({ movieId, movieTitle, onNotify }: ReviewSectionPr
             </div>
           ) : isCheckingEligibility ? (
             <div className="flex items-center gap-2 rounded-xl border border-[#243041] bg-[#16202c] p-4 text-xs text-[#9ba9ba]">
-              <Loader2 className="size-4 animate-spin text-[#caef6b]" />
+              <Loader2 className="size-4 animate-spin text-[#A8C686]" />
               <span>Đang kiểm tra lịch sử đặt vé của bạn...</span>
             </div>
           ) : !canReview ? (
@@ -262,7 +262,7 @@ export const ReviewSection = ({ movieId, movieTitle, onNotify }: ReviewSectionPr
               {eligibilityReason === "not_watched_yet" ? (
                 <Clock className="mt-0.5 size-5 shrink-0 text-[#ffd166]" />
               ) : (
-                <Ticket className="mt-0.5 size-5 shrink-0 text-[#caef6b]" />
+                <Ticket className="mt-0.5 size-5 shrink-0 text-[#A8C686]" />
               )}
               <div>
                 <p className="font-semibold text-white">
@@ -323,7 +323,7 @@ export const ReviewSection = ({ movieId, movieTitle, onNotify }: ReviewSectionPr
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="mt-3 h-10 cursor-pointer rounded-xl bg-[#caef6b] px-5 text-sm font-bold text-[#090d14] hover:bg-[#b8df5b] disabled:opacity-60"
+                className="mt-3 h-10 cursor-pointer rounded-xl bg-[#A8C686] px-5 text-sm font-bold text-[#090d14] hover:bg-[#96B574] disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <span className="flex items-center gap-2">
@@ -354,14 +354,14 @@ export const ReviewSection = ({ movieId, movieTitle, onNotify }: ReviewSectionPr
                 <article key={review.id} className="rounded-xl border border-[#1f2c3d] bg-[#101722]/80 p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <span className="flex size-9 items-center justify-center rounded-full bg-[#1a2431] text-sm font-bold text-[#caef6b]">
+                      <span className="flex size-9 items-center justify-center rounded-full bg-[#1a2431] text-sm font-bold text-[#A8C686]">
                         {review.userName.trim().charAt(0).toUpperCase() || "K"}
                       </span>
                       <div>
                         <p className="flex items-center gap-1.5 text-sm font-bold text-white">
                           {review.userName}
                           {review.userId === user?.id && (
-                            <span className="rounded bg-[#162518] px-1.5 py-0.5 text-[10px] font-semibold text-[#caef6b]">
+                            <span className="rounded bg-[#162518] px-1.5 py-0.5 text-[10px] font-semibold text-[#A8C686]">
                               Bạn
                             </span>
                           )}

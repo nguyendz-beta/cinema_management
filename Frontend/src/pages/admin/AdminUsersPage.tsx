@@ -40,7 +40,7 @@ const ROLE_LABEL: Record<AdminRole, string> = {
 }
 
 const ROLE_BADGE: Record<AdminRole, string> = {
-    admin: "border-[#2a3c25] bg-[#162518] text-[#caef6b]",
+    admin: "border-[#2a3c25] bg-[#162518] text-[#A8C686]",
     manager: "border-[#3b3a60] bg-[#1f1d38] text-[#a78bfa]",
     customer: "border-[#243041] bg-[#1a2431] text-[#9ba9ba]",
 }
@@ -52,7 +52,7 @@ const STATUS_LABEL: Record<AdminStatus, string> = {
 }
 
 const STATUS_DOT: Record<AdminStatus, string> = {
-    active: "bg-[#caef6b]",
+    active: "bg-[#A8C686]",
     locked: "bg-[#ff8e8e]",
     unverified: "bg-[#ffbd7a]",
 }
@@ -217,7 +217,7 @@ export const AdminUsersPage = () => {
             {/* 1. Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#caef6b]">
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#A8C686]">
                         ĐỊNH DANH & PHÂN QUYỀN TRUY CẬP
                     </span>
                     <h1 className="mt-1 text-3xl font-black tracking-tight text-white">
@@ -232,7 +232,7 @@ export const AdminUsersPage = () => {
                     type="button"
                     onClick={() => void loadUsers(selectedId)}
                     disabled={isLoading}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#243041] bg-[#121923] px-4 py-2 text-xs font-semibold text-[#d3dce7] transition-colors hover:border-[#caef6b]/40 hover:text-white disabled:opacity-50"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#243041] bg-[#121923] px-4 py-2 text-xs font-semibold text-[#d3dce7] transition-colors hover:border-[#A8C686]/40 hover:text-white disabled:opacity-50"
                 >
                     <RefreshCw className={`size-4 ${isLoading ? "animate-spin" : ""}`} />
                     Làm mới
@@ -256,7 +256,7 @@ export const AdminUsersPage = () => {
                             <button
                                 onClick={() => setActiveTab("all")}
                                 className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${activeTab === "all"
-                                    ? "bg-[#caef6b] text-[#090d14]"
+                                    ? "bg-[#A8C686] text-[#090d14]"
                                     : "text-[#9ba9ba] hover:text-white"
                                     }`}
                             >
@@ -265,7 +265,7 @@ export const AdminUsersPage = () => {
                             <button
                                 onClick={() => setActiveTab("customer")}
                                 className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${activeTab === "customer"
-                                    ? "bg-[#caef6b] text-[#090d14]"
+                                    ? "bg-[#A8C686] text-[#090d14]"
                                     : "text-[#9ba9ba] hover:text-white"
                                     }`}
                             >
@@ -274,7 +274,7 @@ export const AdminUsersPage = () => {
                             <button
                                 onClick={() => setActiveTab("manager")}
                                 className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${activeTab === "manager"
-                                    ? "bg-[#caef6b] text-[#090d14]"
+                                    ? "bg-[#A8C686] text-[#090d14]"
                                     : "text-[#9ba9ba] hover:text-white"
                                     }`}
                             >
@@ -283,7 +283,7 @@ export const AdminUsersPage = () => {
                             <button
                                 onClick={() => setActiveTab("admin")}
                                 className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${activeTab === "admin"
-                                    ? "bg-[#caef6b] text-[#090d14]"
+                                    ? "bg-[#A8C686] text-[#090d14]"
                                     : "text-[#9ba9ba] hover:text-white"
                                     }`}
                             >
@@ -318,7 +318,7 @@ export const AdminUsersPage = () => {
                                 {isLoading && users.length === 0 && (
                                     <tr>
                                         <td colSpan={5} className="p-8 text-center text-[#9ba9ba]">
-                                            <Loader2 className="mx-auto mb-2 size-5 animate-spin text-[#caef6b]" />
+                                            <Loader2 className="mx-auto mb-2 size-5 animate-spin text-[#A8C686]" />
                                             Đang tải tài khoản từ database...
                                         </td>
                                     </tr>
@@ -344,12 +344,12 @@ export const AdminUsersPage = () => {
                                             <td className="p-4">
                                                 <div className="flex items-center gap-3">
                                                     <Avatar className="size-8 border border-[#243041]">
-                                                        <AvatarFallback className="bg-[#1f2c3d] text-xs font-bold text-[#caef6b]">
+                                                        <AvatarFallback className="bg-[#1f2c3d] text-xs font-bold text-[#A8C686]">
                                                             {initialsOf(user.name)}
                                                         </AvatarFallback>
                                                     </Avatar>
                                                     <div>
-                                                        <div className="font-bold text-white hover:text-[#caef6b]">
+                                                        <div className="font-bold text-white hover:text-[#A8C686]">
                                                             {user.name}
                                                         </div>
                                                         <div className="text-[10px] text-[#9ba9ba]">
@@ -383,7 +383,7 @@ export const AdminUsersPage = () => {
                                                             applyUserToForm(user)
                                                         }}
                                                         title="Chỉnh sửa tài khoản"
-                                                        className="rounded-lg p-1.5 text-[#9ba9ba] hover:bg-[#1f2c3d] hover:text-[#caef6b]"
+                                                        className="rounded-lg p-1.5 text-[#9ba9ba] hover:bg-[#1f2c3d] hover:text-[#A8C686]"
                                                     >
                                                         <Edit2 className="size-3.5" />
                                                     </button>
@@ -470,13 +470,13 @@ export const AdminUsersPage = () => {
                                                 key={r.key}
                                                 onClick={() => setFormRole(r.key)}
                                                 className={`flex items-center justify-between rounded-xl border p-2.5 cursor-pointer transition-all ${formRole === r.key
-                                                    ? "border-[#caef6b] bg-[#162518] text-white"
+                                                    ? "border-[#A8C686] bg-[#162518] text-white"
                                                     : "border-[#243041] bg-[#1a2431] text-[#9ba9ba] hover:text-white"
                                                     }`}
                                             >
                                                 <span>{r.label}</span>
                                                 <div
-                                                    className={`size-3.5 rounded-full border flex items-center justify-center ${formRole === r.key ? "border-[#caef6b] bg-[#caef6b]" : "border-[#3b4c63]"
+                                                    className={`size-3.5 rounded-full border flex items-center justify-center ${formRole === r.key ? "border-[#A8C686] bg-[#A8C686]" : "border-[#3b4c63]"
                                                         }`}
                                                 >
                                                     {formRole === r.key && <div className="size-1.5 rounded-full bg-[#090d14]" />}
@@ -492,7 +492,7 @@ export const AdminUsersPage = () => {
                                         id="u-status"
                                         value={formStatus}
                                         onChange={(e) => setFormStatus(e.target.value as AdminStatus)}
-                                        className="flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#f4f6f7] focus:border-[#caef6b] focus:outline-none"
+                                        className="flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#E4E8EC] focus:border-[#A8C686] focus:outline-none"
                                     >
                                         <option value="active">Hoạt động</option>
                                         <option value="locked">Tạm khóa tài khoản</option>
@@ -501,7 +501,7 @@ export const AdminUsersPage = () => {
                                 </div>
 
                                 {notice && (
-                                    <p className="rounded-xl border border-[#2a3c25] bg-[#121f15] px-3 py-2 text-[11px] font-semibold text-[#caef6b]">
+                                    <p className="rounded-xl border border-[#2a3c25] bg-[#121f15] px-3 py-2 text-[11px] font-semibold text-[#A8C686]">
                                         {notice}
                                     </p>
                                 )}
@@ -509,7 +509,7 @@ export const AdminUsersPage = () => {
                                 <Button
                                     type="submit"
                                     disabled={isSaving}
-                                    className="mt-4 w-full rounded-xl bg-[#caef6b] font-bold text-[#090d14] hover:bg-[#b8df5b] disabled:opacity-60"
+                                    className="mt-4 w-full rounded-xl bg-[#A8C686] font-bold text-[#090d14] hover:bg-[#96B574] disabled:opacity-60"
                                 >
                                     {isSaving ? (
                                         <span className="flex items-center gap-2">
@@ -646,7 +646,7 @@ export const AdminUsersPage = () => {
                     </div>
 
                     <div className="rounded-2xl border border-[#2a3c25] bg-[#121f15] p-4 space-y-1.5">
-                        <span className="font-bold text-[#caef6b]">Quản trị viên ({stats.admin})</span>
+                        <span className="font-bold text-[#A8C686]">Quản trị viên ({stats.admin})</span>
                         <p className="text-[11px] text-[#9ba9ba] leading-relaxed">
                             Toàn quyền cấu hình phim, lên lịch suất chiếu, điều chỉnh bảng giá vé, quản lý tài khoản và quản trị hệ thống.
                         </p>

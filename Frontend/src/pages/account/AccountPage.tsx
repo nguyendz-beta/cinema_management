@@ -113,7 +113,7 @@ export const AccountPage = () => {
 
     // Form states
     const [fullName, setFullName] = useState(savedUser?.name || "Người dùng")
-    const [phoneNumber, setPhoneNumber] = useState(savedUser?.phone || "0912345678")
+    const [phoneNumber, setPhoneNumber] = useState(savedUser?.phone || "")
     const [email, setEmail] = useState(savedUser?.email || "user@email.com")
     const [dob, setDob] = useState(savedUser?.date_of_birth ? String(savedUser.date_of_birth).slice(0, 10) : "2001-06-15")
     const [gender, setGender] = useState("female")
@@ -295,7 +295,7 @@ export const AccountPage = () => {
         <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:px-12 lg:py-12">
             {/* 1. Header */}
             <div className="mb-8">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#caef6b]">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A8C686]">
                     Không gian của tôi
                 </span>
                 <h1 className="mt-1 text-3xl font-black tracking-tight text-white sm:text-4xl">
@@ -311,15 +311,15 @@ export const AccountPage = () => {
                 <div className="space-y-6 lg:col-span-8">
                     {/* Profile Badge Card */}
                     <div className="flex flex-col sm:flex-row sm:items-center gap-5 rounded-2xl border border-[#1f2c3d] bg-[#121923] p-6 shadow-xl">
-                        <Avatar className="size-20 border-2 border-[#caef6b]/50">
-                            <AvatarFallback className="bg-[#1f2c3d] text-2xl font-black text-[#caef6b]">
+                        <Avatar className="size-20 border-2 border-[#A8C686]/50">
+                            <AvatarFallback className="bg-[#1f2c3d] text-2xl font-black text-[#A8C686]">
                                 {fullName ? fullName.trim().split(" ").slice(-1)[0]?.slice(0, 2).toUpperCase() : "U"}
                             </AvatarFallback>
                         </Avatar>
                         <div className="space-y-1">
                             <div className="flex items-center gap-2.5">
                                 <h2 className="text-xl font-bold text-white">{fullName}</h2>
-                                <Badge className={`px-2.5 py-0.5 text-xs font-bold border ${savedUser?.role === "admin" ? "border-[#2a3c25] bg-[#162518] text-[#caef6b]" : savedUser?.role === "manager" ? "border-[#3b3a60] bg-[#1f1d38] text-[#a78bfa]" : membership.badge}`}>
+                                <Badge className={`px-2.5 py-0.5 text-xs font-bold border ${savedUser?.role === "admin" ? "border-[#2a3c25] bg-[#162518] text-[#A8C686]" : savedUser?.role === "manager" ? "border-[#3b3a60] bg-[#1f1d38] text-[#a78bfa]" : membership.badge}`}>
                                     {savedUser?.role === "admin"
                                         ? "Quản trị viên"
                                         : savedUser?.role === "manager"
@@ -332,11 +332,11 @@ export const AccountPage = () => {
                             </p>
                             <div className="pt-1 flex items-center gap-4 text-xs font-semibold text-white">
                                 <span>
-                                    <strong className="text-[#caef6b]">{ticketsWatched}</strong> vé đã xem
+                                    <strong className="text-[#A8C686]">{ticketsWatched}</strong> vé đã xem
                                 </span>
                                 <span>•</span>
                                 <span>
-                                    <strong className="text-[#caef6b]">{points}</strong> điểm tích lũy
+                                    <strong className="text-[#A8C686]">{points}</strong> điểm tích lũy
                                 </span>
                             </div>
                         </div>
@@ -458,7 +458,7 @@ export const AccountPage = () => {
                                         id="gender"
                                         value={gender}
                                         onChange={(e) => setGender(e.target.value)}
-                                        className="flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#f4f6f7] transition-all focus:border-[#caef6b] focus:outline-none focus:ring-1 focus:ring-[#caef6b]"
+                                        className="flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#E4E8EC] transition-all focus:border-[#A8C686] focus:outline-none focus:ring-1 focus:ring-[#A8C686]"
                                     >
                                         <option value="female">Nữ</option>
                                         <option value="male">Nam</option>
@@ -473,7 +473,7 @@ export const AccountPage = () => {
                                     id="cinema"
                                     value={favoriteCinema}
                                     onChange={(e) => setFavoriteCinema(e.target.value)}
-                                    className="flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#f4f6f7] transition-all focus:border-[#caef6b] focus:outline-none focus:ring-1 focus:ring-[#caef6b]"
+                                    className="flex h-10 w-full rounded-xl border border-[#243041] bg-[#1a2431] px-3.5 py-2 text-sm text-[#E4E8EC] transition-all focus:border-[#A8C686] focus:outline-none focus:ring-1 focus:ring-[#A8C686]"
                                 >
                                     <option value="Cinema Nguyễn Du">Cinema Nguyễn Du (Quận 1, TP.HCM)</option>
                                     <option value="Cinema Thảo Điền">Cinema Thảo Điền (TP. Thủ Đức)</option>
@@ -486,7 +486,7 @@ export const AccountPage = () => {
                                 <Button
                                     type="submit"
                                     disabled={isSavingInfo}
-                                    className="rounded-xl bg-[#caef6b] px-6 font-bold text-[#090d14] hover:bg-[#b8df5b] flex items-center gap-2 disabled:opacity-60 cursor-pointer"
+                                    className="rounded-xl bg-[#A8C686] px-6 font-bold text-[#090d14] hover:bg-[#96B574] flex items-center gap-2 disabled:opacity-60 cursor-pointer"
                                 >
                                     {isSavingInfo && <Loader2 className="size-4 animate-spin" />}
                                     {isSavingInfo ? "Đang lưu..." : "Lưu thay đổi"}
@@ -500,7 +500,7 @@ export const AccountPage = () => {
                         <div className="flex items-center justify-between">
                             <div className="space-y-1">
                                 <div className="flex items-center gap-2">
-                                    <Sparkles className="size-4 text-[#caef6b]" />
+                                    <Sparkles className="size-4 text-[#A8C686]" />
                                     <h3 className="text-base font-bold text-white">
                                         Ưu đãi điện ảnh & quyền riêng tư AI
                                     </h3>
@@ -524,7 +524,7 @@ export const AccountPage = () => {
                 <div className="lg:col-span-4">
                     <div className="sticky top-28 rounded-2xl border border-[#1f2c3d] bg-[#121923] p-6 shadow-xl">
                         <div className="flex items-center gap-2 border-b border-[#1f2c3d] pb-4">
-                            <Lock className="size-5 text-[#caef6b]" />
+                            <Lock className="size-5 text-[#A8C686]" />
                             <h2 className="text-base font-bold text-white">Đổi mật khẩu</h2>
                         </div>
 
@@ -583,7 +583,7 @@ export const AccountPage = () => {
                             <Button
                                 type="submit"
                                 disabled={isUpdatingPassword}
-                                className="w-full rounded-xl bg-[#caef6b] font-bold text-[#090d14] hover:bg-[#b8df5b] flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                                className="w-full rounded-xl bg-[#A8C686] font-bold text-[#090d14] hover:bg-[#96B574] flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                             >
                                 {isUpdatingPassword && <Loader2 className="size-4 animate-spin" />}
                                 {isUpdatingPassword ? "Đang cập nhật..." : "Cập nhật mật khẩu"}

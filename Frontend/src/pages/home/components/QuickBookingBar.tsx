@@ -35,7 +35,7 @@ export const QuickBookingBar: React.FC<QuickBookingBarProps> = ({
         <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-2 lg:grid-cols-12">
           {/* Header Tag */}
           <div className="lg:col-span-3">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#caef6b]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#A8C686]">
               CHỌN NHANH. XEM NGAY.
             </span>
             <h2 className="text-xl font-bold text-white sm:text-[22px]">
@@ -46,14 +46,14 @@ export const QuickBookingBar: React.FC<QuickBookingBarProps> = ({
           {/* Film selector */}
           <div className="lg:col-span-3">
             <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#9ba9ba]">
-              <Film className="size-3.5 text-[#caef6b]" />
+              <Film className="size-3.5 text-[#A8C686]" />
               Phim
             </label>
             <div className="relative">
               <select
                 value={selectedMovie}
                 onChange={(e) => setSelectedMovie(e.target.value)}
-                className="h-[42px] w-full appearance-none rounded-lg border border-[#263548] bg-[#192331] px-3.5 py-2 text-xs font-medium text-white outline-none transition-colors hover:border-[#384c66] focus:border-[#caef6b] focus:ring-1 focus:ring-[#caef6b]"
+                className="h-[42px] w-full appearance-none rounded-lg border border-[#263548] bg-[#192331] px-3.5 py-2 text-xs font-medium text-white outline-none transition-colors hover:border-[#384c66] focus:border-[#A8C686] focus:ring-1 focus:ring-[#A8C686]"
               >
                 {NOW_SHOWING_MOVIES.map((m) => (
                   <option key={m.id} value={m.title} className="bg-[#121923] text-white">
@@ -70,14 +70,14 @@ export const QuickBookingBar: React.FC<QuickBookingBarProps> = ({
           {/* Cinema selector */}
           <div className="lg:col-span-2">
             <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#9ba9ba]">
-              <MapPin className="size-3.5 text-[#caef6b]" />
+              <MapPin className="size-3.5 text-[#A8C686]" />
               Rạp chiếu
             </label>
             <div className="relative">
               <select
                 value={selectedCinema}
                 onChange={(e) => setSelectedCinema(e.target.value)}
-                className="h-[42px] w-full appearance-none rounded-lg border border-[#263548] bg-[#192331] px-3.5 py-2 text-xs font-medium text-white outline-none transition-colors hover:border-[#384c66] focus:border-[#caef6b] focus:ring-1 focus:ring-[#caef6b]"
+                className="h-[42px] w-full appearance-none rounded-lg border border-[#263548] bg-[#192331] px-3.5 py-2 text-xs font-medium text-white outline-none transition-colors hover:border-[#384c66] focus:border-[#A8C686] focus:ring-1 focus:ring-[#A8C686]"
               >
                 {CINEMAS.map((c) => (
                   <option key={c} value={c} className="bg-[#121923] text-white">
@@ -94,7 +94,7 @@ export const QuickBookingBar: React.FC<QuickBookingBarProps> = ({
           {/* Date selector */}
           <div className="lg:col-span-2">
             <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#9ba9ba]">
-              <Calendar className="size-3.5 text-[#caef6b]" />
+              <Calendar className="size-3.5 text-[#A8C686]" />
               Ngày chiếu
             </label>
             <DatePicker
@@ -115,7 +115,7 @@ export const QuickBookingBar: React.FC<QuickBookingBarProps> = ({
             </div>
             <Button
               type="submit"
-              className="w-full h-[42px] rounded-lg bg-[#caef6b] px-4 text-xs font-bold text-[#090d14] shadow-md hover:bg-[#b8df5b] hover:shadow-[0_0_15px_rgba(202,239,107,0.3)] transition-all cursor-pointer"
+              className="w-full h-[42px] rounded-lg bg-[#A8C686] px-4 text-xs font-bold text-[#090d14] shadow-md hover:bg-[#96B574] hover:shadow-[0_0_15px_rgba(168,198,134,0.3)] transition-all cursor-pointer"
             >
               <span>Tìm suất chiếu</span>
               <ArrowRight className="size-3.5 ml-1.5" />
