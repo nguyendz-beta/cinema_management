@@ -26,7 +26,7 @@ export const ForecastOverviewTab = ({ forecast, executiveSummary }: ForecastOver
                     </div>
                     <div className="mt-1 flex items-center gap-1 text-[11px] font-bold">
                         {growth >= 0 ? (
-                            <span className="flex items-center gap-0.5 text-[#caef6b]">
+                            <span className="flex items-center gap-0.5 text-[#A8C686]">
                                 <TrendingUp className="size-3" /> +{growth}%
                             </span>
                         ) : (
@@ -45,7 +45,7 @@ export const ForecastOverviewTab = ({ forecast, executiveSummary }: ForecastOver
                     <span className="text-[11px] font-semibold text-[#8ca490]">
                         Ước tính doanh thu 7 ngày tới
                     </span>
-                    <div className="mt-2 text-2xl font-black text-[#caef6b]">
+                    <div className="mt-2 text-2xl font-black text-[#A8C686]">
                         {formatVND(forecast?.weekRevenue || 0)}
                     </div>
                     <div className="mt-1 text-[10px] text-[#7d9380]">
@@ -56,7 +56,7 @@ export const ForecastOverviewTab = ({ forecast, executiveSummary }: ForecastOver
 
             {/* Executive Summary */}
             <div className="rounded-2xl border border-[#253d23] bg-[#0e1a10] p-4 text-xs">
-                <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#caef6b]">
+                <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#A8C686]">
                     <ArrowUpRight className="size-3.5" />
                     <span>Tóm tắt điều hành (Executive Summary)</span>
                 </div>

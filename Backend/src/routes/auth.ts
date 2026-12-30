@@ -1,3 +1,4 @@
+import { rateLimit } from "../config/rate-limit.js";
 import { Router, Request, Response, NextFunction } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -6,13 +7,17 @@ import {
   findUserById,
   createUser,
   updateUserLastLogin,
+  updateUserPassword,
   validatePhoneNumber,
   UserValidationError,
 } from "../models/user.model.js";
 
 const authRouter = Router();
 
-const JWT_SECRET = process.env.JWT_SECRET || "cinema_management_super_secret_key_2026";
+const JWT_SECRET: string = process.env.JWT_SECRET || "";
+if (!JWT_SECRET) {
+  throw new Error("Thiếu JWT_SECRET trong file Backend/.env");
+}
 const JWT_EXPIRES_IN = (process.env.JWT_EXPIRES_IN || "7d") as any;
 
 //Interface cho JWT Payload
@@ -42,19 +47,31 @@ export function authenticateToken(req: Request & { user?: TokenPayload }, res: R
     });
   }
 
-  jwt.verify(token, JWT_SECRET, (err, decoded) => {
+  jwt.verify(token, JWT_SECRET, async (err, decoded) => {
     if (err) {
-      return res.status(403).json({
+      return res.status(401).json({
         success: false,
-        message: "Token không hợp lệ hoặc đã hết hạn (Forbidden)!",
+        message: "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại!",
       });
     }
-    req.user = decoded as TokenPayload;
-    next();
+    try {
+      // Lấy quyền và trạng thái mới nhất từ database, không tin vào token cũ
+      const current = await findUserById((decoded as TokenPayload).id);
+      if (!current || current.status === "locked") {
+        return res.status(401).json({
+          success: false,
+          message: "Tài khoản đã bị khóa hoặc không còn tồn tại!",
+        });
+      }
+      req.user = { id: current.id!, email: current.email, role: current.role || "customer" };
+      next();
+    } catch (error) {
+      console.error("Lỗi xác thực:", error);
+      return res.status(500).json({ success: false, message: "Lỗi máy chủ!" });
+    }
   });
 }
 
-// Middleware: Phân quyền theo vai trò cho phép
 export function requireRole(...allowedRoles: string[]) {
   return (req: Request & { user?: TokenPayload }, res: Response, next: NextFunction) => {
     if (!req.user) {
@@ -180,8 +197,15 @@ authRouter.post("/register", async (req, res) => {
   }
 });
 
+const loginLimit = rateLimit(
+  10,
+  15 * 60 * 1000,
+  (req) => `${req.ip}|${String(req.body?.account || "").toLowerCase()}`,
+  "Bạn đăng nhập quá nhiều lần. Vui lòng thử lại sau 15 phút!"
+);
+
 // [POST] /api/auth/login - Đăng nhập: So khớp mật khẩu với bcrypt.compare và cấp JWT Token
-authRouter.post("/login", async (req, res) => {
+authRouter.post("/login", loginLimit, async (req, res) => {
   try {
     const { account, password } = req.body;
 
@@ -210,11 +234,13 @@ authRouter.post("/login", async (req, res) => {
         user.password.startsWith("$2b$") ||
         user.password.startsWith("$2y$")
       ) {
-        // So sánh băm bcrypt chuẩn
         isPasswordValid = await bcrypt.compare(password, user.password);
       } else {
-        // Dự phòng cho plain text nếu có dữ liệu cũ
+        // Dữ liệu cũ lưu nguyên văn: đăng nhập đúng thì mã hóa lại ngay
         isPasswordValid = user.password === password;
+        if (isPasswordValid) {
+          await updateUserPassword(user.id!, await bcrypt.hash(password, 10));
+        }
       }
     }
 
@@ -223,6 +249,10 @@ authRouter.post("/login", async (req, res) => {
         success: false,
         message: "Mật khẩu không chính xác!",
       });
+    }
+
+    if (user.status === "locked") {
+      return res.status(403).json({ success: false, message: "Tài khoản của bạn đã bị khóa!" });
     }
 
     // 3. Cập nhật thời điểm đăng nhập cuối (last_login)

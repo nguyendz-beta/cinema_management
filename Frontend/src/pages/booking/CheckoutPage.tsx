@@ -37,9 +37,9 @@ export const CheckoutPage = () => {
     const roomName = searchParams.get("room") || "Phòng 01"
     const formatParam = searchParams.get("format") || "2D Dolby Atmos"
     const seatsParam = searchParams.get("seats") || "F7, F8 (VIP)"
-    const totalParam = searchParams.get("total") || "240000"
+    const totalParam = searchParams.get("total") || "0"
     const sessionId = searchParams.get("sessionId") || ""
-    const showtimeId = Number(searchParams.get("showtimeId")) || 1
+    const showtimeId = Number(searchParams.get("showtimeId")) || 0
 
     const initialLocation = resolveCinemaLocation(cinemaName, searchParams.get("address"))
 
@@ -60,9 +60,9 @@ export const CheckoutPage = () => {
     const user = storedUser ? JSON.parse(storedUser) : null
 
     // Form states
-    const [customerName, setCustomerName] = useState(user?.name || "Nguyễn Minh Anh")
-    const [customerPhone, setCustomerPhone] = useState(user?.phone || "0912 345 678")
-    const [customerEmail, setCustomerEmail] = useState(user?.email || "minhanh.nguyen@email.com")
+    const [customerName, setCustomerName] = useState(user?.name || "")
+    const [customerPhone, setCustomerPhone] = useState(user?.phone || "")
+    const [customerEmail, setCustomerEmail] = useState(user?.email || "")
 
     // Payment method
     const [paymentMethod, setPaymentMethod] = useState<"momo" | "zalopay" | "card" | "vnpay">("momo")
@@ -100,7 +100,7 @@ export const CheckoutPage = () => {
     const [bookingResult, setBookingResult] = useState<CheckoutResult | null>(null)
     const [errorMessage, setErrorMessage] = useState("")
 
-    const numTotal = parseInt(totalParam, 10) || 240000
+    const numTotal = parseInt(totalParam, 10) || 0
     const finalPrice = Math.max(0, numTotal - discount)
 
     const formatPrice = (val: number) =>
@@ -164,7 +164,7 @@ export const CheckoutPage = () => {
         }
 
         const effectiveUserId = user?.id || 1
-        const cleanSeats = seatsArray.length > 0 ? seatsArray : ["F7", "F8"]
+        const cleanSeats = seatsArray
 
         setIsProcessing(true)
         setErrorMessage("")
@@ -177,12 +177,12 @@ export const CheckoutPage = () => {
 
             const res = await paymentService.checkout({
                 userId: effectiveUserId,
-                showtimeId: showtimeId || 1,
+                showtimeId,
                 seats: cleanSeats,
                 sessionId: sessionId || undefined,
-                customerName: customerName.trim() || "Nguyễn Minh Anh",
-                customerEmail: customerEmail.trim() || "minhanh.nguyen@email.com",
-                customerPhone: customerPhone.trim() || "0912 345 678",
+                customerName: customerName.trim(),
+                customerEmail: customerEmail.trim(),
+                customerPhone: customerPhone.trim(),
                 totalPrice: numTotal,
                 discountAmount: discount,
                 promoCode: promoApplied ? promoCode.trim().toUpperCase() : undefined,
@@ -283,14 +283,14 @@ export const CheckoutPage = () => {
                 </Link>
 
                 <div className="flex items-center gap-6 sm:gap-10 text-xs font-semibold">
-                    <div className="flex items-center gap-2 text-[#caef6b]">
+                    <div className="flex items-center gap-2 text-[#A8C686]">
                         <span className="flex size-6 items-center justify-center rounded-full bg-[#162518] border border-[#2a3c25] text-xs">
                             <Check className="size-3.5" />
                         </span>
                         <span className="hidden sm:inline">1. Chọn suất chiếu</span>
                     </div>
 
-                    <div className="flex items-center gap-2 text-[#caef6b]">
+                    <div className="flex items-center gap-2 text-[#A8C686]">
                         <span className="flex size-6 items-center justify-center rounded-full bg-[#162518] border border-[#2a3c25] text-xs">
                             <Check className="size-3.5" />
                         </span>
@@ -298,7 +298,7 @@ export const CheckoutPage = () => {
                     </div>
 
                     <div className="flex items-center gap-2 text-white">
-                        <span className="flex size-6 items-center justify-center rounded-full bg-[#caef6b] text-[#090d14] text-xs font-bold">
+                        <span className="flex size-6 items-center justify-center rounded-full bg-[#A8C686] text-[#090d14] text-xs font-bold">
                             3
                         </span>
                         <span>3. Thanh toán</span>
@@ -308,7 +308,7 @@ export const CheckoutPage = () => {
 
             {/* 2. Header */}
             <div className="mb-8">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#caef6b]">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#A8C686]">
                     BƯỚC 3/3 · XÁC NHẬN ĐƠN HÀNG
                 </span>
                 <h1 className="mt-1 text-3xl font-black tracking-tight text-white sm:text-4xl">
@@ -370,7 +370,7 @@ export const CheckoutPage = () => {
                                 onClick={() => setPaymentMethod("momo")}
                                 className={`flex flex-col items-center justify-center rounded-2xl border p-4 text-center transition-all cursor-pointer ${
                                     paymentMethod === "momo"
-                                        ? "border-[#caef6b] bg-[#162518] shadow-md shadow-[#caef6b]/10"
+                                        ? "border-[#A8C686] bg-[#162518] shadow-md shadow-[#A8C686]/10"
                                         : "border-[#243041] bg-[#1a2431] hover:border-[#3b4c63]"
                                 }`}
                             >
@@ -386,7 +386,7 @@ export const CheckoutPage = () => {
                                 onClick={() => setPaymentMethod("zalopay")}
                                 className={`flex flex-col items-center justify-center rounded-2xl border p-4 text-center transition-all cursor-pointer ${
                                     paymentMethod === "zalopay"
-                                        ? "border-[#caef6b] bg-[#162518] shadow-md shadow-[#caef6b]/10"
+                                        ? "border-[#A8C686] bg-[#162518] shadow-md shadow-[#A8C686]/10"
                                         : "border-[#243041] bg-[#1a2431] hover:border-[#3b4c63]"
                                 }`}
                             >
@@ -402,11 +402,11 @@ export const CheckoutPage = () => {
                                 onClick={() => setPaymentMethod("card")}
                                 className={`flex flex-col items-center justify-center rounded-2xl border p-4 text-center transition-all cursor-pointer ${
                                     paymentMethod === "card"
-                                        ? "border-[#caef6b] bg-[#162518] shadow-md shadow-[#caef6b]/10"
+                                        ? "border-[#A8C686] bg-[#162518] shadow-md shadow-[#A8C686]/10"
                                         : "border-[#243041] bg-[#1a2431] hover:border-[#3b4c63]"
                                 }`}
                             >
-                                <div className="flex size-9 items-center justify-center rounded-xl bg-[#243041] text-[#caef6b]">
+                                <div className="flex size-9 items-center justify-center rounded-xl bg-[#243041] text-[#A8C686]">
                                     <CreditCard className="size-5" />
                                 </div>
                                 <span className="mt-2 text-xs font-bold text-white">Thẻ ngân hàng</span>
@@ -418,7 +418,7 @@ export const CheckoutPage = () => {
                                 onClick={() => setPaymentMethod("vnpay")}
                                 className={`flex flex-col items-center justify-center rounded-2xl border p-4 text-center transition-all cursor-pointer ${
                                     paymentMethod === "vnpay"
-                                        ? "border-[#caef6b] bg-[#162518] shadow-md shadow-[#caef6b]/10"
+                                        ? "border-[#A8C686] bg-[#162518] shadow-md shadow-[#A8C686]/10"
                                         : "border-[#243041] bg-[#1a2431] hover:border-[#3b4c63]"
                                 }`}
                             >
@@ -453,7 +453,7 @@ export const CheckoutPage = () => {
                                 type="submit"
                                 variant="outline"
                                 disabled={promoLoading || !promoCode.trim()}
-                                className="shrink-0 border-[#2a3c25] bg-[#162518] text-[#caef6b] hover:bg-[#1f3521]"
+                                className="shrink-0 border-[#2a3c25] bg-[#162518] text-[#A8C686] hover:bg-[#1f3521]"
                             >
                                 {promoLoading ? (
                                     <Loader2 className="size-4 animate-spin" />
@@ -465,7 +465,7 @@ export const CheckoutPage = () => {
                         {promoMessage && (
                             <p
                                 className={`mt-2 text-xs font-semibold ${
-                                    promoApplied ? "text-[#caef6b]" : "text-red-400"
+                                    promoApplied ? "text-[#A8C686]" : "text-red-400"
                                 }`}
                             >
                                 {promoApplied ? "✓ " : "✗ "}
@@ -476,7 +476,7 @@ export const CheckoutPage = () => {
                         {availableVouchers.length > 0 && (
                             <div className="mt-4 border-t border-[#1f2c3d] pt-3">
                                 <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-[#9ba9ba]">
-                                    <TicketPercent className="size-3.5 text-[#caef6b]" />
+                                    <TicketPercent className="size-3.5 text-[#A8C686]" />
                                     Ưu đãi đang có sẵn (chạm để áp dụng):
                                 </p>
                                 <div className="flex flex-wrap gap-2">
@@ -497,13 +497,13 @@ export const CheckoutPage = () => {
                                                 }
                                                 className={`rounded-xl border px-2.5 py-1.5 text-left text-[11px] transition-all cursor-pointer ${
                                                     isSelected
-                                                        ? "border-[#caef6b] bg-[#162518] text-[#caef6b]"
+                                                        ? "border-[#A8C686] bg-[#162518] text-[#A8C686]"
                                                         : eligible
-                                                          ? "border-[#243041] bg-[#0c121a] text-white hover:border-[#caef6b]/70"
+                                                          ? "border-[#243041] bg-[#0c121a] text-white hover:border-[#A8C686]/70"
                                                           : "border-[#1f2c3d] bg-[#0c121a]/60 text-[#9ba9ba] opacity-75 hover:border-[#384c66]"
                                                 }`}
                                             >
-                                                <span className="font-mono font-bold text-[#caef6b]">
+                                                <span className="font-mono font-bold text-[#A8C686]">
                                                     {v.code}
                                                 </span>
                                                 <span className="ml-1.5 text-[10px] text-[#cbd5e1]">
@@ -542,7 +542,7 @@ export const CheckoutPage = () => {
                         <Button
                             onClick={handlePaymentSubmit}
                             disabled={!agreeTerms || isProcessing || isSuccess}
-                            className="w-full rounded-2xl bg-[#caef6b] py-3 text-base font-black text-[#090d14] hover:bg-[#b8df5b] shadow-xl shadow-[#caef6b]/15 transition-all disabled:opacity-50 cursor-pointer"
+                            className="w-full rounded-2xl bg-[#A8C686] py-3 text-base font-black text-[#090d14] hover:bg-[#96B574] shadow-xl shadow-[#A8C686]/15 transition-all disabled:opacity-50 cursor-pointer"
                         >
                             {isProcessing ? (
                                 <span className="flex items-center gap-2">
@@ -575,14 +575,14 @@ export const CheckoutPage = () => {
                                 className="h-28 w-20 rounded-xl object-cover shadow-md shrink-0"
                             />
                             <div className="space-y-1">
-                                <Badge className="border-[#2a3c25] bg-[#162518] text-[#caef6b] text-[10px]">
+                                <Badge className="border-[#2a3c25] bg-[#162518] text-[#A8C686] text-[10px]">
                                     {movie.rating}
                                 </Badge>
                                 <h3 className="text-sm font-bold text-white line-clamp-1">
                                     {movie.title}
                                 </h3>
                                 <p className="text-[11px] text-[#9ba9ba]">{movie.genre}</p>
-                                <p className="text-[11px] text-[#caef6b] font-medium">
+                                <p className="text-[11px] text-[#A8C686] font-medium">
                                     {formatParam}
                                 </p>
                             </div>
@@ -613,7 +613,7 @@ export const CheckoutPage = () => {
                             </div>
                             <div className="flex justify-between gap-3 pt-3">
                                 <span className="text-[#9ba9ba] shrink-0">Ghế đã chọn</span>
-                                <span className="font-bold text-[#caef6b] text-right">
+                                <span className="font-bold text-[#A8C686] text-right">
                                     {seatsParam}
                                 </span>
                             </div>
@@ -625,15 +625,15 @@ export const CheckoutPage = () => {
                             </div>
                             {discount > 0 && (
                                 <div className="flex justify-between pt-3">
-                                    <span className="text-[#caef6b]">Khuyến mãi</span>
-                                    <span className="font-semibold text-[#caef6b]">
+                                    <span className="text-[#A8C686]">Khuyến mãi</span>
+                                    <span className="font-semibold text-[#A8C686]">
                                         -{formatPrice(discount)}
                                     </span>
                                 </div>
                             )}
                             <div className="flex justify-between pt-3">
                                 <span className="text-sm font-bold text-white">Tổng thanh toán</span>
-                                <span className="text-lg font-black text-[#caef6b]">
+                                <span className="text-lg font-black text-[#A8C686]">
                                     {formatPrice(finalPrice)}
                                 </span>
                             </div>
@@ -643,7 +643,7 @@ export const CheckoutPage = () => {
                         <div className="mt-5 rounded-2xl border border-[#243041] bg-[#090d14] p-4 text-center">
                             <div className="mb-2.5 flex items-center justify-between text-[11px]">
                                 <span className="font-semibold text-white">Quét mã thanh toán</span>
-                                <span className="rounded-full border border-[#2a3c25] bg-[#162518] px-2 py-0.5 text-[10px] font-bold text-[#caef6b]">
+                                <span className="rounded-full border border-[#2a3c25] bg-[#162518] px-2 py-0.5 text-[10px] font-bold text-[#A8C686]">
                                     {paymentMethod === "momo" && "MoMo QR"}
                                     {paymentMethod === "zalopay" && "ZaloPay QR"}
                                     {paymentMethod === "card" && "VietQR Pro"}
@@ -679,7 +679,7 @@ export const CheckoutPage = () => {
                                 </div>
                             </div>
 
-                            <p className="mt-2 text-[11px] font-semibold text-[#caef6b]">
+                            <p className="mt-2 text-[11px] font-semibold text-[#A8C686]">
                                 {formatPrice(finalPrice)}
                             </p>
                             <p className="mt-0.5 text-[10px] text-[#9ba9ba]">
@@ -687,7 +687,7 @@ export const CheckoutPage = () => {
                             </p>
                         </div>
 
-                        <div className="mt-4 rounded-2xl border border-[#2a3c25] bg-[#121f15] p-3 text-center text-xs text-[#caef6b]">
+                        <div className="mt-4 rounded-2xl border border-[#2a3c25] bg-[#121f15] p-3 text-center text-xs text-[#A8C686]">
                             <ShieldCheck className="mx-auto mb-1 size-4" />
                             Giao dịch được mã hóa an toàn 256-bit SSL
                         </div>
@@ -719,7 +719,7 @@ export const CheckoutPage = () => {
 
                             <div className="space-y-2">
                                 <div className="flex items-center gap-2">
-                                    <CheckCircle2 className="size-6 text-[#caef6b]" />
+                                    <CheckCircle2 className="size-6 text-[#A8C686]" />
                                     <h3 className="text-xl font-black text-white">
                                         Vé điện tử đã sẵn sàng!
                                     </h3>
@@ -746,24 +746,24 @@ export const CheckoutPage = () => {
                                         </strong>
                                     </span>
                                     <span>
-                                        Ghế: <strong className="text-[#caef6b]">{seatsParam}</strong>
+                                        Ghế: <strong className="text-[#A8C686]">{seatsParam}</strong>
                                     </span>
                                     <span>
                                         Mã vé:{" "}
-                                        <strong className="font-mono text-[#caef6b]">
+                                        <strong className="font-mono text-[#A8C686]">
                                             {bookingResult.bookingCode}
                                         </strong>
                                     </span>
                                 </div>
                                 <p className="flex items-center gap-1.5 text-xs text-[#d3dce7]">
-                                    <MapPin className="size-3.5 text-[#caef6b] shrink-0" />
+                                    <MapPin className="size-3.5 text-[#A8C686] shrink-0" />
                                     <span>Địa chỉ: {effectiveCinemaAddress}</span>
                                 </p>
 
                                 <div className="pt-2 flex flex-wrap items-center gap-3">
                                     <div className="flex items-center gap-1.5 rounded-xl border border-[#2a3c25] bg-[#162518] px-3 py-1.5 text-xs">
-                                        <Sparkles className="size-3.5 text-[#caef6b]" />
-                                        <span className="text-[#caef6b] font-semibold">
+                                        <Sparkles className="size-3.5 text-[#A8C686]" />
+                                        <span className="text-[#A8C686] font-semibold">
                                             +{bookingResult.pointsEarned} điểm tích lũy
                                         </span>
                                     </div>
@@ -789,7 +789,7 @@ export const CheckoutPage = () => {
                                 onClick={() => void handleExportPdf()}
                                 disabled={isExportingPdf}
                                 variant="outline"
-                                className="rounded-xl border-[#caef6b]/50 bg-[#162518] text-xs font-bold text-[#caef6b] hover:bg-[#1e3321] cursor-pointer"
+                                className="rounded-xl border-[#A8C686]/50 bg-[#162518] text-xs font-bold text-[#A8C686] hover:bg-[#1e3321] cursor-pointer"
                             >
                                 {isExportingPdf ? (
                                     <Loader2 className="mr-1.5 size-4 animate-spin" />
@@ -800,7 +800,7 @@ export const CheckoutPage = () => {
                             </Button>
                             <Button
                                 onClick={() => navigate("/my-tickets")}
-                                className="rounded-xl bg-[#caef6b] text-xs font-bold text-[#090d14] hover:bg-[#b8df5b] cursor-pointer"
+                                className="rounded-xl bg-[#A8C686] text-xs font-bold text-[#090d14] hover:bg-[#96B574] cursor-pointer"
                             >
                                 Xem vé của tôi
                             </Button>
@@ -825,7 +825,7 @@ export const CheckoutPage = () => {
                                 </div>
                             )}
                             {paymentMethod === "card" && (
-                                <div className="flex size-12 items-center justify-center rounded-2xl bg-[#1f2c3d] text-[#caef6b] shadow-lg">
+                                <div className="flex size-12 items-center justify-center rounded-2xl bg-[#1f2c3d] text-[#A8C686] shadow-lg">
                                     <CreditCard className="size-6" />
                                 </div>
                             )}
@@ -849,7 +849,7 @@ export const CheckoutPage = () => {
 
                         <div className="rounded-2xl border border-[#1f2c3d] bg-[#090d14] p-4">
                             <span className="text-[11px] text-[#9ba9ba]">Số tiền thanh toán:</span>
-                            <p className="text-2xl font-black text-[#caef6b] mt-0.5">
+                            <p className="text-2xl font-black text-[#A8C686] mt-0.5">
                                 {formatPrice(finalPrice)}
                             </p>
                             <p className="text-[10px] text-[#9ba9ba] mt-1">
@@ -860,7 +860,7 @@ export const CheckoutPage = () => {
                         <div className="py-2 flex flex-col items-center gap-3">
                             {simulationStep === "gateway" && (
                                 <>
-                                    <Loader2 className="size-8 text-[#caef6b] animate-spin" />
+                                    <Loader2 className="size-8 text-[#A8C686] animate-spin" />
                                     <p className="text-sm font-semibold text-white">
                                         Đang kết nối cổng thanh toán...
                                     </p>
@@ -872,21 +872,21 @@ export const CheckoutPage = () => {
                             {simulationStep === "processing" && (
                                 <>
                                     <div className="relative flex items-center justify-center">
-                                        <div className="size-10 rounded-full border-2 border-[#caef6b]/30 animate-ping absolute" />
-                                        <Loader2 className="size-8 text-[#caef6b] animate-spin" />
+                                        <div className="size-10 rounded-full border-2 border-[#A8C686]/30 animate-ping absolute" />
+                                        <Loader2 className="size-8 text-[#A8C686] animate-spin" />
                                     </div>
                                     <p className="text-sm font-semibold text-white">
                                         Đang xác thực và trừ tiền...
                                     </p>
-                                    <span className="text-xs text-[#caef6b]">
+                                    <span className="text-xs text-[#A8C686]">
                                         Lưu vé vào cơ sở dữ liệu Cinema Management
                                     </span>
                                 </>
                             )}
                             {simulationStep === "success" && (
                                 <>
-                                    <CheckCircle2 className="size-10 text-[#caef6b] animate-bounce" />
-                                    <p className="text-sm font-bold text-[#caef6b]">
+                                    <CheckCircle2 className="size-10 text-[#A8C686] animate-bounce" />
+                                    <p className="text-sm font-bold text-[#A8C686]">
                                         Giao dịch thành công!
                                     </p>
                                     <span className="text-xs text-[#9ba9ba]">

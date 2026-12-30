@@ -74,7 +74,7 @@ export const LoginPage = () => {
 
         {/* Tiêu đề & Giới thiệu */}
         <div className="mb-8 text-center">
-          <span className="inline-block rounded-full border border-[#2a3c25] bg-[#162518] px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#caef6b]">
+          <span className="inline-block rounded-full border border-[#2a3c25] bg-[#162518] px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#A8C686]">
             CINEMA MANAGEMENT
           </span>
           <h1 className="mt-3 text-2xl font-black tracking-tight text-white sm:text-3xl">
@@ -134,7 +134,7 @@ export const LoginPage = () => {
           <Button
             type="submit"
             disabled={isLoading}
-            className="w-full rounded-xl bg-[#caef6b] py-2.5 font-bold text-[#090d14] hover:bg-[#b8df5b] shadow-lg shadow-[#caef6b]/10 transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+            className="w-full rounded-xl bg-[#A8C686] py-2.5 font-bold text-[#090d14] hover:bg-[#96B574] shadow-lg shadow-[#A8C686]/10 transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
           >
             {isLoading ? (
               <>
@@ -155,7 +155,7 @@ export const LoginPage = () => {
           Bạn chưa có tài khoản?{" "}
           <Link
             to="/register"
-            className="font-bold text-[#caef6b] hover:underline transition-colors"
+            className="font-bold text-[#A8C686] hover:underline transition-colors"
           >
             Đăng ký ngay
           </Link>

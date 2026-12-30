@@ -56,7 +56,7 @@ export const AdminLayout = () => {
     .toUpperCase() || "AD"
 
   return (
-    <div className="relative flex min-h-screen bg-black text-[#f4f6f7]">
+    <div className="relative flex min-h-screen bg-black text-[#E4E8EC]">
       {/* Stellar Mist Ambient Background — cùng công thức với MainLayout */}
       <div
         className="pointer-events-none fixed inset-0 z-0"
@@ -87,12 +87,12 @@ export const AdminLayout = () => {
         {/* Brand Header */}
         <div className="flex h-20 items-center justify-between border-b border-[#1f2c3d] px-6">
           <Link to="/" onClick={closeMobileMenu} className="flex items-center gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-lg border-2 border-[#caef6b] bg-[#caef6b]/10">
-              <div className="size-3 rounded-sm bg-[#caef6b]" />
+            <div className="flex size-8 items-center justify-center rounded-lg border-2 border-[#A8C686] bg-[#A8C686]/10">
+              <div className="size-3 rounded-sm bg-[#A8C686]" />
             </div>
             <div>
               <div className="text-base font-black tracking-wider text-white">CINEMA</div>
-              <div className="text-[9px] -mt-1 font-bold tracking-widest text-[#caef6b]">
+              <div className="text-[9px] -mt-1 font-bold tracking-widest text-[#A8C686]">
                 {portalSubtitle}
               </div>
             </div>
@@ -115,7 +115,7 @@ export const AdminLayout = () => {
             onClick={() => setIsCinemaDropdownOpen(!isCinemaDropdownOpen)}
             className="mt-1.5 flex w-full items-center justify-between rounded-xl border border-[#243041] bg-[#121923] px-3 py-2 text-xs text-white hover:border-[#384c66] transition-colors cursor-pointer"
           >
-            <span className="font-semibold text-[#caef6b] truncate">{selectedCinema}</span>
+            <span className="font-semibold text-[#A8C686] truncate">{selectedCinema}</span>
             <ChevronDown
               className={`size-3.5 text-[#9ba9ba] transition-transform ${isCinemaDropdownOpen ? "rotate-180" : ""
                 }`}
@@ -134,7 +134,7 @@ export const AdminLayout = () => {
                     setIsCinemaDropdownOpen(false)
                   }}
                   className={`w-full rounded-lg px-2.5 py-1.5 text-left text-xs transition-colors ${selectedCinema === cinema
-                    ? "bg-[#1f2c3d] font-bold text-[#caef6b]"
+                    ? "bg-[#1f2c3d] font-bold text-[#A8C686]"
                     : "text-[#d3dce7] hover:bg-[#192331] hover:text-white"
                     }`}
                 >
@@ -159,11 +159,11 @@ export const AdminLayout = () => {
                 to={item.path}
                 onClick={closeMobileMenu}
                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-all ${isActive
-                  ? "border border-[#2a3c25] bg-[#152317] text-[#caef6b] shadow-sm"
+                  ? "border border-[#2a3c25] bg-[#152317] text-[#A8C686] shadow-sm"
                   : "text-[#9ba9ba] hover:bg-[#121923] hover:text-white"
                   }`}
               >
-                <Icon className={`size-4 ${isActive ? "text-[#caef6b]" : "text-[#9ba9ba]"}`} />
+                <Icon className={`size-4 ${isActive ? "text-[#A8C686]" : "text-[#9ba9ba]"}`} />
                 <span>{item.name}</span>
               </Link>
             )
@@ -174,13 +174,13 @@ export const AdminLayout = () => {
         <div className="border-t border-[#1f2c3d] p-4 space-y-2">
           <div className="flex items-center gap-3 rounded-xl border border-[#1f2c3d] bg-[#121923] p-2.5">
             <Avatar className="size-8 border border-[#243041]">
-              <AvatarFallback className="bg-[#1f2c3d] text-xs font-bold text-[#caef6b]">
+              <AvatarFallback className="bg-[#1f2c3d] text-xs font-bold text-[#A8C686]">
                 {adminInitials}
               </AvatarFallback>
             </Avatar>
             <div className="flex-1 overflow-hidden">
               <div className="truncate text-xs font-bold text-white">{adminName}</div>
-              <div className="truncate text-[10px] text-[#caef6b]">{roleTitle}</div>
+              <div className="truncate text-[10px] text-[#A8C686]">{roleTitle}</div>
             </div>
           </div>
 
@@ -189,7 +189,7 @@ export const AdminLayout = () => {
             onClick={closeMobileMenu}
             className="flex items-center gap-2 rounded-xl border border-[#243041] bg-[#090d14] px-3 py-2 text-xs font-semibold text-[#9ba9ba] hover:text-white transition-colors"
           >
-            <Globe className="size-3.5 text-[#caef6b]" />
+            <Globe className="size-3.5 text-[#A8C686]" />
             <span>Về website khách hàng</span>
           </Link>
 
@@ -221,14 +221,14 @@ export const AdminLayout = () => {
               <Menu className="size-5" />
             </button>
             <Link to="/admin" className="flex items-center gap-2">
-              <div className="size-5 rounded bg-[#caef6b]" />
+              <div className="size-5 rounded bg-[#A8C686]" />
               <span className="font-bold text-white text-sm">CINEMA Admin</span>
             </Link>
           </div>
 
           <div className="hidden sm:flex items-center gap-2 text-xs text-[#9ba9ba]">
             <span>Hệ thống:</span>
-            <span className="rounded-md border border-[#2a3c25] bg-[#162518] px-2 py-0.5 font-mono text-[11px] font-bold text-[#caef6b]">
+            <span className="rounded-md border border-[#2a3c25] bg-[#162518] px-2 py-0.5 font-mono text-[11px] font-bold text-[#A8C686]">
               Online · 100% Sẵn sàng
             </span>
           </div>

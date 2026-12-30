@@ -26,7 +26,7 @@ export const NowShowingSection: React.FC<NowShowingSectionProps> = ({
       case "T13":
         return "border-[#2d3e54] bg-[#1a2431] text-[#a4c8f5]"
       case "P":
-        return "border-[#2a3c25] bg-[#162518] text-[#caef6b]"
+        return "border-[#2a3c25] bg-[#162518] text-[#A8C686]"
       default:
         return "border-[#2d3e54] bg-[#1a2431] text-white"
     }
@@ -49,7 +49,7 @@ export const NowShowingSection: React.FC<NowShowingSectionProps> = ({
               onClick={() => setActiveTab("now")}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
                 activeTab === "now"
-                  ? "bg-[#1f2c3d] text-[#caef6b]"
+                  ? "bg-[#1f2c3d] text-[#A8C686]"
                   : "text-[#9ba9ba] hover:text-white"
               }`}
             >
@@ -59,7 +59,7 @@ export const NowShowingSection: React.FC<NowShowingSectionProps> = ({
               onClick={() => setActiveTab("upcoming")}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
                 activeTab === "upcoming"
-                  ? "bg-[#1f2c3d] text-[#caef6b]"
+                  ? "bg-[#1f2c3d] text-[#A8C686]"
                   : "text-[#9ba9ba] hover:text-white"
               }`}
             >
@@ -69,7 +69,7 @@ export const NowShowingSection: React.FC<NowShowingSectionProps> = ({
 
           <Link
             to="/movies"
-            className="group flex items-center gap-1 text-xs font-medium text-[#9ba9ba] transition-colors hover:text-[#caef6b]"
+            className="group flex items-center gap-1 text-xs font-medium text-[#9ba9ba] transition-colors hover:text-[#A8C686]"
           >
             <span>Tất cả phim</span>
             <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -110,14 +110,14 @@ export const NowShowingSection: React.FC<NowShowingSectionProps> = ({
             {/* Movie Info */}
             <div className="flex flex-1 flex-col justify-between pt-3 pb-2 px-1">
               <div>
-                <h3 className="line-clamp-1 text-sm font-semibold text-white transition-colors group-hover:text-[#caef6b]">
+                <h3 className="line-clamp-1 text-sm font-semibold text-white transition-colors group-hover:text-[#A8C686]">
                   {movie.title}
                 </h3>
                 <p className="mt-1 line-clamp-1 text-[11px] text-[#9ba9ba]">
                   {movie.genre} · {movie.duration}
                 </p>
                 {movie.releaseDate && activeTab === "upcoming" && (
-                  <p className="mt-1 text-[11px] font-semibold text-[#caef6b]">
+                  <p className="mt-1 text-[11px] font-semibold text-[#A8C686]">
                     Khởi chiếu: {movie.releaseDate}
                   </p>
                 )}
@@ -131,7 +131,7 @@ export const NowShowingSection: React.FC<NowShowingSectionProps> = ({
                     e.stopPropagation()
                     onSelectMovie?.(movie)
                   }}
-                  className="mt-3 flex items-center justify-between border-t border-[#1f2c3d]/40 pt-2 text-[11px] font-semibold text-[#caef6b] hover:text-[#d8ff7a]"
+                  className="mt-3 flex items-center justify-between border-t border-[#1f2c3d]/40 pt-2 text-[11px] font-semibold text-[#A8C686] hover:text-[#d8ff7a]"
                 >
                   <span>Đặt vé ngay</span>
                   <ArrowUpRight className="size-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -143,7 +143,7 @@ export const NowShowingSection: React.FC<NowShowingSectionProps> = ({
                     e.stopPropagation()
                     onRemindMovie?.(movie)
                   }}
-                  className="mt-3 flex items-center justify-between border-t border-[#1f2c3d]/40 pt-2 text-[11px] font-semibold text-[#caef6b] hover:text-[#d8ff7a]"
+                  className="mt-3 flex items-center justify-between border-t border-[#1f2c3d]/40 pt-2 text-[11px] font-semibold text-[#A8C686] hover:text-[#d8ff7a]"
                 >
                   <span className="flex items-center gap-1">
                     <Bell className="size-3" />

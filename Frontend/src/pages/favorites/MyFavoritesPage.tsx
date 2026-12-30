@@ -60,7 +60,7 @@ const FavoriteCard = ({ movie, isToggling, onRemove, onBook }: FavoriteCardProps
         </div>
 
         {isComingSoon && (
-          <span className="absolute bottom-2.5 left-2.5 rounded border border-[#2a3c25] bg-[#162518] px-1.5 py-0.5 text-[9px] font-bold text-[#caef6b]">
+          <span className="absolute bottom-2.5 left-2.5 rounded border border-[#2a3c25] bg-[#162518] px-1.5 py-0.5 text-[9px] font-bold text-[#A8C686]">
             Sắp chiếu
           </span>
         )}
@@ -69,7 +69,7 @@ const FavoriteCard = ({ movie, isToggling, onRemove, onBook }: FavoriteCardProps
       <div className="flex flex-1 flex-col p-3">
         <Link
           to={`/movies/${movie.id}`}
-          className="line-clamp-1 text-sm font-semibold text-white transition-colors hover:text-[#caef6b]"
+          className="line-clamp-1 text-sm font-semibold text-white transition-colors hover:text-[#A8C686]"
         >
           {movie.title}
         </Link>
@@ -82,7 +82,7 @@ const FavoriteCard = ({ movie, isToggling, onRemove, onBook }: FavoriteCardProps
           <Button
             onClick={onBook}
             disabled={isComingSoon}
-            className="h-9 flex-1 rounded-lg bg-[#caef6b] text-xs font-bold text-[#090d14] hover:bg-[#b8df5b] disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-9 flex-1 rounded-lg bg-[#A8C686] text-xs font-bold text-[#090d14] hover:bg-[#96B574] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Ticket className="mr-1.5 size-3.5" />
             {isComingSoon ? "Sắp chiếu" : "Đặt vé"}
@@ -138,7 +138,7 @@ export const MyFavoritesPage = () => {
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:px-12 lg:py-12">
       {/* Breadcrumb */}
       <nav className="mb-6 flex items-center gap-2 text-xs text-[#9ba9ba]">
-        <Link to="/homepage" className="transition-colors hover:text-[#caef6b]">
+        <Link to="/homepage" className="transition-colors hover:text-[#A8C686]">
           Trang chủ
         </Link>
         <span>/</span>
@@ -148,8 +148,8 @@ export const MyFavoritesPage = () => {
       {/* Header */}
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#1f2c3d]/60 pb-6">
         <div>
-          <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#caef6b]">
-            <Heart className="size-3.5 fill-[#caef6b]" />
+          <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#A8C686]">
+            <Heart className="size-3.5 fill-[#A8C686]" />
             Bộ sưu tập của bạn
           </span>
           <h1 className="mt-1 text-3xl font-black tracking-tight text-white sm:text-4xl">
@@ -163,7 +163,7 @@ export const MyFavoritesPage = () => {
         </div>
         <Link
           to="/movies"
-          className="flex items-center gap-1.5 text-sm font-semibold text-[#caef6b] transition-colors hover:text-[#b8df5b]"
+          className="flex items-center gap-1.5 text-sm font-semibold text-[#A8C686] transition-colors hover:text-[#96B574]"
         >
           <Film className="size-4" />
           Khám phá thêm phim
@@ -173,7 +173,7 @@ export const MyFavoritesPage = () => {
       {/* Loading */}
       {isLoading && favorites.length === 0 && (
         <div className="flex flex-col items-center justify-center py-24 text-[#9ba9ba]">
-          <Loader2 className="mb-3 size-7 animate-spin text-[#caef6b]" />
+          <Loader2 className="mb-3 size-7 animate-spin text-[#A8C686]" />
           <p className="text-sm">Đang tải phim yêu thích...</p>
         </div>
       )}
@@ -182,7 +182,7 @@ export const MyFavoritesPage = () => {
       {!isLoading && favorites.length === 0 && (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#243041] bg-[#0e141d] px-6 py-20 text-center">
           <div className="mb-4 flex size-14 items-center justify-center rounded-full border border-[#2a3c25] bg-[#162518]">
-            <Heart className="size-6 text-[#caef6b]" />
+            <Heart className="size-6 text-[#A8C686]" />
           </div>
           <h2 className="text-lg font-bold text-white">Chưa có phim yêu thích nào</h2>
           <p className="mt-2 max-w-md text-sm text-[#9ba9ba]">
@@ -191,7 +191,7 @@ export const MyFavoritesPage = () => {
           </p>
           <Button
             onClick={() => navigate("/movies")}
-            className="mt-6 h-10 rounded-xl bg-[#caef6b] px-5 text-sm font-bold text-[#090d14] hover:bg-[#b8df5b]"
+            className="mt-6 h-10 rounded-xl bg-[#A8C686] px-5 text-sm font-bold text-[#090d14] hover:bg-[#96B574]"
           >
             <Film className="mr-1.5 size-4" />
             Khám phá phim

@@ -105,7 +105,7 @@ export const AddRoomModal = ({ onClose, onCreated }: AddRoomModalProps) => {
       >
         <div className="flex items-start justify-between gap-3 border-b border-[#1f2c3d] pb-4">
           <div className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-[#caef6b]/15 text-[#caef6b]">
+            <div className="flex size-10 items-center justify-center rounded-xl bg-[#A8C686]/15 text-[#A8C686]">
               <Plus className="size-5" />
             </div>
             <div>
@@ -257,7 +257,7 @@ export const AddRoomModal = ({ onClose, onCreated }: AddRoomModalProps) => {
             <Button
               type="submit"
               disabled={isSaving}
-              className="h-10 rounded-xl bg-[#caef6b] px-5 text-xs font-bold text-[#090d14] hover:bg-[#b8df5b] disabled:opacity-60"
+              className="h-10 rounded-xl bg-[#A8C686] px-5 text-xs font-bold text-[#090d14] hover:bg-[#96B574] disabled:opacity-60"
             >
               {isSaving ? (
                 <span className="flex items-center gap-2">

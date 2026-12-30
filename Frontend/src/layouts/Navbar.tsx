@@ -75,8 +75,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAIModal }) => {
       <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 lg:px-12">
         {/* Brand Logo */}
         <Link to="/homepage" className="flex items-center gap-3 group">
-          <div className="flex size-9 items-center justify-center rounded-lg border-2 border-[#caef6b] bg-[#caef6b]/10 transition-transform group-hover:scale-105">
-            <div className="size-3.5 rounded-sm bg-[#caef6b]" />
+          <div className="flex size-9 items-center justify-center rounded-lg border-2 border-[#A8C686] bg-[#A8C686]/10 transition-transform group-hover:scale-105">
+            <div className="size-3.5 rounded-sm bg-[#A8C686]" />
           </div>
           <div className="flex flex-col">
             <span className="text-lg font-black tracking-wider text-white">
@@ -97,13 +97,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAIModal }) => {
                 key={link.path}
                 to={link.path}
                 className={`relative py-1 text-sm font-medium transition-colors ${isActive
-                  ? "text-[#caef6b] font-semibold"
+                  ? "text-[#A8C686] font-semibold"
                   : "text-[#9ba9ba] hover:text-white"
                   }`}
               >
                 {link.name}
                 {isActive && (
-                  <span className="absolute inset-x-0 -bottom-2 h-0.5 rounded-full bg-[#caef6b]" />
+                  <span className="absolute inset-x-0 -bottom-2 h-0.5 rounded-full bg-[#A8C686]" />
                 )}
               </Link>
             )
@@ -114,14 +114,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAIModal }) => {
         <div className="flex items-center gap-3 sm:gap-4">
           <Button
             onClick={onOpenAIModal}
-            className="group relative flex items-center gap-2 rounded-full border border-[#2a3c25] bg-[#152317] px-4 py-2 text-xs font-semibold text-[#caef6b] shadow-sm hover:border-[#caef6b]/60 hover:bg-[#1c301f] hover:shadow-[0_0_15px_rgba(202,239,107,0.2)] transition-all cursor-pointer"
+            className="group relative flex items-center gap-2 rounded-full border border-[#2a3c25] bg-[#152317] px-4 py-2 text-xs font-semibold text-[#A8C686] shadow-sm hover:border-[#A8C686]/60 hover:bg-[#1c301f] hover:shadow-[0_0_15px_rgba(168,198,134,0.2)] transition-all cursor-pointer"
           >
             <Sparkles className="size-3.5 transition-transform group-hover:rotate-12" />
             <span>AI chọn phim</span>
           </Button>
 
           <button
-            className="flex size-9 items-center justify-center rounded-full border border-[#243041] bg-[#121923] text-[#9ba9ba] transition-colors hover:border-[#caef6b]/40 hover:text-white cursor-pointer"
+            className="flex size-9 items-center justify-center rounded-full border border-[#243041] bg-[#121923] text-[#9ba9ba] transition-colors hover:border-[#A8C686]/40 hover:text-white cursor-pointer"
             aria-label="Thông báo"
           >
             <Bell className="size-4" />
@@ -132,12 +132,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAIModal }) => {
             <button
               type="button"
               onClick={() => setIsAccountMenuOpen(!isAccountMenuOpen)}
-              className="flex items-center gap-2.5 rounded-full border border-[#243041] bg-[#121923] p-1 pr-3 cursor-pointer hover:border-[#35465d] transition-all focus:outline-none focus:border-[#caef6b]"
+              className="flex items-center gap-2.5 rounded-full border border-[#243041] bg-[#121923] p-1 pr-3 cursor-pointer hover:border-[#35465d] transition-all focus:outline-none focus:border-[#A8C686]"
               aria-expanded={isAccountMenuOpen}
               aria-label="Tài khoản cá nhân"
             >
               <Avatar className="size-7 border border-[#243041]">
-                <AvatarFallback className="bg-[#1f2c3d] text-[11px] font-bold text-[#caef6b]">
+                <AvatarFallback className="bg-[#1f2c3d] text-[11px] font-bold text-[#A8C686]">
                   {currentUser ? (
                     currentUser.name.trim().split(" ").slice(-1)[0]?.slice(0, 2).toUpperCase() || "U"
                   ) : (
@@ -149,7 +149,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAIModal }) => {
                 {currentUser ? currentUser.name : "Tài khoản"}
               </span>
               <ChevronDown
-                className={`size-3 text-[#9ba9ba] transition-transform duration-200 ${isAccountMenuOpen ? "rotate-180 text-[#caef6b]" : ""
+                className={`size-3 text-[#9ba9ba] transition-transform duration-200 ${isAccountMenuOpen ? "rotate-180 text-[#A8C686]" : ""
                   }`}
               />
             </button>
@@ -161,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAIModal }) => {
                 <div className="border-b border-[#1f2c3d] px-3 py-2.5">
                   <div className="flex items-center gap-2.5">
                     <Avatar className="size-9 border border-[#243041]">
-                      <AvatarFallback className="bg-[#1f2c3d] text-xs font-bold text-[#caef6b]">
+                      <AvatarFallback className="bg-[#1f2c3d] text-xs font-bold text-[#A8C686]">
                         {currentUser?.name ? (
                           currentUser.name.trim().split(" ").slice(-1)[0]?.slice(0, 2).toUpperCase()
                         ) : (
@@ -173,7 +173,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAIModal }) => {
                       <div className="truncate text-xs font-bold text-white">
                         {currentUser ? currentUser.name : "Khách chưa đăng nhập"}
                       </div>
-                      <div className="truncate text-[10px] text-[#caef6b] font-medium">
+                      <div className="truncate text-[10px] text-[#A8C686] font-medium">
                         {currentUser
                           ? currentUser.role === "admin"
                             ? "Quản trị viên hệ thống"
@@ -193,27 +193,27 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAIModal }) => {
                       <Link
                         to="/my-tickets"
                         onClick={() => setIsAccountMenuOpen(false)}
-                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#d3dce7] hover:bg-[#1a2431] hover:text-[#caef6b] transition-colors"
+                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#d3dce7] hover:bg-[#1a2431] hover:text-[#A8C686] transition-colors"
                       >
-                        <Ticket className="size-4 text-[#caef6b]" />
+                        <Ticket className="size-4 text-[#A8C686]" />
                         <span>Vé của tôi</span>
                       </Link>
 
                       <Link
                         to="/favorites"
                         onClick={() => setIsAccountMenuOpen(false)}
-                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#d3dce7] hover:bg-[#1a2431] hover:text-[#caef6b] transition-colors"
+                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#d3dce7] hover:bg-[#1a2431] hover:text-[#A8C686] transition-colors"
                       >
-                        <Heart className="size-4 text-[#caef6b]" />
+                        <Heart className="size-4 text-[#A8C686]" />
                         <span>Phim yêu thích</span>
                       </Link>
 
                       <Link
                         to="/account"
                         onClick={() => setIsAccountMenuOpen(false)}
-                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#d3dce7] hover:bg-[#1a2431] hover:text-[#caef6b] transition-colors"
+                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#d3dce7] hover:bg-[#1a2431] hover:text-[#A8C686] transition-colors"
                       >
-                        <User className="size-4 text-[#caef6b]" />
+                        <User className="size-4 text-[#A8C686]" />
                         <span>Tài khoản của tôi</span>
                       </Link>
 
@@ -222,9 +222,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAIModal }) => {
                         <Link
                           to="/admin"
                           onClick={() => setIsAccountMenuOpen(false)}
-                          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#caef6b] hover:bg-[#1a2431] hover:text-white transition-colors border border-[#2a3c25] bg-[#162518]"
+                          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[#A8C686] hover:bg-[#1a2431] hover:text-white transition-colors border border-[#2a3c25] bg-[#162518]"
                         >
-                          <LayoutDashboard className="size-4 text-[#caef6b]" />
+                          <LayoutDashboard className="size-4 text-[#A8C686]" />
                           <span>
                             {currentUser.role === "admin"
                               ? "Trang quản trị (Admin)"
@@ -251,7 +251,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAIModal }) => {
                     <Link
                       to="/login"
                       onClick={() => setIsAccountMenuOpen(false)}
-                      className="flex items-center justify-center gap-2 rounded-xl bg-[#caef6b] px-3 py-2 text-xs font-bold text-[#090d14] hover:bg-[#b8df5b] transition-colors"
+                      className="flex items-center justify-center gap-2 rounded-xl bg-[#A8C686] px-3 py-2 text-xs font-bold text-[#090d14] hover:bg-[#96B574] transition-colors"
                     >
                       <LogIn className="size-4" />
                       <span>Đăng nhập</span>
@@ -262,7 +262,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAIModal }) => {
                       onClick={() => setIsAccountMenuOpen(false)}
                       className="flex items-center justify-center gap-2 rounded-xl border border-[#243041] bg-[#1a2431] px-3 py-2 text-xs font-semibold text-[#d3dce7] hover:bg-[#202c3d] hover:text-white transition-colors"
                     >
-                      <UserPlus className="size-4 text-[#caef6b]" />
+                      <UserPlus className="size-4 text-[#A8C686]" />
                       <span>Đăng ký tài khoản</span>
                     </Link>
                   </div>

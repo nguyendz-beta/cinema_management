@@ -35,7 +35,7 @@ export const MoviesPage = () => {
       case "T18": return "border-[#682424] bg-[#2d1515] text-[#ff8e8e]"
       case "T16": return "border-[#5c3e1e] bg-[#2d1e10] text-[#ffbd7a]"
       case "T13": return "border-[#2d3e54] bg-[#1a2431] text-[#a4c8f5]"
-      case "P":   return "border-[#2a3c25] bg-[#162518] text-[#caef6b]"
+      case "P":   return "border-[#2a3c25] bg-[#162518] text-[#A8C686]"
       default:    return "border-[#2d3e54] bg-[#1a2431] text-white"
     }
   }
@@ -68,7 +68,7 @@ export const MoviesPage = () => {
               </div>
               {movie.status === "coming_soon" && (
                 <div className="absolute right-2.5 top-2.5">
-                  <span className="rounded border border-[#2a3c25] bg-[#162518] px-1.5 py-0.5 text-[9px] font-bold text-[#caef6b]">
+                  <span className="rounded border border-[#2a3c25] bg-[#162518] px-1.5 py-0.5 text-[9px] font-bold text-[#A8C686]">
                     Sắp chiếu
                   </span>
                 </div>
@@ -89,14 +89,14 @@ export const MoviesPage = () => {
               className="flex flex-1 flex-col justify-between pt-3 pb-2 px-1"
             >
               <div>
-                <h3 className="line-clamp-1 text-sm font-semibold text-white transition-colors group-hover:text-[#caef6b]">
+                <h3 className="line-clamp-1 text-sm font-semibold text-white transition-colors group-hover:text-[#A8C686]">
                   {movie.title}
                 </h3>
                 <p className="mt-1 line-clamp-1 text-[11px] text-[#9ba9ba]">
                   {movie.genre} · {movie.duration}
                 </p>
               </div>
-              <div className="mt-3 flex items-center justify-between border-t border-[#1f2c3d]/40 pt-2 text-[11px] font-semibold text-[#caef6b]">
+              <div className="mt-3 flex items-center justify-between border-t border-[#1f2c3d]/40 pt-2 text-[11px] font-semibold text-[#A8C686]">
                 <span>{movie.status === "coming_soon" ? "Nhắc tôi" : "Đặt vé ngay"}</span>
                 <ArrowUpRight className="size-3" />
               </div>
@@ -111,7 +111,7 @@ export const MoviesPage = () => {
     <div className="mx-auto max-w-[1440px] px-6 py-12 lg:px-12">
       <div className="mb-10">
         <nav className="flex items-center gap-2 text-xs text-[#9ba9ba] mb-4">
-          <Link to="/" className="hover:text-[#caef6b] transition-colors">Trang chủ</Link>
+          <Link to="/" className="hover:text-[#A8C686] transition-colors">Trang chủ</Link>
           <span>/</span>
           <span className="text-white">Phim</span>
         </nav>

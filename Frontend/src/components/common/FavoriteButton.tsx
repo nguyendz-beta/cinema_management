@@ -37,13 +37,13 @@ export const FavoriteButton = ({
         className={cn(
           "flex h-11 items-center justify-center rounded-xl border px-5 text-sm font-semibold transition-all cursor-pointer",
           active
-            ? "border-[#caef6b] bg-[#162518] text-[#caef6b]"
+            ? "border-[#A8C686] bg-[#162518] text-[#A8C686]"
             : "border-[#2d3e54] bg-[#1a2431] text-white hover:bg-[#243346]",
           disabled && "cursor-not-allowed opacity-50",
           className
         )}
       >
-        <Heart className={cn("mr-1.5 size-4", active && "fill-[#caef6b]")} />
+        <Heart className={cn("mr-1.5 size-4", active && "fill-[#A8C686]")} />
         {active ? "Đã lưu phim" : "Lưu phim"}
       </button>
     )
@@ -59,13 +59,13 @@ export const FavoriteButton = ({
       className={cn(
         "flex size-8 items-center justify-center rounded-full border backdrop-blur-md transition-all cursor-pointer",
         active
-          ? "border-[#caef6b]/70 bg-[#162518]/90 text-[#caef6b]"
-          : "border-[#243041]/80 bg-[#090d14]/70 text-[#9ba9ba] hover:border-[#caef6b]/60 hover:text-[#caef6b]",
+          ? "border-[#A8C686]/70 bg-[#162518]/90 text-[#A8C686]"
+          : "border-[#243041]/80 bg-[#090d14]/70 text-[#9ba9ba] hover:border-[#A8C686]/60 hover:text-[#A8C686]",
         disabled && "cursor-not-allowed opacity-50",
         className
       )}
     >
-      <Heart className={cn("size-4", active && "fill-[#caef6b]")} />
+      <Heart className={cn("size-4", active && "fill-[#A8C686]")} />
     </button>
   )
 }

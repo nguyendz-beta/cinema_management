@@ -116,7 +116,7 @@ roomRouter.get("/", async (req, res) => {
 });
 
 // GET /api/rooms/revenue-breakdown - Báo cáo doanh thu chi tiết theo từng phòng và từng phim (Admin / Manager)
-roomRouter.get("/revenue-breakdown", async (req, res) => {
+roomRouter.get("/revenue-breakdown", authenticateToken, requireManagerOrAdmin, async (req, res) => {
   try {
     const { cinemaId, periodType, date, month, startDate, endDate } = req.query as Record<string, string>;
 

@@ -218,7 +218,7 @@ export const MovieDetailPage = () => {
   if (isCheckingMovie) {
     return (
       <div className="mx-auto flex min-h-[60vh] max-w-[1440px] flex-col items-center justify-center gap-3 px-4 py-16 text-center">
-        <Loader2 className="size-8 animate-spin text-[#caef6b]" />
+        <Loader2 className="size-8 animate-spin text-[#A8C686]" />
         <p className="text-sm text-[#9ba9ba]">Đang tải thông tin phim...</p>
       </div>
     )
@@ -228,7 +228,7 @@ export const MovieDetailPage = () => {
     return (
       <div className="mx-auto flex min-h-[65vh] max-w-[1440px] items-center justify-center px-4 py-16">
         <div className="w-full max-w-lg rounded-2xl border border-[#1f2c3d] bg-[#121923] p-8 text-center shadow-2xl">
-          <div className="mx-auto flex size-16 items-center justify-center rounded-2xl border border-[#2a3c25] bg-[#162518] text-[#caef6b]">
+          <div className="mx-auto flex size-16 items-center justify-center rounded-2xl border border-[#2a3c25] bg-[#162518] text-[#A8C686]">
             <Film className="size-8" />
           </div>
           <span className="mt-5 inline-block rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-red-400">
@@ -245,7 +245,7 @@ export const MovieDetailPage = () => {
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Button
               onClick={() => navigate("/movies")}
-              className="h-11 rounded-xl bg-[#caef6b] px-6 text-sm font-bold text-[#090d14] hover:bg-[#b8df5b] cursor-pointer"
+              className="h-11 rounded-xl bg-[#A8C686] px-6 text-sm font-bold text-[#090d14] hover:bg-[#96B574] cursor-pointer"
             >
               <ArrowLeft className="mr-1.5 size-4" />
               Xem danh sách phim
@@ -253,7 +253,7 @@ export const MovieDetailPage = () => {
             <Button
               variant="outline"
               onClick={() => navigate("/homepage")}
-              className="h-11 rounded-xl border-[#243041] bg-[#192331] px-6 text-sm font-semibold text-white hover:border-[#caef6b]/50 hover:bg-[#1f2c3d] cursor-pointer"
+              className="h-11 rounded-xl border-[#243041] bg-[#192331] px-6 text-sm font-semibold text-white hover:border-[#A8C686]/50 hover:bg-[#1f2c3d] cursor-pointer"
             >
               Về trang chủ
             </Button>
@@ -306,11 +306,11 @@ export const MovieDetailPage = () => {
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:px-12 lg:py-12">
       {/* 1. Breadcrumb */}
       <nav className="mb-8 flex items-center gap-2 text-xs text-[#9ba9ba]">
-        <Link to="/movies" className="hover:text-[#caef6b] transition-colors">
+        <Link to="/movies" className="hover:text-[#A8C686] transition-colors">
           Phim
         </Link>
         <span className="text-[#9ba9ba]/50">/</span>
-        <Link to="/movies" className="hover:text-[#caef6b] transition-colors">
+        <Link to="/movies" className="hover:text-[#A8C686] transition-colors">
           {movie.status === "coming_soon" ? "Sắp chiếu" : "Đang chiếu"}
         </Link>
         <span className="text-[#9ba9ba]/50">/</span>
@@ -340,7 +340,7 @@ export const MovieDetailPage = () => {
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded border border-[#2a3c25] bg-[#162518] px-2.5 py-1 text-xs font-semibold text-[#caef6b]">
+              <span className="rounded border border-[#2a3c25] bg-[#162518] px-2.5 py-1 text-xs font-semibold text-[#A8C686]">
                 {movie.status === "coming_soon" ? "Sắp chiếu" : "Đang chiếu"}
               </span>
               <span className="rounded border border-[#2d3e54] bg-[#1a2431] px-2.5 py-1 text-xs font-semibold text-[#9ba9ba]">
@@ -393,7 +393,7 @@ export const MovieDetailPage = () => {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button
               onClick={handleScrollToShowtimes}
-              className="h-11 rounded-xl bg-[#caef6b] px-6 text-sm font-bold text-[#090d14] hover:bg-[#b8df5b] shadow-lg shadow-[#caef6b]/10 cursor-pointer"
+              className="h-11 rounded-xl bg-[#A8C686] px-6 text-sm font-bold text-[#090d14] hover:bg-[#96B574] shadow-lg shadow-[#A8C686]/10 cursor-pointer"
             >
               <Ticket className="size-4 mr-1.5" />
               Chọn suất chiếu
@@ -423,7 +423,7 @@ export const MovieDetailPage = () => {
               <div className="absolute inset-0 bg-[#090d14]/40 transition-colors group-hover:bg-[#090d14]/20" />
 
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="flex size-14 items-center justify-center rounded-full bg-[#caef6b] text-[#090d14] shadow-2xl transition-transform duration-300 group-hover:scale-115 group-hover:bg-[#d8ff7a]">
+                <div className="flex size-14 items-center justify-center rounded-full bg-[#A8C686] text-[#090d14] shadow-2xl transition-transform duration-300 group-hover:scale-115 group-hover:bg-[#d8ff7a]">
                   <Play className="size-6 fill-current ml-0.5" />
                 </div>
               </div>
@@ -437,8 +437,8 @@ export const MovieDetailPage = () => {
 
           <div className="rounded-2xl border border-[#1f2c3d] bg-[#101722]/80 p-5 backdrop-blur-sm">
             <div className="flex items-center gap-2">
-              <Sparkles className="size-4 text-[#caef6b]" />
-              <h3 className="text-xs sm:text-sm font-bold text-[#caef6b]">
+              <Sparkles className="size-4 text-[#A8C686]" />
+              <h3 className="text-xs sm:text-sm font-bold text-[#A8C686]">
                 Vì sao có thể hợp gu bạn?
               </h3>
             </div>
@@ -448,7 +448,7 @@ export const MovieDetailPage = () => {
             </p>
             <button
               onClick={openAIModal}
-              className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#caef6b] hover:underline cursor-pointer"
+              className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#A8C686] hover:underline cursor-pointer"
             >
               <span>Hỏi Cinema AI thêm</span>
               <ArrowUpRight className="size-3" />
@@ -467,7 +467,7 @@ export const MovieDetailPage = () => {
             Chọn một buổi hẹn với màn ảnh
           </h2>
           <p className="mt-1 flex items-center gap-1.5 text-xs text-[#9ba9ba]">
-            <MapPin className="size-3.5 text-[#caef6b]" />
+            <MapPin className="size-3.5 text-[#A8C686]" />
             <span>Cinema Nguyễn Du · 135 Nguyễn Du, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh</span>
           </p>
         </div>
@@ -482,7 +482,7 @@ export const MovieDetailPage = () => {
                 onClick={() => setSelectedDate(item)}
                 className={`flex min-w-[90px] flex-col items-center justify-center rounded-xl py-3 px-2 transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-[#caef6b] text-[#090d14] font-bold shadow-md"
+                    ? "bg-[#A8C686] text-[#090d14] font-bold shadow-md"
                     : "border border-[#243041] bg-[#192331]/80 text-[#9ba9ba] hover:border-[#384c66] hover:text-white"
                 }`}
               >
@@ -506,7 +506,7 @@ export const MovieDetailPage = () => {
         {/* Projection type & Showtimes */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-3">
-            <span className="flex size-9 items-center justify-center rounded-lg border border-[#243041] bg-[#192331] text-[#caef6b]">
+            <span className="flex size-9 items-center justify-center rounded-lg border border-[#243041] bg-[#192331] text-[#A8C686]">
               <Volume2 className="size-4" />
             </span>
             <div>
@@ -522,7 +522,7 @@ export const MovieDetailPage = () => {
           {/* Time Slot Buttons with Per-Showtime Available Seats */}
           {isLoadingSlots ? (
             <div className="flex items-center gap-2 text-xs text-[#9ba9ba]">
-              <Loader2 className="size-4 animate-spin text-[#caef6b]" />
+              <Loader2 className="size-4 animate-spin text-[#A8C686]" />
               <span>Đang tải suất chiếu...</span>
             </div>
           ) : (
@@ -536,21 +536,21 @@ export const MovieDetailPage = () => {
                     onDoubleClick={() => handleSelectSeat(slot)}
                     className={`flex flex-col items-start rounded-xl px-4 py-2.5 transition-all text-left cursor-pointer ${
                       isSelected
-                        ? "border border-[#caef6b] bg-[#162518] shadow-md shadow-[#caef6b]/10"
+                        ? "border border-[#A8C686] bg-[#162518] shadow-md shadow-[#A8C686]/10"
                         : "border border-[#243041] bg-[#192331] hover:border-[#384c66]"
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <span
                         className={`text-base font-bold ${
-                          isSelected ? "text-[#caef6b]" : "text-white"
+                          isSelected ? "text-[#A8C686]" : "text-white"
                         }`}
                       >
                         {slot.startTime}
                       </span>
                       <span className="text-[10px] text-[#9ba9ba]">· {slot.roomName}</span>
                     </div>
-                    <span className="mt-0.5 text-[11px] font-semibold text-[#caef6b]">
+                    <span className="mt-0.5 text-[11px] font-semibold text-[#A8C686]">
                       Còn {slot.availableSeats}/{slot.totalSeats} ghế trống
                     </span>
                   </button>
@@ -568,7 +568,7 @@ export const MovieDetailPage = () => {
 
           <Button
             onClick={() => handleSelectSeat()}
-            className="h-11 rounded-xl bg-[#caef6b] px-6 text-sm font-bold text-[#090d14] hover:bg-[#b8df5b] shadow-lg shadow-[#caef6b]/10 cursor-pointer self-start sm:self-auto"
+            className="h-11 rounded-xl bg-[#A8C686] px-6 text-sm font-bold text-[#090d14] hover:bg-[#96B574] shadow-lg shadow-[#A8C686]/10 cursor-pointer self-start sm:self-auto"
           >
             <ArrowRight className="size-4 mr-1.5" />
             {selectedSlot.startTime} ({selectedSlot.availableSeats} ghế trống) · Chọn ghế

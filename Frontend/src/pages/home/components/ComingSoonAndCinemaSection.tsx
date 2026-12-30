@@ -22,7 +22,7 @@ export const ComingSoonAndCinemaSection: React.FC<
             </h2>
             <Link
               to="/movies?filter=upcoming"
-              className="group flex items-center gap-1 text-xs font-medium text-[#9ba9ba] transition-colors hover:text-[#caef6b]"
+              className="group flex items-center gap-1 text-xs font-medium text-[#9ba9ba] transition-colors hover:text-[#A8C686]"
             >
               <span>Khởi chiếu 30/10</span>
               <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -52,10 +52,10 @@ export const ComingSoonAndCinemaSection: React.FC<
                 {/* Details */}
                 <div className="ml-4 flex flex-1 flex-col justify-between py-1">
                   <div>
-                    <span className="inline-block rounded border border-[#2a3c25] bg-[#162518] px-2 py-0.5 text-[10px] font-semibold text-[#caef6b]">
+                    <span className="inline-block rounded border border-[#2a3c25] bg-[#162518] px-2 py-0.5 text-[10px] font-semibold text-[#A8C686]">
                       Sắp chiếu
                     </span>
-                    <h3 className="mt-2 text-base font-bold text-white transition-colors group-hover:text-[#caef6b]">
+                    <h3 className="mt-2 text-base font-bold text-white transition-colors group-hover:text-[#A8C686]">
                       {movie.title}
                     </h3>
                     <p className="mt-1 text-xs text-[#9ba9ba]">{movie.genre}</p>
@@ -63,7 +63,7 @@ export const ComingSoonAndCinemaSection: React.FC<
 
                   <button
                     onClick={() => onRemindMovie && onRemindMovie(movie.title)}
-                    className="group/btn flex items-center gap-1.5 text-xs font-semibold text-[#caef6b] transition-colors hover:text-[#e4ff91]"
+                    className="group/btn flex items-center gap-1.5 text-xs font-semibold text-[#A8C686] transition-colors hover:text-[#e4ff91]"
                   >
                     <Bell className="size-3.5" />
                     <span>Nhắc tôi</span>
@@ -79,14 +79,14 @@ export const ComingSoonAndCinemaSection: React.FC<
         <div className="lg:col-span-5">
           <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#243041] bg-gradient-to-br from-[#121923] to-[#0c121a] p-6 shadow-xl transition-all duration-300 hover:border-[#384c66]">
             <div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#caef6b]">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#A8C686]">
                 <Compass className="size-4" />
                 <span>TRẢI NGHIỆM ĐIỆN ẢNH ĐỈNH CAO</span>
               </div>
 
               <h2 className="mt-3 text-2xl font-black leading-tight text-white sm:text-[26px]">
                 Một chỗ ngồi. <br />
-                <span className="text-[#caef6b]">Ngàn thế giới.</span>
+                <span className="text-[#A8C686]">Ngàn thế giới.</span>
               </h2>
 
               <p className="mt-3 text-xs sm:text-sm text-[#9ba9ba]">
@@ -98,11 +98,11 @@ export const ComingSoonAndCinemaSection: React.FC<
                   <span>06 phòng chiếu</span>
                 </div>
                 <div className="flex items-center gap-1 rounded-md border border-[#243041] bg-[#192331] px-2.5 py-1">
-                  <Volume2 className="size-3 text-[#caef6b]" />
+                  <Volume2 className="size-3 text-[#A8C686]" />
                   <span>Dolby Atmos</span>
                 </div>
                 <div className="flex items-center gap-1 rounded-md border border-[#243041] bg-[#192331] px-2.5 py-1">
-                  <Armchair className="size-3 text-[#caef6b]" />
+                  <Armchair className="size-3 text-[#A8C686]" />
                   <span>Ghế VIP & Đôi</span>
                 </div>
               </div>
@@ -120,7 +120,7 @@ export const ComingSoonAndCinemaSection: React.FC<
             <div className="mt-4 flex items-center justify-between border-t border-[#1f2c3d]/60 pt-4">
               <Link
                 to="/cinemas"
-                className="group flex items-center gap-1.5 text-xs font-bold text-[#caef6b] transition-colors hover:text-[#e4ff91]"
+                className="group flex items-center gap-1.5 text-xs font-bold text-[#A8C686] transition-colors hover:text-[#e4ff91]"
               >
                 <span>Khám phá rạp & giá vé</span>
                 <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

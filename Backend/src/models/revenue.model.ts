@@ -160,12 +160,9 @@ export async function getDetailedRevenueReport(query: RevenueReportQuery): Promi
       GROUP BY booking_id
     ) seat_counts ON seat_counts.booking_id = b.id
     WHERE b.payment_status = 'paid'
-      AND (
-        DATE(b.created_at) BETWEEN ? AND ?
-        OR DATE(s.start_time) BETWEEN ? AND ?
-      )
+      AND DATE(b.created_at) BETWEEN ? AND ?
   `;
-  const bParams: unknown[] = [startDate, endDate, startDate, endDate];
+  const bParams: unknown[] = [startDate, endDate];
   if (cinemaId) {
     bookingsSql += " AND r.cinema_id = ?";
     bParams.push(cinemaId);

@@ -12,16 +12,16 @@ export const Footer: React.FC = () => {
         <div className="flex flex-wrap items-center justify-center gap-6">
           <a
             href="tel:0123456789"
-            className="transition-colors hover:text-[#caef6b]"
+            className="transition-colors hover:text-[#A8C686]"
           >
             Hỗ trợ: <span className="font-bold text-white">0123456789</span>
           </a>
           <span>·</span>
-          <a href="#terms" className="transition-colors hover:text-[#caef6b]">
+          <a href="#terms" className="transition-colors hover:text-[#A8C686]">
             Điều khoản
           </a>
           <span>·</span>
-          <a href="#privacy" className="transition-colors hover:text-[#caef6b]">
+          <a href="#privacy" className="transition-colors hover:text-[#A8C686]">
             Bảo mật
           </a>
         </div>

@@ -156,12 +156,12 @@ export const DatePicker: React.FC<DatePickerProps> = ({
         disabled={disabled}
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "flex h-11 w-full items-center justify-between rounded-xl border border-[#243041] bg-[#192331]/90 px-3.5 py-2 text-left text-xs font-medium text-white transition-all hover:border-[#3d4f66] focus:border-[#caef6b] focus:outline-none focus:ring-1 focus:ring-[#caef6b]/50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
+          "flex h-11 w-full items-center justify-between rounded-xl border border-[#243041] bg-[#192331]/90 px-3.5 py-2 text-left text-xs font-medium text-white transition-all hover:border-[#3d4f66] focus:border-[#A8C686] focus:outline-none focus:ring-1 focus:ring-[#A8C686]/50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
           className
         )}
       >
         <div className="flex items-center gap-2.5 overflow-hidden">
-          <CalendarIcon className="size-4 shrink-0 text-[#caef6b]" />
+          <CalendarIcon className="size-4 shrink-0 text-[#A8C686]" />
           <span className="truncate">
             {selectedDate ? formatFullDateVN(selectedDate) : placeholder}
           </span>
@@ -178,21 +178,21 @@ export const DatePicker: React.FC<DatePickerProps> = ({
               <button
                 type="button"
                 onClick={() => handleQuickSelect(0)}
-                className="rounded-lg border border-[#243041] bg-[#1a2431] px-2 py-1 text-[11px] font-semibold text-[#d3dce7] hover:border-[#caef6b] hover:text-[#caef6b] transition-colors cursor-pointer"
+                className="rounded-lg border border-[#243041] bg-[#1a2431] px-2 py-1 text-[11px] font-semibold text-[#d3dce7] hover:border-[#A8C686] hover:text-[#A8C686] transition-colors cursor-pointer"
               >
                 Hôm nay
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickSelect(1)}
-                className="rounded-lg border border-[#243041] bg-[#1a2431] px-2 py-1 text-[11px] font-semibold text-[#d3dce7] hover:border-[#caef6b] hover:text-[#caef6b] transition-colors cursor-pointer"
+                className="rounded-lg border border-[#243041] bg-[#1a2431] px-2 py-1 text-[11px] font-semibold text-[#d3dce7] hover:border-[#A8C686] hover:text-[#A8C686] transition-colors cursor-pointer"
               >
                 Ngày mai
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickSelect(2)}
-                className="rounded-lg border border-[#243041] bg-[#1a2431] px-2 py-1 text-[11px] font-semibold text-[#d3dce7] hover:border-[#caef6b] hover:text-[#caef6b] transition-colors cursor-pointer"
+                className="rounded-lg border border-[#243041] bg-[#1a2431] px-2 py-1 text-[11px] font-semibold text-[#d3dce7] hover:border-[#A8C686] hover:text-[#A8C686] transition-colors cursor-pointer"
               >
                 Ngày kia
               </button>
@@ -214,7 +214,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
               <select
                 value={month}
                 onChange={(e) => setCurrentViewMonth(new Date(year, parseInt(e.target.value, 10), 1))}
-                className="rounded-lg border border-[#243041] bg-[#1a2431] px-2 py-1 text-xs font-bold text-white focus:border-[#caef6b] focus:outline-none cursor-pointer"
+                className="rounded-lg border border-[#243041] bg-[#1a2431] px-2 py-1 text-xs font-bold text-white focus:border-[#A8C686] focus:outline-none cursor-pointer"
               >
                 {Array.from({ length: 12 }).map((_, i) => (
                   <option key={i} value={i} className="bg-[#121923] text-white">
@@ -226,7 +226,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
               <select
                 value={year}
                 onChange={(e) => setCurrentViewMonth(new Date(parseInt(e.target.value, 10), month, 1))}
-                className="rounded-lg border border-[#243041] bg-[#1a2431] px-2 py-1 text-xs font-bold text-white focus:border-[#caef6b] focus:outline-none cursor-pointer"
+                className="rounded-lg border border-[#243041] bg-[#1a2431] px-2 py-1 text-xs font-bold text-white focus:border-[#A8C686] focus:outline-none cursor-pointer"
               >
                 {Array.from({ length: 90 }).map((_, i) => {
                   const y = new Date().getFullYear() + 2 - i
@@ -286,9 +286,9 @@ export const DatePicker: React.FC<DatePickerProps> = ({
                   className={cn(
                     "flex size-9 items-center justify-center rounded-xl text-xs font-medium transition-all cursor-pointer",
                     past && "opacity-25 cursor-not-allowed hover:bg-transparent text-[#9ba9ba]",
-                    !past && !selected && "text-white hover:bg-[#1c293a] hover:text-[#caef6b]",
-                    today && !selected && "border border-[#caef6b]/50 text-[#caef6b] font-bold",
-                    selected && "bg-[#caef6b] text-[#090d14] font-extrabold shadow-[0_0_12px_rgba(202,239,107,0.4)]"
+                    !past && !selected && "text-white hover:bg-[#1c293a] hover:text-[#A8C686]",
+                    today && !selected && "border border-[#A8C686]/50 text-[#A8C686] font-bold",
+                    selected && "bg-[#A8C686] text-[#090d14] font-extrabold shadow-[0_0_12px_rgba(168,198,134,0.4)]"
                   )}
                 >
                   {dayNum}

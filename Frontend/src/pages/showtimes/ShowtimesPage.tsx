@@ -156,7 +156,7 @@ export const ShowtimesPage = () => {
       case "T13":
         return "border-[#2d3e54] bg-[#1a2431] text-[#a4c8f5]"
       case "P":
-        return "border-[#2a3c25] bg-[#162518] text-[#caef6b]"
+        return "border-[#2a3c25] bg-[#162518] text-[#A8C686]"
       default:
         return "border-[#2d3e54] bg-[#1a2431] text-white"
     }
@@ -196,7 +196,7 @@ export const ShowtimesPage = () => {
       {/* Breadcrumb & Header */}
       <div className="mb-8">
         <nav className="flex items-center gap-2 text-xs text-[#9ba9ba] mb-3">
-          <Link to="/homepage" className="hover:text-[#caef6b] transition-colors">
+          <Link to="/homepage" className="hover:text-[#A8C686] transition-colors">
             Trang chủ
           </Link>
           <span>/</span>
@@ -211,7 +211,7 @@ export const ShowtimesPage = () => {
               Khám phá suất chiếu phim và lượng ghế trống thực tế của từng khung giờ trên hệ thống Cinema
             </p>
           </div>
-          <div className="flex items-center gap-1.5 text-xs text-[#caef6b] font-medium">
+          <div className="flex items-center gap-1.5 text-xs text-[#A8C686] font-medium">
             {isLoadingSchedule ? (
               <Loader2 className="size-3.5 animate-spin" />
             ) : (
@@ -227,14 +227,14 @@ export const ShowtimesPage = () => {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#9ba9ba]">
-              <MapPin className="size-3.5 text-[#caef6b]" />
+              <MapPin className="size-3.5 text-[#A8C686]" />
               Chọn rạp chiếu
             </label>
             <div className="relative">
               <select
                 value={selectedCinema}
                 onChange={(e) => setSelectedCinema(e.target.value)}
-                className="w-full appearance-none rounded-xl border border-[#243041] bg-[#192331] px-3.5 py-2.5 text-xs font-semibold text-white outline-none transition-colors hover:border-[#3d4f66] focus:border-[#caef6b] cursor-pointer"
+                className="w-full appearance-none rounded-xl border border-[#243041] bg-[#192331] px-3.5 py-2.5 text-xs font-semibold text-white outline-none transition-colors hover:border-[#3d4f66] focus:border-[#A8C686] cursor-pointer"
               >
                 {CINEMAS.map((c) => (
                   <option key={c} value={c} className="bg-[#121923] text-white">
@@ -250,7 +250,7 @@ export const ShowtimesPage = () => {
 
           <div className="lg:col-span-4">
             <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#9ba9ba]">
-              <CalendarIcon className="size-3.5 text-[#caef6b]" />
+              <CalendarIcon className="size-3.5 text-[#A8C686]" />
               Chọn ngày chiếu
             </label>
             <DatePicker
@@ -264,7 +264,7 @@ export const ShowtimesPage = () => {
 
           <div className="lg:col-span-4">
             <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#9ba9ba]">
-              <Search className="size-3.5 text-[#caef6b]" />
+              <Search className="size-3.5 text-[#A8C686]" />
               Tìm kiếm tên phim
             </label>
             <div className="relative">
@@ -273,7 +273,7 @@ export const ShowtimesPage = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Nhập tên phim muốn tìm..."
-                className="w-full rounded-xl border border-[#243041] bg-[#192331] px-3.5 py-2.5 text-xs text-white placeholder-[#687b94] outline-none transition-colors hover:border-[#3d4f66] focus:border-[#caef6b]"
+                className="w-full rounded-xl border border-[#243041] bg-[#192331] px-3.5 py-2.5 text-xs text-white placeholder-[#687b94] outline-none transition-colors hover:border-[#3d4f66] focus:border-[#A8C686]"
               />
               {searchQuery && (
                 <button
@@ -291,7 +291,7 @@ export const ShowtimesPage = () => {
         {/* Format Filter Tags */}
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#1f2c3d] pt-3.5">
           <span className="flex items-center gap-1 text-[11px] font-semibold text-[#9ba9ba] mr-1">
-            <Filter className="size-3 text-[#caef6b]" />
+            <Filter className="size-3 text-[#A8C686]" />
             Định dạng:
           </span>
           {FORMATS.map((f) => (
@@ -301,7 +301,7 @@ export const ShowtimesPage = () => {
               onClick={() => setSelectedFormat(f.id)}
               className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${
                 selectedFormat === f.id
-                  ? "bg-[#caef6b] text-[#090d14] font-bold shadow-md shadow-[#caef6b]/15"
+                  ? "bg-[#A8C686] text-[#090d14] font-bold shadow-md shadow-[#A8C686]/15"
                   : "border border-[#243041] bg-[#192331] text-[#9ba9ba] hover:border-[#3d4f66] hover:text-white"
               }`}
             >
@@ -312,7 +312,7 @@ export const ShowtimesPage = () => {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="ml-auto inline-flex items-center gap-1 text-xs text-[#9ba9ba] hover:text-[#caef6b] transition-colors cursor-pointer"
+              className="ml-auto inline-flex items-center gap-1 text-xs text-[#9ba9ba] hover:text-[#A8C686] transition-colors cursor-pointer"
             >
               <RotateCcw className="size-3" />
               <span>Đặt lại bộ lọc</span>
@@ -325,14 +325,14 @@ export const ShowtimesPage = () => {
       <div className="mb-6 flex flex-col gap-1 border-b border-[#1f2c3d]/60 pb-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-[#caef6b] animate-pulse" />
+            <span className="size-2 rounded-full bg-[#A8C686] animate-pulse" />
             <span className="text-sm font-bold text-white">
               Suất chiếu ngày {formatFullDateVN(selectedDate)}
             </span>
-            <span className="text-xs text-[#caef6b] font-semibold">· {selectedCinema}</span>
+            <span className="text-xs text-[#A8C686] font-semibold">· {selectedCinema}</span>
           </div>
           <p className="mt-1 flex items-center gap-1.5 text-xs text-[#9ba9ba]">
-            <MapPin className="size-3 text-[#caef6b]" />
+            <MapPin className="size-3 text-[#A8C686]" />
             <span>{cinemaAddress}</span>
           </p>
         </div>
@@ -378,7 +378,7 @@ export const ShowtimesPage = () => {
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
                           to={`/movies/${movie.id}`}
-                          className="font-bold text-white text-base hover:text-[#caef6b] transition-colors"
+                          className="font-bold text-white text-base hover:text-[#A8C686] transition-colors"
                         >
                           {movie.title}
                         </Link>
@@ -400,7 +400,7 @@ export const ShowtimesPage = () => {
                     <button
                       type="button"
                       onClick={() => openTrailer(movie.title)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#243041] bg-[#192331] px-3.5 py-2 text-xs font-semibold text-white hover:border-[#caef6b] hover:text-[#caef6b] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#243041] bg-[#192331] px-3.5 py-2 text-xs font-semibold text-white hover:border-[#A8C686] hover:text-[#A8C686] transition-colors cursor-pointer"
                     >
                       <Play className="size-3.5 fill-current" />
                       <span>Xem Trailer</span>
@@ -420,7 +420,7 @@ export const ShowtimesPage = () => {
                     <div>
                       <div className="mb-2.5 flex items-center justify-between">
                         <p className="text-xs font-bold uppercase tracking-wider text-[#9ba9ba] flex items-center gap-1.5">
-                          <Clock className="size-3.5 text-[#caef6b]" />
+                          <Clock className="size-3.5 text-[#A8C686]" />
                           <span>2D Dolby Atmos · Phụ đề Việt</span>
                         </p>
                         <span className="text-[11px] text-[#9ba9ba]">Giá vé: Từ 90.000 đ</span>
@@ -431,9 +431,9 @@ export const ShowtimesPage = () => {
                             key={`${movie.id}-2d-${slot.startTime}-${slot.roomName}`}
                             type="button"
                             onClick={() => handleSelectSlot(movie.title, slot)}
-                            className="group flex flex-col items-center justify-center min-w-[96px] rounded-xl border border-[#243041] bg-[#192331] py-2 px-3.5 transition-all hover:border-[#caef6b] hover:bg-[#162518] hover:shadow-md hover:shadow-[#caef6b]/10 cursor-pointer"
+                            className="group flex flex-col items-center justify-center min-w-[96px] rounded-xl border border-[#243041] bg-[#192331] py-2 px-3.5 transition-all hover:border-[#A8C686] hover:bg-[#162518] hover:shadow-md hover:shadow-[#A8C686]/10 cursor-pointer"
                           >
-                            <span className="text-xs font-bold text-white group-hover:text-[#caef6b]">
+                            <span className="text-xs font-bold text-white group-hover:text-[#A8C686]">
                               {slot.startTime}
                             </span>
                             <span className="text-[10px] text-[#9ba9ba]">
@@ -448,8 +448,8 @@ export const ShowtimesPage = () => {
                   {showIMAX && (
                     <div className="pt-2 border-t border-[#1f2c3d]/60">
                       <div className="mb-2.5 flex items-center justify-between">
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#caef6b] flex items-center gap-1.5">
-                          <Sparkles className="size-3.5 text-[#caef6b]" />
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#A8C686] flex items-center gap-1.5">
+                          <Sparkles className="size-3.5 text-[#A8C686]" />
                           <span>IMAX Laser · Màn chiếu siêu thực</span>
                         </p>
                         <span className="text-[11px] text-[#9ba9ba]">Giá vé: Từ 120.000 đ</span>
@@ -460,9 +460,9 @@ export const ShowtimesPage = () => {
                             key={`${movie.id}-imax-${slot.startTime}-${slot.roomName}`}
                             type="button"
                             onClick={() => handleSelectSlot(movie.title, slot)}
-                            className="group flex flex-col items-center justify-center min-w-[96px] rounded-xl border border-[#3b4c30] bg-[#182618] py-2 px-3.5 transition-all hover:border-[#caef6b] hover:shadow-md hover:shadow-[#caef6b]/20 cursor-pointer"
+                            className="group flex flex-col items-center justify-center min-w-[96px] rounded-xl border border-[#3b4c30] bg-[#182618] py-2 px-3.5 transition-all hover:border-[#A8C686] hover:shadow-md hover:shadow-[#A8C686]/20 cursor-pointer"
                           >
-                            <span className="text-xs font-bold text-[#caef6b]">
+                            <span className="text-xs font-bold text-[#A8C686]">
                               {slot.startTime}
                             </span>
                             <span className="text-[10px] text-[#9ba9ba]">
@@ -494,7 +494,7 @@ export const ShowtimesPage = () => {
           <button
             type="button"
             onClick={handleResetFilters}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#caef6b] px-4 py-2 text-xs font-bold text-[#090d14] hover:bg-[#b8df5b] transition-all cursor-pointer"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#A8C686] px-4 py-2 text-xs font-bold text-[#090d14] hover:bg-[#96B574] transition-all cursor-pointer"
           >
             <RotateCcw className="size-3.5" />
             <span>Xem tất cả lịch chiếu</span>

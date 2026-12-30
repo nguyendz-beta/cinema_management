@@ -76,6 +76,12 @@ showtimeRouter.post("/", authenticateToken, requireManagerOrAdmin, async (req, r
       });
     }
 
+    const badPrice = [priceRegular, priceVip].some(
+      (p) => p !== undefined && p !== null && p !== "" && !(Number(p) > 0)
+    );
+    if (badPrice) {
+      return res.status(400).json({ success: false, message: "Giá vé phải lớn hơn 0!" });
+    }
     const result = await createShowtime({
       movieId: movie,
       roomId: room,
@@ -150,7 +156,7 @@ showtimeRouter.post("/bulk", authenticateToken, requireManagerOrAdmin, async (re
 
     return res.status(201).json({
       success: true,
-      message: `Đã thêm ${result.created} suất chiếu${result.skipped > 0 ? `, bỏ qua ${result.skipped} suất trùng giờ` : ""
+      message: `Đã thêm ${result.created} suất chiếu${result.skipped > 0 ? `, bỏ qua ${result.skipped} suất trùng giờ hoặc phòng không hoạt động` : ""
         }.`,
       created: result.created,
       skipped: result.skipped,
@@ -178,10 +184,13 @@ showtimeRouter.delete("/:id", authenticateToken, requireManagerOrAdmin, async (r
       if (result.status === "cancelled") {
         return res.status(400).json({ success: false, message: "Suất chiếu đã bị hủy trước đó!" });
       }
+      if (result.status === "started") {
+        return res.status(400).json({ success: false, message: "Suất chiếu đã bắt đầu, không thể hủy!" });
+      }
       return res.status(404).json({ success: false, message: "Không tìm thấy suất chiếu!" });
     }
 
-    return res.json({ success: true, message: "Đã hủy suất chiếu!" });
+    return res.json({ success: true, message: `Đã hủy suất chiếu và hoàn ${result.refunded} đơn vé!` });
   } catch (error) {
     console.error("Lỗi hủy suất chiếu:", error);
     return res.status(500).json({

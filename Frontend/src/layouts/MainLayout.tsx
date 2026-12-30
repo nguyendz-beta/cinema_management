@@ -55,7 +55,7 @@ export const MainLayout = () => {
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-black text-[#f4f6f7] selection:bg-[#caef6b] selection:text-[#090d14]">
+    <div className="relative flex min-h-screen flex-col bg-black text-[#E4E8EC] selection:bg-[#A8C686] selection:text-[#090d14]">
       {/* Stellar Mist Ambient Background */}
       <div
         className="pointer-events-none fixed inset-0 z-0"
@@ -73,7 +73,7 @@ export const MainLayout = () => {
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-xl border border-[#2d4c33] bg-[#122416] px-4 py-3 text-xs font-semibold text-[#caef6b] shadow-2xl animate-in slide-in-from-bottom-5 duration-300">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-xl border border-[#2d4c33] bg-[#122416] px-4 py-3 text-xs font-semibold text-[#A8C686] shadow-2xl animate-in slide-in-from-bottom-5 duration-300">
           <span>✓</span>
           <span>{toastMessage}</span>
         </div>

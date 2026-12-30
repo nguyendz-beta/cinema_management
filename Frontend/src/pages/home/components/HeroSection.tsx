@@ -91,7 +91,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Cinematic Scrims & Lighting Overlays */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#090d14] via-[#090d14]/85 to-transparent sm:via-[#090d14]/70 lg:via-[#090d14]/50" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#090d14] via-transparent to-transparent" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(202,239,107,0.06),transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(168,198,134,0.06),transparent_50%)]" />
       </div>
 
       {/* Hero Content */}
@@ -99,7 +99,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="max-w-2xl space-y-5 transition-all duration-500 key={slide.id}">
           {/* Status Badge */}
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center rounded-md border border-[#2a3c25] bg-[#162518]/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#caef6b]">
+            <span className="inline-flex items-center rounded-md border border-[#2a3c25] bg-[#162518]/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#A8C686]">
               {slide.tag}
             </span>
             <span className="text-xs font-medium text-[#9ba9ba]">
@@ -110,7 +110,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Main Title */}
           <h1 className="text-4xl font-extrabold uppercase leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[58px]">
             {slide.title} <br />
-            <span className="text-[#f4f6f7]">{slide.titleHighlight}</span>
+            <span className="text-[#E4E8EC]">{slide.titleHighlight}</span>
           </h1>
 
           {/* Film Metadata */}
@@ -135,7 +135,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
             <Button
               onClick={() => onBookNow?.(slide.movieTitle)}
-              className="h-11 rounded-lg bg-[#caef6b] px-6 text-sm font-bold text-[#090d14] shadow-[0_4px_20px_rgba(202,239,107,0.3)] hover:bg-[#b5dc53] hover:shadow-[0_4px_25px_rgba(202,239,107,0.45)] transition-all cursor-pointer"
+              className="h-11 rounded-lg bg-[#A8C686] px-6 text-sm font-bold text-[#090d14] shadow-[0_4px_20px_rgba(168,198,134,0.3)] hover:bg-[#b5dc53] hover:shadow-[0_4px_25px_rgba(168,198,134,0.45)] transition-all cursor-pointer"
             >
               <Ticket className="size-4 mr-2" />
               Đặt vé ngay
@@ -163,7 +163,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={() => setCurrentSlide(idx)}
                 aria-label={`Chuyển đến phim ${s.movieTitle}`}
                 className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${isActive
-                    ? "w-8 bg-[#caef6b] shadow-[0_0_10px_rgba(202,239,107,0.5)]"
+                    ? "w-8 bg-[#A8C686] shadow-[0_0_10px_rgba(168,198,134,0.5)]"
                     : "w-4 bg-[#243041] hover:bg-[#3d4f66]"
                   }`}
               />

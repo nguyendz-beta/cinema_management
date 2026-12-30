@@ -131,9 +131,10 @@ async function seedVouchers(): Promise<void> {
 // 2. XÁC THỰC MÃ GIẢM GIÁ (VOUCHER PROMO CODE)
 export async function validateVoucher(
   code: string,
-  orderTotal: number
+  orderTotal: number,
+  db: Pick<typeof pool, "query"> = pool
 ): Promise<{ valid: boolean; voucher?: VoucherInfo; discountAmount?: number; message: string }> {
-  const [rows] = await pool.query<RowDataPacket[]>(
+  const [rows] = await db.query<RowDataPacket[]>(
     `SELECT * FROM vouchers 
      WHERE code = ? AND is_active = 1 AND valid_from <= NOW() AND valid_to >= NOW()
      LIMIT 1`,
@@ -233,33 +234,25 @@ export async function createBooking(params: CreateBookingParams): Promise<Bookin
     customerEmail,
     customerPhone,
     totalPrice,
-    discountAmount,
     promoCode,
     paymentMethod,
   } = params;
 
-  // Đảm bảo userId hợp lệ trong DB
-  let validUserId = userId;
+  const db = await pool.getConnection();
   try {
-    const [uRows] = await pool.query<RowDataPacket[]>(
-      "SELECT id FROM users WHERE id = ? LIMIT 1",
-      [userId]
-    );
-    if (uRows.length === 0) {
-      const [firstUser] = await pool.query<RowDataPacket[]>(
-        "SELECT id FROM users ORDER BY id ASC LIMIT 1"
-      );
-      if (firstUser.length > 0) validUserId = firstUser[0].id;
-    }
-  } catch {
-    // giữ nguyên
-  }
+  await db.beginTransaction();
 
-  // Kiểm tra suất chiếu hợp lệ & lấy thông tin rạp/phòng
-  let validShowtimeId = showtimeId;
-  let showtimeMeta: RowDataPacket | null = null;
-  const [stRows] = await pool.query<RowDataPacket[]>(
-    `SELECT s.id, s.room_id, s.format,
+  // Khóa suất chiếu: các đơn cùng suất phải xếp hàng, không thể đặt trùng ghế
+  const [stRows] = await db.query<RowDataPacket[]>(
+    "SELECT id, status, start_time <= NOW() AS started FROM showtimes WHERE id = ? FOR UPDATE",
+    [showtimeId]
+  );
+  if (stRows.length === 0) fail(404, "Suất chiếu không tồn tại!");
+  if (stRows[0].status === "cancelled") fail(400, "Suất chiếu đã bị hủy!");
+  if (Number(stRows[0].started)) fail(400, "Suất chiếu đã bắt đầu, không thể đặt vé!");
+
+  const [metaRows] = await db.query<RowDataPacket[]>(
+    `SELECT s.id, s.room_id, s.format, s.price_regular, s.price_vip, s.price_sweetbox,
             DATE_FORMAT(s.start_time, '%H:%i') AS showtime_str,
             DATE_FORMAT(s.end_time, '%H:%i') AS end_time_str,
             DATE_FORMAT(s.start_time, '%d/%m/%Y') AS show_date_str,
@@ -270,69 +263,76 @@ export async function createBooking(params: CreateBookingParams): Promise<Bookin
      FROM showtimes s
      JOIN rooms r ON r.id = s.room_id
      JOIN cinemas c ON c.id = r.cinema_id
-     WHERE s.id = ?
-     LIMIT 1`,
+     WHERE s.id = ?`,
     [showtimeId]
   );
+  const showtimeMeta = metaRows[0];
+  if (!showtimeMeta) fail(404, "Không tìm thấy phòng chiếu của suất này!");
 
-  if (stRows.length > 0) {
-    showtimeMeta = stRows[0];
-    validShowtimeId = Number(showtimeMeta.id);
-  } else {
-    const [fallbackRows] = await pool.query<RowDataPacket[]>(
-      `SELECT s.id, s.room_id, s.format,
-              DATE_FORMAT(s.start_time, '%H:%i') AS showtime_str,
-              DATE_FORMAT(s.end_time, '%H:%i') AS end_time_str,
-              DATE_FORMAT(s.start_time, '%d/%m/%Y') AS show_date_str,
-              r.name AS room_name, r.rows_count, r.vip_rows,
-              c.name AS cinema_name,
-              CONCAT_WS(', ', c.address, c.district, c.city) AS cinema_address,
-              COALESCE(c.phone, '0123 456 789') AS cinema_phone
-       FROM showtimes s
-       JOIN rooms r ON r.id = s.room_id
-       JOIN cinemas c ON c.id = r.cinema_id
-       ORDER BY s.id ASC
-       LIMIT 1`
-    );
-    if (fallbackRows.length > 0) {
-      showtimeMeta = fallbackRows[0];
-      validShowtimeId = Number(showtimeMeta.id);
-    }
+  const normalizedSeats = Array.from(new Set(seats.map((s) => String(s).trim().toUpperCase())));
+  const lastRow = String.fromCharCode(64 + (Number(showtimeMeta.rows_count) || 8));
+  if (normalizedSeats.some((c) => !/^[A-Z][1-9][0-9]?$/.test(c) || c[0]! > lastRow)) {
+    fail(400, "Mã ghế không hợp lệ!");
   }
 
-  const normalizedSeats = Array.from(
-    new Set(seats.map((s) => s.trim().toUpperCase()).filter(Boolean))
+  const [alreadyBooked] = await db.query<RowDataPacket[]>(
+    `SELECT DISTINCT CONCAT(se.row_label, se.col_number) AS seat_code
+     FROM booking_seats bs
+     JOIN bookings b ON bs.booking_id = b.id
+     JOIN seats se ON bs.seat_id = se.id
+     WHERE b.showtime_id = ? AND b.status <> 'cancelled' AND b.payment_status <> 'refunded'
+       AND CONCAT(se.row_label, se.col_number) IN (?)`,
+    [showtimeId, normalizedSeats]
   );
-
-  // Kiểm tra xung đột: không cho phép đặt trùng ghế đã bán của cùng suất chiếu
-  if (normalizedSeats.length > 0) {
-    const [alreadyBooked] = await pool.query<RowDataPacket[]>(
-      `SELECT DISTINCT CONCAT(se.row_label, se.col_number) AS seat_code
-       FROM booking_seats bs
-       JOIN bookings b ON bs.booking_id = b.id
-       JOIN seats se ON bs.seat_id = se.id
-       WHERE b.showtime_id = ?
-         AND b.status <> 'cancelled'
-         AND b.payment_status <> 'refunded'
-         AND CONCAT(se.row_label, se.col_number) IN (?)`,
-      [validShowtimeId, normalizedSeats]
-    );
-
-    if (alreadyBooked.length > 0) {
-      const conflictCodes = alreadyBooked.map((r) => String(r.seat_code)).join(", ");
-      const conflictErr = new Error(
-        `Ghế [${conflictCodes}] ở suất chiếu này vừa được đặt bởi khách hàng khác. Vui lòng quay lại chọn ghế khác!`
-      ) as Error & { statusCode?: number };
-      conflictErr.statusCode = 409;
-      throw conflictErr;
-    }
+  const [locked] = await db.query<RowDataPacket[]>(
+    `SELECT seat_code FROM seat_locks
+     WHERE showtime_id = ? AND expires_at > NOW() AND session_id <> ?
+       AND (user_id IS NULL OR user_id <> ?) AND seat_code IN (?)`,
+    [showtimeId, sessionId || "", userId, normalizedSeats]
+  );
+  const taken = [...new Set([...alreadyBooked, ...locked].map((r) => String(r.seat_code)))];
+  if (taken.length > 0) {
+    fail(409, `Ghế [${taken.join(", ")}] đã được đặt hoặc đang được giữ. Vui lòng chọn ghế khác!`);
   }
+
+  // Giá vé tính hoàn toàn ở server
+  const [seatTypes] = await db.query<RowDataPacket[]>(
+    "SELECT CONCAT(row_label, col_number) AS code, seat_type FROM seats WHERE room_id = ?",
+    [showtimeMeta.room_id]
+  );
+  const typeMap = new Map(seatTypes.map((r) => [String(r.code).toUpperCase(), String(r.seat_type)]));
+  const regularPrice = Number(showtimeMeta.price_regular) || 90000;
+  const vipPrice = Number(showtimeMeta.price_vip) || 120000;
+  const sweetboxPrice = Number(showtimeMeta.price_sweetbox) || vipPrice + 40000;
+  let serverTotal = 0;
+  for (const code of normalizedSeats) {
+    const type =
+      typeMap.get(code) ||
+      classifySeatForRoom(code, Number(showtimeMeta.rows_count) || 8, String(showtimeMeta.vip_rows || "E,F,G"));
+    if (type === "disabled") fail(400, `Ghế ${code} không khả dụng!`);
+    serverTotal += type === "sweetbox" ? sweetboxPrice : type === "vip" ? vipPrice : regularPrice;
+  }
+  if (Number(totalPrice) !== serverTotal) {
+    fail(409, "Giá vé không khớp. Vui lòng quay lại chọn ghế để cập nhật giá!");
+  }
+
+  let discount = 0;
+  let voucherCode: string | null = null;
+  if (promoCode) {
+    voucherCode = String(promoCode).trim().toUpperCase();
+    // Khóa mã để không dùng vượt số lượt
+    await db.query("SELECT id FROM vouchers WHERE code = ? FOR UPDATE", [voucherCode]);
+    const check = await validateVoucher(voucherCode, serverTotal, db);
+    if (!check.valid) fail(400, check.message);
+    discount = check.discountAmount || 0;
+  }
+  const finalPrice = serverTotal - discount;
 
   // 1. Tạo mã đặt vé duy nhất
   let bookingCode = generateBookingCode();
   let attempts = 0;
   while (attempts < 10) {
-    const [existing] = await pool.query<RowDataPacket[]>(
+    const [existing] = await db.query<RowDataPacket[]>(
       "SELECT id FROM bookings WHERE booking_code = ? LIMIT 1",
       [bookingCode]
     );
@@ -344,9 +344,6 @@ export async function createBooking(params: CreateBookingParams): Promise<Bookin
   // 2. Tạo mã QR check-in
   const qrCode = generateQRCodeData(bookingCode);
 
-  // 3. Tính tổng thực trả
-  const finalPrice = Math.max(0, totalPrice - discountAmount);
-
   // 4. Lưu booking vào cơ sở dữ liệu
   const insertQuery = `
     INSERT INTO bookings 
@@ -355,16 +352,16 @@ export async function createBooking(params: CreateBookingParams): Promise<Bookin
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'paid', 'upcoming', ?)
   `;
 
-  const [result] = await pool.query<ResultSetHeader>(insertQuery, [
-    validUserId,
-    validShowtimeId,
+  const [result] = await db.query<ResultSetHeader>(insertQuery, [
+    userId,
+    showtimeId,
     bookingCode,
     customerName,
     customerEmail,
     customerPhone,
     finalPrice,
-    discountAmount,
-    promoCode || null,
+    discount,
+    voucherCode,
     paymentMethod,
     qrCode,
   ]);
@@ -372,7 +369,7 @@ export async function createBooking(params: CreateBookingParams): Promise<Bookin
   const bookingId = result.insertId;
 
   // 5. Lưu ghế đã đặt vào bảng booking_seats theo đúng room_id của suất chiếu
-  if (showtimeMeta) {
+  {
     const roomId = Number(showtimeMeta.room_id);
     const rowsCount = Number(showtimeMeta.rows_count) || 8;
     const vipRows = String(showtimeMeta.vip_rows || "E,F,G");
@@ -382,14 +379,14 @@ export async function createBooking(params: CreateBookingParams): Promise<Bookin
       const col = parseInt(cleanCode.slice(1), 10);
       if (!row || isNaN(col)) continue;
 
-      const [seatRows] = await pool.query<RowDataPacket[]>(
+      const [seatRows] = await db.query<RowDataPacket[]>(
         "SELECT id FROM seats WHERE room_id = ? AND row_label = ? AND col_number = ? LIMIT 1",
         [roomId, row, col]
       );
       let seatId = seatRows[0]?.id;
       if (!seatId) {
         const seatType = classifySeatForRoom(cleanCode, rowsCount, vipRows);
-        const [ins] = await pool.query<ResultSetHeader>(
+        const [ins] = await db.query<ResultSetHeader>(
           "INSERT INTO seats (room_id, row_label, col_number, seat_type) VALUES (?, ?, ?, ?)",
           [roomId, row, col, seatType]
         );
@@ -397,54 +394,52 @@ export async function createBooking(params: CreateBookingParams): Promise<Bookin
       }
 
       if (seatId) {
-        await pool.query(
-          "INSERT IGNORE INTO booking_seats (booking_id, seat_id) VALUES (?, ?)",
+        await db.query(
+          "INSERT INTO booking_seats (booking_id, seat_id) VALUES (?, ?)",
           [bookingId, seatId]
         );
       }
     }
   }
 
-  // 6. Tăng usage_count của voucher (nếu có promo code)
-  if (promoCode) {
-    await pool.query(
-      "UPDATE vouchers SET usage_count = usage_count + 1 WHERE code = ? AND usage_count < usage_limit",
-      [promoCode.trim().toUpperCase()]
-    );
+  if (voucherCode) {
+    await db.query("UPDATE vouchers SET usage_count = usage_count + 1 WHERE code = ?", [voucherCode]);
   }
 
   // 7. Cập nhật điểm tích lũy thành viên
   const pointsEarned = Math.floor(finalPrice / 10000);
   if (pointsEarned > 0) {
-    await pool.query(
+    await db.query(
       "UPDATE users SET points = points + ? WHERE id = ?",
-      [pointsEarned, validUserId]
+      [pointsEarned, userId]
     );
   }
 
   // 8. Xóa seat_locks của user và session sau khi booking thành công
   try {
     if (sessionId) {
-      await pool.query(
+      await db.query(
         "DELETE FROM seat_locks WHERE showtime_id = ? AND (user_id = ? OR session_id = ?)",
-        [validShowtimeId, validUserId, sessionId]
+        [showtimeId, userId, sessionId]
       );
     } else {
-      await pool.query(
+      await db.query(
         "DELETE FROM seat_locks WHERE showtime_id = ? AND user_id = ?",
-        [validShowtimeId, validUserId]
+        [showtimeId, userId]
       );
     }
   } catch {
     // bỏ qua nếu không có seat_locks
   }
 
+  await db.commit();
+
   return {
     bookingId,
     bookingCode,
     qrCode,
-    totalPrice,
-    discountAmount,
+    totalPrice: serverTotal,
+    discountAmount: discount,
     finalPrice,
     pointsEarned,
     paymentStatus: "paid",
@@ -457,6 +452,16 @@ export async function createBooking(params: CreateBookingParams): Promise<Bookin
     showDate: showtimeMeta ? String(showtimeMeta.show_date_str) : undefined,
     format: showtimeMeta ? String(showtimeMeta.format) : undefined,
   };
+  } catch (error) {
+    await db.rollback();
+    throw error;
+  } finally {
+    db.release();
+  }
+}
+
+function fail(statusCode: number, message: string): never {
+  throw Object.assign(new Error(message), { statusCode });
 }
 
 // 5.1 HỦY VÉ (CANCEL TICKET)
@@ -464,38 +469,58 @@ export async function cancelTicket(
   bookingCodeOrId: string | number,
   userId?: number
 ): Promise<{ success: boolean; message: string }> {
+  const db = await pool.getConnection();
   try {
+    await db.beginTransaction();
+
     let query = `
-      UPDATE bookings 
-      SET status = 'cancelled', payment_status = 'refunded' 
-      WHERE (booking_code = ? OR id = ?)
+      SELECT b.id, b.user_id, b.total_price, b.promo_code, b.status, b.payment_status,
+             s.start_time <= NOW() AS started
+      FROM bookings b
+      JOIN showtimes s ON s.id = b.showtime_id
+      WHERE (b.booking_code = ? OR b.id = ?)
     `;
     const params: unknown[] = [String(bookingCodeOrId), Number(bookingCodeOrId) || 0];
-
     if (userId) {
-      query += " AND user_id = ?";
+      query += " AND b.user_id = ?";
       params.push(userId);
     }
+    const [rows] = await db.query<RowDataPacket[]>(query + " FOR UPDATE", params);
+    const booking = rows[0];
 
-    const [res] = await pool.query<ResultSetHeader>(query, params);
-
-    if (res.affectedRows === 0) {
-      return {
-        success: false,
-        message: "Không tìm thấy vé hoặc vé không thể hủy!",
-      };
+    let reason = "";
+    if (!booking) reason = "Không tìm thấy vé hoặc vé không thể hủy!";
+    else if (booking.status === "cancelled" || booking.payment_status === "refunded") reason = "Vé này đã được hủy trước đó!";
+    else if (booking.status === "completed" || Number(booking.started)) reason = "Suất chiếu đã bắt đầu, không thể hủy vé!";
+    if (reason) {
+      await db.rollback();
+      return { success: false, message: reason };
     }
 
+    await refundBooking(db, booking!);
+    await db.commit();
     return {
       success: true,
       message: "Hủy vé thành công! Ghế đã được giải phóng và tiền sẽ hoàn lại theo chính sách rạp.",
     };
   } catch (error) {
+    await db.rollback();
     console.error("Lỗi khi hủy vé:", error);
-    return {
-      success: false,
-      message: "Lỗi hệ thống khi thực hiện hủy vé!",
-    };
+    return { success: false, message: "Lỗi hệ thống khi thực hiện hủy vé!" };
+  } finally {
+    db.release();
+  }
+}
+
+// Hoàn một đơn: đổi trạng thái, trừ lại điểm đã cộng và trả lại lượt voucher
+export async function refundBooking(db: Pick<typeof pool, "query">, booking: RowDataPacket): Promise<void> {
+  await db.query("UPDATE bookings SET status = 'cancelled', payment_status = 'refunded' WHERE id = ?", [booking.id]);
+  const points = Math.floor(Number(booking.total_price) / 10000);
+  if (points > 0) {
+    await db.query("UPDATE users SET points = GREATEST(CAST(points AS SIGNED) - ?, 0) WHERE id = ?", [points, booking.user_id]);
+  }
+  if (booking.promo_code) {
+    await db.query("UPDATE vouchers SET usage_count = usage_count - 1 WHERE code = ? AND usage_count > 0", [booking.promo_code]);
   }
 }
 

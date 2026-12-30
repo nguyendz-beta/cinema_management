@@ -352,7 +352,7 @@ export const AdminRoomsPage = () => {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#caef6b]">
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#A8C686]">
                         HẠ TẦNG & CHÍNH SÁCH VÉ
                     </span>
                     <h1 className="mt-1 text-3xl font-black tracking-tight text-white">
@@ -366,7 +366,7 @@ export const AdminRoomsPage = () => {
 
                 <Button
                     onClick={() => setIsAddOpen(true)}
-                    className="rounded-xl bg-[#caef6b] px-4 py-2 text-xs font-bold text-[#090d14] hover:bg-[#b8df5b]"
+                    className="rounded-xl bg-[#A8C686] px-4 py-2 text-xs font-bold text-[#090d14] hover:bg-[#96B574]"
                 >
                     <Plus className="mr-1.5 size-4" />
                     Thêm phòng chiếu
@@ -381,7 +381,7 @@ export const AdminRoomsPage = () => {
             )}
 
             {notice && (
-                <div className="rounded-xl border border-[#2a3c25] bg-[#121f15] px-4 py-3 text-xs text-[#caef6b]">
+                <div className="rounded-xl border border-[#2a3c25] bg-[#121f15] px-4 py-3 text-xs text-[#A8C686]">
                     {notice}
                 </div>
             )}
@@ -396,7 +396,7 @@ export const AdminRoomsPage = () => {
 
                     {isLoading && rooms.length === 0 && (
                         <div className="rounded-2xl border border-[#1f2c3d] bg-[#121923] p-6 text-center text-xs text-[#9ba9ba]">
-                            <Loader2 className="mx-auto mb-2 size-4 animate-spin text-[#caef6b]" />
+                            <Loader2 className="mx-auto mb-2 size-4 animate-spin text-[#A8C686]" />
                             Đang tải phòng...
                         </div>
                     )}
@@ -409,14 +409,14 @@ export const AdminRoomsPage = () => {
                                 key={room.id}
                                 onClick={() => applyRoomToForm(room)}
                                 className={`cursor-pointer rounded-2xl border p-4 transition-all ${isSelected
-                                    ? "border-[#caef6b] bg-[#162518] shadow-md shadow-[#caef6b]/10"
+                                    ? "border-[#A8C686] bg-[#162518] shadow-md shadow-[#A8C686]/10"
                                     : "border-[#1f2c3d] bg-[#121923] hover:border-[#2f4057]"
                                     } ${isMaintenance ? "opacity-70" : ""}`}
                             >
                                 <div className="flex items-center justify-between gap-2">
                                     <span className="text-sm font-bold text-white">{room.name}</span>
                                     <div className="flex items-center gap-1">
-                                        <Badge className="border-[#2a3c25] bg-[#090d14] text-[9px] text-[#caef6b]">
+                                        <Badge className="border-[#2a3c25] bg-[#090d14] text-[9px] text-[#A8C686]">
                                             {room.format}
                                         </Badge>
                                         {isMaintenance && (
@@ -448,7 +448,7 @@ export const AdminRoomsPage = () => {
                                 Chọn loại ghế bên dưới rồi click vào ghế hoặc chữ cái hàng để đổi nhanh
                             </p>
                         </div>
-                        <span className="text-[11px] font-semibold text-[#caef6b]">
+                        <span className="text-[11px] font-semibold text-[#A8C686]">
                             {seatStats.regular + seatStats.vip + seatStats.sweetbox} ghế phục vụ
                         </span>
                     </div>
@@ -470,8 +470,8 @@ export const AdminRoomsPage = () => {
                                     label: "VIP",
                                     count: seatStats.vip,
                                     icon: Crown,
-                                    activeCls: "border-[#caef6b] bg-[#1a2f1c] text-[#caef6b]",
-                                    idleCls: "border-[#2a3c25] bg-[#0c121a] text-[#9ba9ba] hover:border-[#caef6b]/60",
+                                    activeCls: "border-[#A8C686] bg-[#1a2f1c] text-[#A8C686]",
+                                    idleCls: "border-[#2a3c25] bg-[#0c121a] text-[#9ba9ba] hover:border-[#A8C686]/60",
                                 },
                                 {
                                     type: "sweetbox" as SeatType,
@@ -514,7 +514,7 @@ export const AdminRoomsPage = () => {
 
                     <div className="mx-auto my-6 max-w-sm text-center">
                         <div className="relative h-3 w-full overflow-hidden">
-                            <div className="h-8 w-full rounded-[100%] border-t-2 border-[#caef6b]" />
+                            <div className="h-8 w-full rounded-[100%] border-t-2 border-[#A8C686]" />
                         </div>
                         <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#9ba9ba]">
                             MÀN HÌNH
@@ -523,7 +523,7 @@ export const AdminRoomsPage = () => {
 
                     {isLoadingSeats ? (
                         <div className="flex min-h-[220px] items-center justify-center gap-2 text-xs text-[#9ba9ba]">
-                            <Loader2 className="size-4 animate-spin text-[#caef6b]" />
+                            <Loader2 className="size-4 animate-spin text-[#A8C686]" />
                             <span>Đang tải sơ đồ ghế...</span>
                         </div>
                     ) : (
@@ -563,7 +563,7 @@ export const AdminRoomsPage = () => {
                                                             type === "sweetbox"
                                                                 ? "border border-[#7c3aed] bg-[#2e1065] text-[#e9d5ff] hover:border-[#c084fc]"
                                                                 : type === "vip"
-                                                                  ? "border border-[#2a3c25] bg-[#1a2f1c] text-[#caef6b] hover:border-[#caef6b]"
+                                                                  ? "border border-[#2a3c25] bg-[#1a2f1c] text-[#A8C686] hover:border-[#A8C686]"
                                                                   : type === "disabled"
                                                                     ? "border border-dashed border-[#334155] bg-[#0b1017] text-[#475569] hover:border-[#f87171]"
                                                                     : "border border-[#243041] bg-[#16202c] text-[#9ba9ba] hover:border-white hover:text-white"
@@ -598,7 +598,7 @@ export const AdminRoomsPage = () => {
                             disabled={isSavingSeats || !selectedRoom}
                             className={`rounded-xl px-4 py-2 text-xs font-bold ${
                                 hasSeatChanges
-                                    ? "bg-[#caef6b] text-[#090d14] hover:bg-[#b8df5b]"
+                                    ? "bg-[#A8C686] text-[#090d14] hover:bg-[#96B574]"
                                     : "bg-[#1e293b] text-white hover:bg-[#2a384f]"
                             }`}
                         >
@@ -620,7 +620,7 @@ export const AdminRoomsPage = () => {
                 {/* Config form */}
                 <div className="rounded-3xl border border-[#1f2c3d] bg-[#121923] p-6 shadow-xl lg:col-span-4">
                     <div className="flex items-center gap-2 border-b border-[#1f2c3d] pb-4">
-                        <Settings2 className="size-4 text-[#caef6b]" />
+                        <Settings2 className="size-4 text-[#A8C686]" />
                         <h3 className="text-base font-bold text-white">Cấu hình phòng</h3>
                     </div>
 
@@ -746,7 +746,7 @@ export const AdminRoomsPage = () => {
                             <Button
                                 type="submit"
                                 disabled={isSaving}
-                                className="mt-4 w-full rounded-xl bg-[#caef6b] font-bold text-[#090d14] hover:bg-[#b8df5b] disabled:opacity-60"
+                                className="mt-4 w-full rounded-xl bg-[#A8C686] font-bold text-[#090d14] hover:bg-[#96B574] disabled:opacity-60"
                             >
                                 {isSaving ? (
                                     <span className="flex items-center gap-2">
@@ -763,7 +763,7 @@ export const AdminRoomsPage = () => {
                                     type="button"
                                     onClick={() => void handleChangeStatus(selectedRoom, "active")}
                                     disabled={isStatusUpdating}
-                                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#2a3c25] bg-[#162518] px-4 py-2.5 text-xs font-bold text-[#caef6b] transition-colors hover:bg-[#1c301f] disabled:opacity-50"
+                                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#2a3c25] bg-[#162518] px-4 py-2.5 text-xs font-bold text-[#A8C686] transition-colors hover:bg-[#1c301f] disabled:opacity-50"
                                 >
                                     <Power className="size-4" />
                                     Mở lại phòng chiếu
@@ -814,8 +814,8 @@ export const AdminRoomsPage = () => {
                             {PRICING_TIERS.map((tier) => (
                                 <tr key={tier.id} className="hover:bg-[#16202c]">
                                     <td className="px-4 py-3.5 font-semibold text-white">{tier.timeSlot}</td>
-                                    <td className="px-4 py-3.5 font-mono text-[#caef6b]">{tier.regularPrice}</td>
-                                    <td className="px-4 py-3.5 font-mono text-[#caef6b]">{tier.vipPrice}</td>
+                                    <td className="px-4 py-3.5 font-mono text-[#A8C686]">{tier.regularPrice}</td>
+                                    <td className="px-4 py-3.5 font-mono text-[#A8C686]">{tier.vipPrice}</td>
                                     <td className="px-4 py-3.5 text-[#9ba9ba]">{tier.applyDays}</td>
                                 </tr>
                             ))}

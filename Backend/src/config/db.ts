@@ -14,6 +14,8 @@ export const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
   charset: "utf8mb4",
+  // Chỉ bật khi MySQL chạy cùng máy: cần cho đăng nhập caching_sha2_password không dùng TLS
+  allowPublicKeyRetrieval: ["localhost", "127.0.0.1"].includes(process.env.DB_HOST || "localhost"),
 });
 
 export async function testConnection(): Promise<void> {

@@ -32,7 +32,7 @@ export const TrailerModal: React.FC<TrailerModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#1f2c3d] px-6 py-4">
           <div className="flex items-center gap-2">
-            <Play className="size-4 text-[#caef6b] fill-current" />
+            <Play className="size-4 text-[#A8C686] fill-current" />
             <h3 className="font-bold text-white">Trailer: {movieTitle}</h3>
           </div>
           <button

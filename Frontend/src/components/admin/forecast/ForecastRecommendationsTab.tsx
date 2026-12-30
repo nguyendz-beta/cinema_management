@@ -23,9 +23,9 @@ export const ForecastRecommendationsTab = ({
             case "promotion":
                 return <Gift className="size-4 text-[#f472b6]" />
             case "pricing":
-                return <BadgePercent className="size-4 text-[#caef6b]" />
+                return <BadgePercent className="size-4 text-[#A8C686]" />
             default:
-                return <Lightbulb className="size-4 text-[#caef6b]" />
+                return <Lightbulb className="size-4 text-[#A8C686]" />
         }
     }
 
@@ -53,7 +53,7 @@ export const ForecastRecommendationsTab = ({
                         {renderIcon(rec.type)}
                     </div>
                     <div className="flex-1 space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#caef6b]">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#A8C686]">
                             {renderLabel(rec.type)}
                         </span>
                         <p className="text-white leading-relaxed text-[11px]">{rec.text}</p>

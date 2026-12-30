@@ -107,7 +107,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#1f2c3d] pb-4">
           <div className="flex items-center gap-2">
-            <Ticket className="size-5 text-[#caef6b]" />
+            <Ticket className="size-5 text-[#A8C686]" />
             <h3 className="font-bold text-white text-base">Chọn khung giờ chiếu</h3>
           </div>
           <button
@@ -122,16 +122,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           {/* Film & Location details */}
           <div className="rounded-xl border border-[#1f2c3d] bg-[#0c121a] p-3.5 space-y-1.5 text-xs">
             <div className="flex items-center gap-2 font-bold text-white text-sm">
-              <Film className="size-4 text-[#caef6b]" />
+              <Film className="size-4 text-[#A8C686]" />
               <span>{movieTitle}</span>
             </div>
             <div className="flex flex-wrap items-center gap-4 text-[#9ba9ba]">
               <span className="flex items-center gap-1">
-                <MapPin className="size-3 text-[#caef6b]" />
+                <MapPin className="size-3 text-[#A8C686]" />
                 {cinema}
               </span>
               <span className="flex items-center gap-1">
-                <Calendar className="size-3 text-[#caef6b]" />
+                <Calendar className="size-3 text-[#A8C686]" />
                 {date}
               </span>
             </div>
@@ -140,12 +140,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
           {/* Showtime Selection with Available Seats */}
           <div>
-            <label className="text-xs font-semibold text-[#caef6b] uppercase tracking-wider block mb-2">
+            <label className="text-xs font-semibold text-[#A8C686] uppercase tracking-wider block mb-2">
               Chọn suất chiếu (số ghế trống riêng từng suất):
             </label>
             {isLoading ? (
               <div className="flex items-center gap-2 py-4 text-xs text-[#9ba9ba]">
-                <Loader2 className="size-4 animate-spin text-[#caef6b]" />
+                <Loader2 className="size-4 animate-spin text-[#A8C686]" />
                 <span>Đang tải suất chiếu...</span>
               </div>
             ) : (
@@ -159,7 +159,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       onClick={() => setSelectedSlot(slot)}
                       className={`flex flex-col items-start rounded-xl p-3 text-left transition-all border cursor-pointer ${
                         isSelected
-                          ? "border-[#caef6b] bg-[#caef6b] text-[#090d14]"
+                          ? "border-[#A8C686] bg-[#A8C686] text-[#090d14]"
                           : "border-[#243041] bg-[#192331] text-[#d3dce7] hover:border-[#3d4f66]"
                       }`}
                     >
@@ -182,11 +182,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           <div className="flex items-center justify-between border-t border-[#1f2c3d] pt-4">
             <div className="text-xs text-[#9ba9ba]">
               Suất <strong className="text-white">{selectedSlot.startTime}</strong> · Còn{" "}
-              <strong className="text-[#caef6b]">{selectedSlot.availableSeats}</strong> ghế trống
+              <strong className="text-[#A8C686]">{selectedSlot.availableSeats}</strong> ghế trống
             </div>
             <Button
               onClick={handleProceedToSeatSelection}
-              className="h-10 rounded-xl bg-[#caef6b] px-5 text-xs font-bold text-[#090d14] hover:bg-[#b8df5b] shadow-[0_0_15px_rgba(202,239,107,0.25)] cursor-pointer"
+              className="h-10 rounded-xl bg-[#A8C686] px-5 text-xs font-bold text-[#090d14] hover:bg-[#96B574] shadow-[0_0_15px_rgba(168,198,134,0.25)] cursor-pointer"
             >
               <span>Chọn ghế ngồi</span>
               <ArrowRight className="size-3.5 ml-1.5" />

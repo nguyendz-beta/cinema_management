@@ -9,7 +9,7 @@ export const ForecastRiskyTab = ({ riskyShowtimes }: ForecastRiskyTabProps) => {
     if (!riskyShowtimes || riskyShowtimes.length === 0) {
         return (
             <div className="rounded-xl border border-[#233821] bg-[#0c160e] p-6 text-center text-xs text-[#8ca490]">
-                <Sparkles className="mx-auto size-6 text-[#caef6b] mb-2" />
+                <Sparkles className="mx-auto size-6 text-[#A8C686] mb-2" />
                 Tất cả suất chiếu trong 24h tới đều có tỷ lệ đặt chỗ khả quan (≥ 20%). Không có cảnh báo nguy cơ ế!
             </div>
         )
@@ -34,7 +34,7 @@ export const ForecastRiskyTab = ({ riskyShowtimes }: ForecastRiskyTabProps) => {
                             </span>
                         </div>
                     </div>
-                    <div className="rounded-lg bg-[#142316] px-2.5 py-1.5 text-[11px] text-[#caef6b] flex items-start gap-1.5">
+                    <div className="rounded-lg bg-[#142316] px-2.5 py-1.5 text-[11px] text-[#A8C686] flex items-start gap-1.5">
                         <Lightbulb className="size-3.5 shrink-0 mt-0.5" />
                         <span className="leading-tight">{item.suggestion}</span>
                     </div>
